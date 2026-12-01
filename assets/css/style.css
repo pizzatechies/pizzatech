@@ -1058,6 +1058,7 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .ht-rooms { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
 .ht-rooms i { height: 22px; border-radius: 4px; background: rgba(255, 255, 255, .08); }
 .ht-rooms i.o { background: var(--accent); opacity: .85; } .ht-rooms i.c { background: #8a6420; }
+.ht-tables i { height: auto; aspect-ratio: 1; border-radius: 50%; }
 .ht-row { display: grid; grid-template-columns: 2fr 1fr; gap: 6px; } .ht-row i { height: 16px; } .ht-row i.g { background: var(--accent); }
 .pj-stamp.ready { color: #f8e3a3; border-color: #f3d07e; }
 .bake.ready .bake-bar i { width: 100%; animation: none; }
