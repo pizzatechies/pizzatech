@@ -19,7 +19,7 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
 | **Reach** | A draggable dotted globe with Africa lit up and data arcs to cities worldwide |
-| **Portfolio** | Published games (Pizza Stack, Tennis Mayhem, Cloudy Park Untamed), each with a live animated scene, plus 8 coming-soon products: Lugha Yetu, Mfanyikazi & Msaidizi, Amber, Aurex, TenantFlex, Ecclesia, Elimu Yetu and Ojo Sentinels |
+| **Portfolio** | Websites (Ke Vi Collection and Nuvoré Perfume live, Glow by Wanji in development) with real screenshots, published games (Pizza Stack, Tennis Mayhem, Cloudy Park Untamed) with animated scenes, and nine products: Hoteli (finished, ready to deploy), Amber, TenantFlex and Aurex (live previews), plus Lugha Yetu, Mfanyikazi & Msaidizi, Ecclesia, Elimu Yetu and Ojo Sentinels |
 | **Order** | A pizza-order-style contact form with an animated Order → Plan → Build → Ship pipeline. It hands the enquiry to the visitor's email app |
 
 All animation pauses when it's offscreen. `prefers-reduced-motion` is respected. The layout works from 320px phones up to large desktops.
@@ -51,7 +51,7 @@ const CONFIG = {
 ## Things to personalise
 
 - **Social links** in the footer point to `#`. Add your GitHub, LinkedIn, X and Instagram URLs in `index.html`.
-- **Projects and games**: edit the `.project` and `.game` cards in `index.html`. Game genres and blurbs are written from the game titles, so adjust them to match the real games.
+- **Websites, projects and games**: edit the `.site`, `.project` and `.game` cards in `index.html`. Website thumbnails live in `assets/img/work/`. Game genres and blurbs are written from the game titles, so adjust them to match the real games.
 - **Book cover**: the 3D book uses a vector recreation of the cover. To use the original photo, save it as `assets/img/book-cover.jpg` and replace the `<svg class="book-cover" …>…</svg>` inside `.book-front` with `<img class="book-cover" src="assets/img/book-cover.jpg" alt="">`.
 - **Team photos**: the Kitchen shows workstations rather than people. To feature your engineers, add photos to `assets/img/` and place them in the `.station-info` blocks.
 - **Academy tracks**: modules and tools are listed in the `#academy` section of `index.html`.
