@@ -9,7 +9,19 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pizza Technologies — Software, hand-tossed in Africa">
   <meta property="og:description" content="A pan-African software studio and cyber security &amp; coding academy.">
-  <meta property="og:image" content="assets/img/logo.svg">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/assets/img/logo.svg">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/">
+  <script>
+    /* Move visitors to HTTPS as soon as the domain's certificate works; stay on HTTP until then. */
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () { /* certificate not ready yet: keep serving over HTTP */ });
+    })();
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
