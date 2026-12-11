@@ -54,6 +54,7 @@ for (const [i, a] of (data.apps || []).entries()) {
   for (const f of ['features', 'tags', 'platforms']) {
     if (a[f] !== undefined && (!Array.isArray(a[f]) || a[f].some((x) => typeof x !== 'string'))) problems.push(`${where}: "${f}" must be a list of text`);
   }
+  if (a.version !== undefined && typeof a.version !== 'string') problems.push(`${where}: "version" must be text, like "1.2.0"`);
   if (a.icon && !isUrl(a.icon) && !localExists(a.icon)) problems.push(`${where}: icon file "${a.icon}" does not exist`);
 
   for (const [j, l] of (a.links || []).entries()) {
@@ -63,6 +64,7 @@ for (const [i, a] of (data.apps || []).entries()) {
     } else if (!localExists(l.url.endsWith('/') ? l.url + 'index.html' : l.url)) {
       problems.push(`${where}: links[${j}] points to "${l.url}", which is not a web address or a file in this repo`);
     }
+    if (l.sha256 && !/^[0-9a-f]{64}$/.test(l.sha256)) problems.push(`${where}: links[${j}].sha256 must be 64 lowercase hex characters`);
     if (l.short && l.short.length > 10) warn.push(`${where}: links[${j}].short is long; keep it to a word or two, like "Get"`);
   }
   for (const [j, s] of (a.screenshots || []).entries()) {

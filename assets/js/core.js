@@ -9,9 +9,9 @@
   const CONFIG = {
     CONTACT_EMAIL: 'info@pizzatechnologies.co.ke', // where order tickets & enquiries go
     BOOK_URL: '', // store link for "The Silicon Savannah Fortress" (falls back to an email request)
-    GAME_LINKS: { // download links for the game cards' buttons (all four games are free on itch.io)
-      sandstrideRacer: 'https://pizzatech.itch.io/sandstride-racer',
-      pizzaStack: 'https://pizzatech.itch.io/pizza-stack',
+    GAME_LINKS: { // download links for the game cards' buttons: an APK in downloads/ or a store page
+      sandstrideRacer: 'downloads/sandstride-racer.apk',
+      pizzaStack: 'downloads/pizza-stack.apk',
       tennisMayhem: 'https://pizzatech.itch.io/tennis-mayhem',
       cloudyPark: 'https://pizzatech.itch.io/cloudypark',
     },

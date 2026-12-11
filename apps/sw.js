@@ -30,6 +30,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Leave app downloads (APKs and the like) to the browser; don't copy them into the cache.
+  if (/\.(apk|aab|zip|exe|msi|dmg)$/i.test(new URL(req.url).pathname)) return;
   e.respondWith(
     fetch(req)
       .then((res) => {

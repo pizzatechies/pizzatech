@@ -80,6 +80,8 @@ GitHub also runs the same check on every push that changes the store.
 | `monogram` | | Override the 1–2 letters on the generated icon. |
 | `description`, `features`, `tags`, `platforms` | | Shown on the app page. Tags are clickable searches. |
 | `links` | | Buttons. The first one is the main button and powers the card's *Open*/*Preview* button. Add `"short": "Get"` to a link to change that card button's word. |
+| ↳ APK links | | A link to an `.apk` downloads instead of opening a tab, and the app page shows *Installing on Android* steps. Add `"size"`, `"requires"` (e.g. `"Android 7.0 or newer"`) and `"sha256"` (from `sha256sum file.apk`) to the link to show them there. |
+| `version` | | Shown in the app's details, e.g. `"1.2.51"`. |
 | `screenshots` | | Shown in the gallery. `kind` is `desktop` (16:10) or `phone` (tall). |
 | `cta` | | Custom WhatsApp button: `label` and the pre-filled `message`. |
 | `hidden` | | `true` keeps the entry in the file but out of the store. |

@@ -119,6 +119,108 @@
       "cta": { "label": "Deploy Hoteli for my restaurant", "message": "Hello Pizza Technologies, I'd like Hoteli deployed for my restaurant." }
     },
     {
+      "id": "lugha-zetu",
+      "name": "Lugha Zetu",
+      "tagline": "Learn Kenya's languages. Free, offline-first and built with native speakers.",
+      "category": "learning",
+      "kind": "Edtech · Languages",
+      "status": "ready",
+      "statusLabel": "Ready",
+      "featured": true,
+      "accent": "#d9541e",
+      "icon": "assets/img/icons/lugha-zetu.svg",
+      "description": "Lugha Zetu (“our languages” in Kiswahili) is a free, offline-first app for learning Kenyan languages: a full Kiswahili course, beta courses in Gĩkũyũ, Dholuo, Kalenjin, Maa, Af-Soomaali and Sheng, and a course builder where native speakers bring more. It has a learning path, streaks, XP, leagues and quests, with Twiga the giraffe as your guide. No ads, no paywalls and no account needed.",
+      "features": [
+        "A full Kiswahili course, plus beta courses in Gĩkũyũ, Dholuo, Kalenjin, Maa, Af-Soomaali and Sheng",
+        "Learning is never rationed: no hearts or energy by default, and every feature is free",
+        "Exercises for reading, listening, speaking and typing, plus stories, roleplay and a dictionary",
+        "Streaks with scheduled days off, XP, leagues, daily quests and Harambee teams",
+        "Tap any word for its meaning; Kiswahili verbs are broken into their parts",
+        "Works offline on cheap phones, with progress you can export",
+        "Native speakers record audio, review answers and build courses for more languages",
+        "Kenyan context everywhere: matatus, M-Pesa, Swahili time and a methali of the day"
+      ],
+      "tags": ["Kiswahili", "Kenyan languages", "Offline", "Free"],
+      "platforms": ["Android", "iOS", "Web"],
+      "version": "1.7.0",
+      "screenshots": [
+        { "src": "assets/img/shots/lugha-zetu-1.jpg", "alt": "The Kiswahili learning path on a computer", "kind": "desktop" },
+        { "src": "assets/img/shots/lugha-zetu-2.jpg", "alt": "Karibu! Twiga welcomes you to Lugha Zetu", "kind": "phone" },
+        { "src": "assets/img/shots/lugha-zetu-3.jpg", "alt": "Choosing a language to learn", "kind": "phone" },
+        { "src": "assets/img/shots/lugha-zetu-4.jpg", "alt": "Unit 1, Salamu: the learning path", "kind": "phone" },
+        { "src": "assets/img/shots/lugha-zetu-5.jpg", "alt": "A new word: jambo, hello", "kind": "phone" }
+      ],
+      "cta": { "label": "Get Lugha Zetu", "message": "Hello Pizza Technologies, I'd like to get Lugha Zetu. How can I install it?" }
+    },
+    {
+      "id": "msaidizi",
+      "name": "Msaidizi",
+      "tagline": "Trusted house help on demand: book a mama fua, cleaner or cook.",
+      "category": "services",
+      "kind": "On-demand · House help",
+      "status": "preview",
+      "statusNote": "Demo app · coming to Google Play and the App Store",
+      "accent": "#c9973f",
+      "icon": "assets/img/icons/msaidizi.svg",
+      "description": "Book house help in Kenya the way you book a ride. Drop a pin, pick a package and see an upfront price in KSh. The nearest good msaidizi is matched and travels over; you follow them live on the map and pay with M-Pesa or cash. Everyone is ID-verified. Its partner app, Mfanyikazi, is for the helpers.",
+      "features": [
+        "Four packages: Mama Fua (laundry), Usafi (cleaning), Mpishi (cooking) and Kila Kitu (all three, 15% cheaper)",
+        "An upfront, itemised price in KSh that updates as you fill in the booking",
+        "Book now or schedule one-off and recurring visits",
+        "Follow your msaidizi live on the map, from “on the way” to “done”",
+        "Pay with M-Pesa (with an optional tip) or cash, then rate the visit",
+        "Everyone is ID-verified; helpers can show a Certificate of Good Conduct",
+        "Safety: an SOS button, a link to share the booking with someone you trust, and reporting or blocking"
+      ],
+      "tags": ["House help", "M-Pesa", "Live tracking", "ID verified"],
+      "platforms": ["Android", "iOS"],
+      "links": [
+        { "label": "Download the demo APK", "url": "https://pizzatechke.github.io/mfanyikazi/download/msaidizi-demo.apk", "short": "Demo", "size": "25 MB", "requires": "Android 8.0 or newer" },
+        { "label": "Website", "url": "https://pizzatechke.github.io/mfanyikazi/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/msaidizi-1.jpg", "alt": "Msaidizi: trusted house help, on demand", "kind": "desktop" },
+        { "src": "assets/img/shots/msaidizi-2.jpg", "alt": "Choosing a package on the map", "kind": "phone" },
+        { "src": "assets/img/shots/msaidizi-3.jpg", "alt": "An upfront, itemised price", "kind": "phone" },
+        { "src": "assets/img/shots/msaidizi-4.jpg", "alt": "Following the msaidizi on the map", "kind": "phone" },
+        { "src": "assets/img/shots/msaidizi-5.jpg", "alt": "Paid by M-Pesa, then rating the visit", "kind": "phone" }
+      ]
+    },
+    {
+      "id": "mfanyikazi",
+      "name": "Mfanyikazi",
+      "tagline": "House-help jobs near you, paid by M-Pesa.",
+      "category": "services",
+      "kind": "On-demand · Jobs",
+      "status": "preview",
+      "statusNote": "Demo app · coming to Google Play and the App Store",
+      "accent": "#e0b25a",
+      "icon": "assets/img/icons/mfanyikazi.svg",
+      "description": "The app for the mama fuas, cleaners and cooks who take Msaidizi's jobs (mfanyikazi means “worker”). Get verified, go online, accept jobs near you and get paid by M-Pesa. Helpers keep 80% of the labour charge, plus all transport and tips.",
+      "features": [
+        "Get verified once: ID, selfie, next of kin and, optionally, a Certificate of Good Conduct",
+        "Go online or offline whenever you like",
+        "Job offers show the area, distance, tasks and exactly what you earn",
+        "Choose the homes you're happy to work in and set your days off",
+        "Directions to the client and a simple job flow, from “on my way” to “finish”",
+        "Today's earnings, jobs and rating, and a wallet that pays out to M-Pesa",
+        "Safety: SOS, sharing the job with someone you trust, and “Are you OK?” check-ins"
+      ],
+      "tags": ["Jobs", "M-Pesa payouts", "Verified helpers"],
+      "platforms": ["Android", "iOS"],
+      "links": [
+        { "label": "Download the demo APK", "url": "https://pizzatechke.github.io/mfanyikazi/download/mfanyikazi-demo.apk", "short": "Demo", "size": "25 MB", "requires": "Android 8.0 or newer" },
+        { "label": "Website", "url": "https://pizzatechke.github.io/mfanyikazi/mfanyikazi.html" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/mfanyikazi-1.jpg", "alt": "Mfanyikazi: get house-help jobs near you", "kind": "desktop" },
+        { "src": "assets/img/shots/mfanyikazi-2.jpg", "alt": "A new job request and what you earn", "kind": "phone" },
+        { "src": "assets/img/shots/mfanyikazi-3.jpg", "alt": "Directions to the client", "kind": "phone" },
+        { "src": "assets/img/shots/mfanyikazi-4.jpg", "alt": "Working on a job", "kind": "phone" },
+        { "src": "assets/img/shots/mfanyikazi-5.jpg", "alt": "The wallet, withdrawn to M-Pesa", "kind": "phone" }
+      ]
+    },
+    {
       "id": "kevi-collection",
       "name": "Ke Vi Collection",
       "tagline": "Affordable jewellery, ordered on WhatsApp and paid with M-Pesa.",
@@ -250,8 +352,10 @@
       ],
       "tags": ["Racing", "3D", "Offline", "No ads"],
       "platforms": ["Android"],
+      "version": "1.0",
       "links": [
-        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/sandstride-racer", "short": "Get" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/sandstride-racer.apk", "short": "Get", "size": "5.1 MB", "requires": "Android 7.0 or newer", "sha256": "357a44317680e1ee33e8fa2e8d437bb020154a871c03d3dfa6fdef5ea30be253" },
+        { "label": "itch.io page", "url": "https://pizzatech.itch.io/sandstride-racer" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/sandstride-1.jpg", "alt": "Racing at 300 km/h through Alpine Frost", "kind": "desktop" },
@@ -281,8 +385,10 @@
       ],
       "tags": ["Arcade", "Stacking", "Offline"],
       "platforms": ["Android"],
+      "version": "1.2.51",
       "links": [
-        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/pizza-stack", "short": "Get" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/pizza-stack.apk", "short": "Get", "size": "4.4 MB", "requires": "Android 7.0 or newer", "sha256": "c0e258452e87602278500b9dbffc57d672b8cdfc0b1882583f19bd9ac82d7ff3" },
+        { "label": "itch.io page", "url": "https://pizzatech.itch.io/pizza-stack" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/pizza-stack-1.jpg", "alt": "Pizza Stack title screen", "kind": "phone" },
@@ -346,39 +452,6 @@
         { "src": "assets/img/shots/cloudy-park-1.jpg", "alt": "The Cloudy Park pinball table", "kind": "desktop" },
         { "src": "assets/img/shots/cloudy-park-2.jpg", "alt": "Cloudy Park Untamed title screen", "kind": "desktop" }
       ]
-    },
-    {
-      "id": "lugha-yetu",
-      "name": "Lugha Yetu",
-      "tagline": "Learn Kenyan languages the fun way.",
-      "category": "learning",
-      "kind": "Edtech · Languages",
-      "status": "coming",
-      "accent": "#f3d07e",
-      "description": "Learn Kenyan languages the fun way: bite-sized, gamified lessons with streaks, XP and pronunciation practice.",
-      "features": [
-        "Bite-sized, gamified lessons",
-        "Streaks and XP to keep you going",
-        "Pronunciation practice"
-      ],
-      "tags": ["Kenyan languages", "Gamified", "Mobile"],
-      "platforms": ["Mobile"]
-    },
-    {
-      "id": "mfanyikazi",
-      "name": "Mfanyikazi & Msaidizi",
-      "tagline": "Call trusted house help on demand.",
-      "category": "services",
-      "kind": "On-demand · Jobs",
-      "status": "coming",
-      "accent": "#c9973f",
-      "monogram": "MM",
-      "description": "Call trusted house helps to work on demand, with real-time matching and dispatch, the way ride-hailing works.",
-      "features": [
-        "Request trusted house help on demand",
-        "Real-time matching and dispatch"
-      ],
-      "tags": ["On-demand", "Real-time matching", "House help"]
     },
     {
       "id": "ecclesia",

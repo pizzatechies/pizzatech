@@ -191,7 +191,10 @@
   const GAME_LINKS = window.PT.CONFIG.GAME_LINKS || {};
   $$('.gm-play').forEach((a) => {
     const url = GAME_LINKS[a.dataset.game];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+    if (!url) return;
+    a.href = url; a.hidden = false;
+    if (/^https?:/i.test(url)) { a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('download'); }
+    else { a.removeAttribute('target'); a.setAttribute('download', ''); } // a file on this site, e.g. an APK
   });
   const stkDrop = $('.stk-drop');
   const stkScore = $('.stk-score');

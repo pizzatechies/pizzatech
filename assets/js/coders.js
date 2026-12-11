@@ -83,18 +83,18 @@ CREATE INDEX idx_wallets_owner ON wallets(owner_id);`,
       ],
     },
     mobile: {
-      hc: '201,151,63', user: 'mobile', repo: 'lugha-yetu', widget: 'emulator',
+      hc: '201,151,63', user: 'mobile', repo: 'lugha-zetu', widget: 'emulator',
       snippets: [
         {
           file: 'lib/main.dart', lang: 'dart', label: 'DART', done: '✓ flutter build apk · 14.2 MB',
           cmd: 'flutter run -d pixel_8', out: ['Launching lib/main.dart on Pixel 8 …'],
-          code: `class LughaYetuApp extends StatelessWidget {
-  const LughaYetuApp({super.key});
+          code: `class LughaZetuApp extends StatelessWidget {
+  const LughaZetuApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Lugha Yetu',
+      title: 'Lugha Zetu',
       theme: PizzaTheme.savanna(),
       home: const LessonScreen(
         languages: ['Kiswahili', 'Gikuyu', 'Dholuo'],
@@ -131,7 +131,7 @@ fun handleUssd(session: UssdSession): UssdReply {
 from pizzatech.ml import SpeechTutor, Trainer
 
 model = SpeechTutor(languages=["sw", "ki", "luo"], size="small")
-trainer = Trainer(model, data="s3://lugha-yetu/voice-clips")
+trainer = Trainer(model, data="s3://lugha-zetu/voice-clips")
 
 for epoch in range(1, 11):
     loss, acc = trainer.fit_epoch()

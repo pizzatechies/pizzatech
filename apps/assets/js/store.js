@@ -24,7 +24,9 @@ const main = $('#main');
 const statusLabel = (app) => app.statusLabel || STATUSES[app.status]?.label || app.status;
 const catLabel = (id) => store.catById.get(id)?.label || id;
 const isExternal = (url) => /^https?:\/\//i.test(url);
-const linkAttrs = (url) => (isExternal(url) ? ' target="_blank" rel="noopener"' : '');
+const isDownload = (url) => /\.(apk|aab|zip|exe|msi|dmg)(?:[?#]|$)/i.test(url);
+const linkAttrs = (url) => (isDownload(url) ? ' download' : isExternal(url) ? ' target="_blank" rel="noopener"' : '');
+const linkIcon = (url) => ui(isDownload(url) ? 'download' : isExternal(url) ? 'external' : 'arrow');
 const whatsapp = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 const appUrl = (app) => `${location.origin}${location.pathname}#/app/${app.id}`;
 
@@ -151,7 +153,7 @@ function filterApps(f) {
 function card(app) {
   const link = app.links?.[0];
   const cta = link
-    ? `<a class="card-cta" href="${esc(link.url)}"${linkAttrs(link.url)} aria-label="${esc(link.label)}: ${esc(app.name)}">${esc(link.short || (app.status === 'live' ? 'Open' : 'Preview'))} ${ui('external')}</a>`
+    ? `<a class="card-cta" href="${esc(link.url)}"${linkAttrs(link.url)} aria-label="${esc(link.label)}: ${esc(app.name)}">${esc(link.short || (app.status === 'live' ? 'Open' : 'Preview'))} ${linkIcon(link.url)}</a>`
     : '';
   return `<article class="card" style="--accent:${esc(app.accent || '#e0b25a')}">
     <div class="card-icon">${appIcon(app, { label: false })}</div>
@@ -199,7 +201,7 @@ function spotlightSlide(app, i) {
       <div class="spot-meta">${pill(app)}${app.statusNote ? `<span class="muted">${esc(app.statusNote)}</span>` : ''}</div>
       <div class="spot-actions">
         <a class="btn btn-primary btn-sm" href="#/app/${esc(app.id)}"><span>View app</span>${ui('arrow')}</a>
-        ${link ? `<a class="btn btn-ghost btn-sm" href="${esc(link.url)}"${linkAttrs(link.url)}><span>${esc(link.label)}</span>${ui('external')}</a>` : ''}
+        ${link ? `<a class="btn btn-ghost btn-sm" href="${esc(link.url)}"${linkAttrs(link.url)}><span>${esc(link.label)}</span>${linkIcon(link.url)}</a>` : ''}
       </div>
     </div>
   </article>`;
@@ -379,6 +381,22 @@ function stopSpotlight() {
 }
 
 /* ---------- app page ---------- */
+function installHelp(app) {
+  const apk = (app.links || []).find((l) => /\.apk(?:[?#]|$)/i.test(l.url));
+  if (!apk) return '';
+  const facts = [app.version && `Version ${app.version}`, apk.size, apk.requires].filter(Boolean);
+  return `<section class="install" aria-label="Installing on Android">
+    <h2>Installing on Android</h2>
+    <ol>
+      <li>On your Android phone, tap <a href="${esc(apk.url)}"${linkAttrs(apk.url)}>${esc(apk.label)}</a>.</li>
+      <li>Open the file when the download finishes.</li>
+      <li>If your phone asks, allow your browser to install apps, then tap <b>Install</b>.</li>
+    </ol>
+    ${facts.length ? `<p class="install-facts">${facts.map(esc).join(' · ')}</p>` : ''}
+    ${apk.sha256 ? `<p class="install-hash"><span>SHA-256</span> <code>${esc(apk.sha256)}</code></p>` : ''}
+  </section>`;
+}
+
 function renderApp(app) {
   view.name = 'app';
   setMeta(`${app.name} — Pizza Technologies App Store`, `${app.name}: ${app.tagline}`);
@@ -396,6 +414,7 @@ function renderApp(app) {
     app.kind && ['Type', app.kind],
     ['Status', statusLabel(app) + (app.statusNote ? ` · ${app.statusNote}` : '')],
     app.platforms?.length && ['Platforms', app.platforms.join(' · ')],
+    app.version && ['Version', app.version],
     ['Made by', 'Pizza Technologies'],
   ].filter(Boolean);
 
@@ -415,8 +434,8 @@ function renderApp(app) {
           <div class="spot-meta">${pill(app)}${app.statusNote ? `<span class="muted">${esc(app.statusNote)}</span>` : ''}</div>
         </div>
         <div class="app-actions">
-          ${primary ? `<a class="btn btn-primary" href="${esc(primary.url)}"${linkAttrs(primary.url)}><span>${esc(primary.label)}</span>${ui(isExternal(primary.url) ? 'external' : 'arrow')}</a>` : ''}
-          ${more.map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}"${linkAttrs(l.url)}><span>${esc(l.label)}</span>${ui('external')}</a>`).join('')}
+          ${primary ? `<a class="btn btn-primary" href="${esc(primary.url)}"${linkAttrs(primary.url)}><span>${esc(primary.label)}</span>${linkIcon(primary.url)}</a>` : ''}
+          ${more.map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}"${linkAttrs(l.url)}><span>${esc(l.label)}</span>${linkIcon(l.url)}</a>`).join('')}
           <a class="btn ${primary ? 'btn-ghost' : 'btn-primary'}" href="${whatsapp(cta.message)}" target="_blank" rel="noopener" data-wa>${ui(app.status === 'coming' || app.status === 'development' ? 'bell' : 'chat')}<span>${esc(cta.label)}</span></a>
           <button type="button" class="btn btn-icon" id="share" aria-label="Share ${esc(app.name)}">${ui('share')}</button>
         </div>
@@ -436,13 +455,14 @@ function renderApp(app) {
           <h2>About ${esc(app.name)}</h2>
           <p>${esc(app.description || app.tagline)}</p>
           ${app.features?.length ? `<h2>What it does</h2><ul class="features">${app.features.map((f) => `<li>${ui('check')}<span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
+          ${installHelp(app)}
           ${app.tags?.length ? `<ul class="tags" aria-label="Tags">${app.tags.map((t) => `<li><a href="#/?q=${encodeURIComponent(t)}">${esc(t)}</a></li>`).join('')}</ul>` : ''}
         </div>
         <aside class="app-side">
           <h2>Details</h2>
           <dl class="details">${details.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           <div class="side-cta">
-            <p>${app.status === 'ready' || app.category === 'systems' ? 'Want this running for your organisation?' : 'Questions, or want something like this?'}</p>
+            <p>${app.category === 'systems' ? 'Want this running for your organisation?' : 'Questions, or want something like this?'}</p>
             <a class="btn btn-ghost btn-sm" href="${whatsapp(cta.message)}" target="_blank" rel="noopener">${ui('chat')}<span>WhatsApp us</span></a>
             <a class="btn btn-ghost btn-sm" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(app.name)}"><span>Email us</span></a>
           </div>

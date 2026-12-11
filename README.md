@@ -11,15 +11,15 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **Preloader** | The logo draws itself (ring, orbiting dots, slice, wordmark) while a terminal "bakes" the site |
 | **Hero** | Code-rain canvas, a procedural *circuit pizza* with electrons flowing along its traces, a slice that pulls away with cheese strings, 3D-orbiting tech tags and mouse parallax |
 | **Studio** | A manifesto that lights up word by word as you scroll, plus animated counters |
-| **The Kitchen** | Four live engineering workstations over an animated circuit board. Each has an IDE typing real code for our products plus a live tool panel: browser preview with performance scores, Go test runner with a traffic graph, Lugha Yetu on a device emulator, and an AI training chart with GPU telemetry |
-| **Live Build** | An IDE types a component tree while a phone assembles the matching UI piece by piece, then deploys with confetti. It alternates between Aurex and Lugha Yetu |
+| **The Kitchen** | Four live engineering workstations over an animated circuit board. Each has an IDE typing real code for our products plus a live tool panel: browser preview with performance scores, Go test runner with a traffic graph, Lugha Zetu on a device emulator, and an AI training chart with GPU telemetry |
+| **Live Build** | An IDE types a component tree while a phone assembles the matching UI piece by piece, then deploys with confetti. It alternates between Aurex and Lugha Zetu |
 | **The Menu** | Services as 3D-tilt cards with animated icons and rotating gradient borders |
 | **Academy** | Cyber security and coding training tracks, with a live *cyber range*: a shield blocks incoming attacks while a threat log streams |
 | **The Book** | A 3D rotating book of *The Silicon Savannah Fortress: Where African Innovation Meets Digital Security* by Keith Baraka Kaunda, on a circuit-board backdrop |
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
 | **Reach** | A draggable dotted globe with Africa lit up and data arcs to cities worldwide |
-| **Portfolio** | Websites (Ke Vi Collection, Nuvoré Perfume and Life Source Church Kenya live, Glow by Wanji in development) with real screenshots, four published games with free itch.io downloads (Sandstride Racer, Pizza Stack, Tennis Mayhem and Cloudy Park Untamed), three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
+| **Portfolio** | Websites (Ke Vi Collection, Nuvoré Perfume and Life Source Church Kenya live, Glow by Wanji in development) with real screenshots, four published games (Sandstride Racer and Pizza Stack as APKs hosted on this site; Tennis Mayhem and Cloudy Park Untamed on itch.io), three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
 | **Order** | A pizza-order-style contact form with an animated Order → Plan → Build → Ship pipeline. It hands the enquiry to the visitor's email app |
 
 All animation pauses when it's offscreen. `prefers-reduced-motion` is respected. The layout works from 320px phones up to large desktops.
@@ -44,7 +44,7 @@ Edit the values at the top of `assets/js/core.js`:
 const CONFIG = {
   CONTACT_EMAIL: 'info@pizzatechnologies.co.ke', // where order tickets & enquiries go
   BOOK_URL: '',                                 // store link for "The Silicon Savannah Fortress"
-  GAME_LINKS: { sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // itch.io download links
+  GAME_LINKS: { sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // APKs in downloads/ or itch.io pages
 };
 ```
 
@@ -56,6 +56,7 @@ const CONFIG = {
 
 - **Social links** in the footer point to `#`. Add your GitHub, LinkedIn, X and Instagram URLs in `index.html`.
 - **Websites, projects and games**: edit the `.site`, `.project` and `.game` cards in `index.html`. Website thumbnails and game screenshots live in `assets/img/work/`. Each game's download button uses its link in `GAME_LINKS` (the link in `index.html` is the fallback).
+- **APK downloads**: Android builds we host ourselves live in [`downloads/`](downloads/) (`sandstride-racer.apk`, `pizza-stack.apk`) and are served at `https://pizzatechnologies.dpdns.org/downloads/<file>.apk`. To ship an update, replace the file under the same name, then update the version, size and SHA-256 (`sha256sum downloads/<file>.apk`) on the game card and in `apps/data/apps.json`. GitHub refuses files over 100 MB and every version stays in the repository's history, so keep big builds (such as Cloudy Park's 249 MB Windows zip) on itch.io.
 - **Book cover**: the 3D book uses a vector recreation of the cover. To use the original photo, save it as `assets/img/book-cover.jpg` and replace the `<svg class="book-cover" …>…</svg>` inside `.book-front` with `<img class="book-cover" src="assets/img/book-cover.jpg" alt="">`.
 - **Team photos**: the Kitchen shows workstations rather than people. To feature your engineers, add photos to `assets/img/` and place them in the `.station-info` blocks.
 - **Academy tracks**: modules and tools are listed in the `#academy` section of `index.html`.

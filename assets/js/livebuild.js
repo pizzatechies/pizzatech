@@ -57,9 +57,9 @@
       ],
     },
     {
-      name: 'lugha-yetu', file: 'learn.jsx', caption: 'Lugha Yetu · prototype', theme: 'lugha',
+      name: 'lugha-zetu', file: 'learn.jsx', caption: 'Lugha Zetu · prototype', theme: 'lugha',
       steps: [
-        { code: `// app/learn.jsx — Lugha Yetu\nimport { Screen } from '@pizzatech/ui';\n\nexport default function Learn() {\n  return (\n    <Screen theme="lugha">\n` },
+        { code: `// app/learn.jsx — Lugha Zetu\nimport { Screen } from '@pizzatech/ui';\n\nexport default function Learn() {\n  return (\n    <Screen theme="lugha">\n` },
         { code: `      <Streak days={12} />\n`, comp: 'streak', label: '<Streak/>' },
         { code: `      <LessonCard unit={2} />\n`, comp: 'lesson', label: '<LessonCard/>' },
         { code: `      <WordDeck size={4} />\n`, comp: 'words', label: '<WordDeck/>' },
