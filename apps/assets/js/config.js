@@ -12,7 +12,7 @@ export const CONFIG = {
   // WhatsApp number in international format, digits only (no +, no spaces).
   whatsapp: '254184585411',
 
-  email: 'info@pizzatechnologies.co.ke',
+  email: 'pizzatechnologies254@gmail.com',
 };
 
 // Status values an app can have in data/apps.json, in display order.

@@ -42,7 +42,7 @@ Edit the values at the top of `assets/js/core.js`:
 
 ```js
 const CONFIG = {
-  CONTACT_EMAIL: 'info@pizzatechnologies.co.ke', // where order tickets & enquiries go
+  CONTACT_EMAIL: 'pizzatechnologies254@gmail.com', // where order tickets & enquiries go
   BOOK_URL: '',                                 // store link for "The Silicon Savannah Fortress"
   GAME_LINKS: { sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // APKs in downloads/ or itch.io pages
 };
