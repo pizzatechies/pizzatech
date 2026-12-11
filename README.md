@@ -19,7 +19,7 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
 | **Reach** | A draggable dotted globe with Africa lit up and data arcs to cities worldwide |
-| **Portfolio** | Three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
+| **Portfolio** | Websites (Ke Vi Collection and Nuvoré Perfume live, Glow by Wanji in development) with real screenshots, three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
 | **Order** | A pizza-order-style contact form with an animated Order → Plan → Build → Ship pipeline. It hands the enquiry to the visitor's email app |
 
 All animation pauses when it's offscreen. `prefers-reduced-motion` is respected. The layout works from 320px phones up to large desktops.
