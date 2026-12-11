@@ -79,7 +79,7 @@ GitHub also runs the same check on every push that changes the store.
 | `icon` | | Path to real artwork (square image) instead of the generated monogram. |
 | `monogram` | | Override the 1–2 letters on the generated icon. |
 | `description`, `features`, `tags`, `platforms` | | Shown on the app page. Tags are clickable searches. |
-| `links` | | Buttons. The first one is the main button and powers the card's *Open*/*Preview* button. |
+| `links` | | Buttons. The first one is the main button and powers the card's *Open*/*Preview* button. Add `"short": "Get"` to a link to change that card button's word. |
 | `screenshots` | | Shown in the gallery. `kind` is `desktop` (16:10) or `phone` (tall). |
 | `cta` | | Custom WhatsApp button: `label` and the pre-filled `message`. |
 | `hidden` | | `true` keeps the entry in the file but out of the store. |
@@ -99,14 +99,14 @@ Flutter web and so on) can be hosted right here, at `https://pizzatechnologies.d
 1. Build the app with **relative paths**. For example, with Vite set `base: './'`;
    with Flutter run `flutter build web --base-href /apps/<app-id>/`.
 2. Copy the build output into a folder in `apps/` named after the app's `id`, for example
-   `apps/pizza-stack/`. It must contain an `index.html`.
+   `apps/my-game/`. It must contain an `index.html`.
 3. Point the app's first link at the folder, relative to the store:
 
    ```json
-   "links": [ { "label": "Play now", "url": "pizza-stack/" } ]
+   "links": [ { "label": "Play now", "url": "my-game/" } ]
    ```
 
-4. Run the check (it confirms `apps/pizza-stack/index.html` exists), commit and push.
+4. Run the check (it confirms `apps/my-game/index.html` exists), commit and push.
 
 Apps that need a server or database (APIs, logins, payments) should be deployed on their own host
 and listed with an external link instead.

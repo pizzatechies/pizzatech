@@ -63,6 +63,7 @@ for (const [i, a] of (data.apps || []).entries()) {
     } else if (!localExists(l.url.endsWith('/') ? l.url + 'index.html' : l.url)) {
       problems.push(`${where}: links[${j}] points to "${l.url}", which is not a web address or a file in this repo`);
     }
+    if (l.short && l.short.length > 10) warn.push(`${where}: links[${j}].short is long; keep it to a word or two, like "Get"`);
   }
   for (const [j, s] of (a.screenshots || []).entries()) {
     if (!s.src) { problems.push(`${where}: screenshots[${j}] needs "src"`); continue; }

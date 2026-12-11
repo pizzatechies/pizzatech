@@ -151,7 +151,7 @@ function filterApps(f) {
 function card(app) {
   const link = app.links?.[0];
   const cta = link
-    ? `<a class="card-cta" href="${esc(link.url)}"${linkAttrs(link.url)} aria-label="${esc(link.label)}: ${esc(app.name)}">${app.status === 'live' ? 'Open' : 'Preview'} ${ui('external')}</a>`
+    ? `<a class="card-cta" href="${esc(link.url)}"${linkAttrs(link.url)} aria-label="${esc(link.label)}: ${esc(app.name)}">${esc(link.short || (app.status === 'live' ? 'Open' : 'Preview'))} ${ui('external')}</a>`
     : '';
   return `<article class="card" style="--accent:${esc(app.accent || '#e0b25a')}">
     <div class="card-icon">${appIcon(app, { label: false })}</div>

@@ -19,7 +19,7 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
 | **Reach** | A draggable dotted globe with Africa lit up and data arcs to cities worldwide |
-| **Portfolio** | Websites (Ke Vi Collection and Nuvoré Perfume live, Glow by Wanji in development) with real screenshots, three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
+| **Portfolio** | Websites (Ke Vi Collection, Nuvoré Perfume and Life Source Church Kenya live, Glow by Wanji in development) with real screenshots, four published games with free itch.io downloads (Sandstride Racer, Pizza Stack, Tennis Mayhem and Cloudy Park Untamed), three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
 | **Order** | A pizza-order-style contact form with an animated Order → Plan → Build → Ship pipeline. It hands the enquiry to the visitor's email app |
 
 All animation pauses when it's offscreen. `prefers-reduced-motion` is respected. The layout works from 320px phones up to large desktops.
@@ -44,7 +44,7 @@ Edit the values at the top of `assets/js/core.js`:
 const CONFIG = {
   CONTACT_EMAIL: 'info@pizzatechnologies.co.ke', // where order tickets & enquiries go
   BOOK_URL: '',                                 // store link for "The Silicon Savannah Fortress"
-  GAME_LINKS: { pizzaStack: '', tennisMayhem: '', cloudyPark: '' }, // store / play links
+  GAME_LINKS: { sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // itch.io download links
 };
 ```
 
@@ -55,7 +55,7 @@ const CONFIG = {
 ## Things to personalise
 
 - **Social links** in the footer point to `#`. Add your GitHub, LinkedIn, X and Instagram URLs in `index.html`.
-- **Websites, projects and games**: edit the `.site`, `.project` and `.game` cards in `index.html`. Website thumbnails live in `assets/img/work/`. Game genres and blurbs are written from the game titles, so adjust them to match the real games.
+- **Websites, projects and games**: edit the `.site`, `.project` and `.game` cards in `index.html`. Website thumbnails and game screenshots live in `assets/img/work/`. Each game's download button uses its link in `GAME_LINKS` (the link in `index.html` is the fallback).
 - **Book cover**: the 3D book uses a vector recreation of the cover. To use the original photo, save it as `assets/img/book-cover.jpg` and replace the `<svg class="book-cover" …>…</svg>` inside `.book-front` with `<img class="book-cover" src="assets/img/book-cover.jpg" alt="">`.
 - **Team photos**: the Kitchen shows workstations rather than people. To feature your engineers, add photos to `assets/img/` and place them in the `.station-info` blocks.
 - **Academy tracks**: modules and tools are listed in the `#academy` section of `index.html`.

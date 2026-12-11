@@ -1,11 +1,12 @@
 {
   "categories": [
-    { "id": "systems",  "label": "Management systems",  "blurb": "Software that runs restaurants, properties, schools, churches and shops." },
-    { "id": "fintech",  "label": "Fintech",             "blurb": "Payments, wallets and money tools on African rails." },
-    { "id": "commerce", "label": "Online shops",        "blurb": "Storefronts that sell, take M-Pesa and close on WhatsApp." },
-    { "id": "learning", "label": "Learning",            "blurb": "Courses, languages and skills, made for learners here." },
-    { "id": "services", "label": "Bookings & services", "blurb": "Book appointments and find help on demand." },
-    { "id": "games",    "label": "Games",               "blurb": "Quick, fun games from our studio." }
+    { "id": "systems",   "label": "Management systems",   "blurb": "Software that runs restaurants, properties, schools, churches and shops." },
+    { "id": "fintech",   "label": "Fintech",              "blurb": "Payments, wallets and money tools on African rails." },
+    { "id": "commerce",  "label": "Online shops",         "blurb": "Storefronts that sell, take M-Pesa and close on WhatsApp." },
+    { "id": "learning",  "label": "Learning",             "blurb": "Courses, languages and skills, made for learners here." },
+    { "id": "services",  "label": "Bookings & services",  "blurb": "Book appointments and find help on demand." },
+    { "id": "community", "label": "Churches & community", "blurb": "Websites for churches, ministries and community groups." },
+    { "id": "games",     "label": "Games",                "blurb": "Games made by our studio. Free to download on itch.io." }
   ],
 
   "apps": [
@@ -171,6 +172,34 @@
       "cta": { "label": "Get a shop like this", "message": "Hello Pizza Technologies, I saw Nuvoré Perfume on your App Store and I'd like an online shop like it." }
     },
     {
+      "id": "life-source-church",
+      "name": "Life Source Church Kenya",
+      "tagline": "A church website with service times, online prayer and M-Pesa giving.",
+      "category": "community",
+      "kind": "Website · Church",
+      "status": "live",
+      "accent": "#d6b04a",
+      "description": "The website for Life Source Church Kenya, “an oasis of healing”. Visitors see this week's gatherings and what's up next, join Tuesday prayers and Thursday Bible study on Google Meet, add services to their calendar, give by M-Pesa and send a prayer request.",
+      "features": [
+        "Weekly gatherings in East Africa Time, with an “Up next” card for the next service",
+        "One-tap links to join online prayer and Bible study on Google Meet",
+        "Add any gathering to Google Calendar or Apple / Outlook (.ics)",
+        "Give page with the M-Pesa till number, a copy button and step-by-step instructions",
+        "Contact form for questions, prayer requests and first visits, plus directions on Google Maps",
+        "About page with the church's story and its pastors"
+      ],
+      "tags": ["Church website", "Events calendar", "M-Pesa giving", "Google Meet"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Visit the site", "url": "https://lifesourcechurch254.co.ke/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/lifesource-desktop.jpg", "alt": "Life Source Church Kenya home page", "kind": "desktop" },
+        { "src": "assets/img/shots/lifesource-phone.jpg", "alt": "Life Source Church Kenya on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Get a church website like this", "message": "Hello Pizza Technologies, I saw Life Source Church Kenya on your App Store and I'd like a website like it for our church." }
+    },
+    {
       "id": "glow-by-wanji",
       "name": "Glow by Wanji",
       "tagline": "Lash extensions and makeup, booked straight to WhatsApp.",
@@ -197,37 +226,126 @@
       "cta": { "label": "Get a booking site like this", "message": "Hello Pizza Technologies, I saw Glow by Wanji on your App Store and I'd like a booking site like it." }
     },
     {
-      "id": "pizza-stack",
-      "name": "Pizza Stack",
-      "tagline": "Stack the pizza boxes as high as you dare.",
+      "id": "sandstride-racer",
+      "name": "Sandstride Racer",
+      "tagline": "Free-roam 3D supercar racing. Drift, jump, customise. No ads, ever.",
       "category": "games",
-      "kind": "Arcade",
+      "kind": "Racing · 3D",
       "status": "live",
       "statusLabel": "Published",
+      "statusNote": "Free",
+      "featured": true,
+      "accent": "#e0a64a",
+      "icon": "assets/img/icons/sandstride-racer.jpg",
+      "description": "Tear through four hand-crafted worlds in a free-roam 3D supercar racer made by Pizza Technologies. Weave through traffic at 300 km/h, drift through sweeping bends, launch off ramps and chain near misses into big combos, then tune and customise your car in the showroom. No ads, no pop-ups, no tracking and no pay-to-win.",
+      "features": [
+        "Steer freely across a winding four-lane 3D highway: this isn't a lane-switcher",
+        "Drift, jump and chain near misses into combos that refill your nitro",
+        "Four worlds: Neon City, Desert Canyon, Coastal Highway and Alpine Frost",
+        "9 supercars, each with its own handling, top speed and engine sound",
+        "Showroom tuning: performance upgrades, paint, finishes, liveries, wheels, body kits and FX",
+        "Five control modes, including a steering wheel, tilt and keyboard",
+        "Original EDM soundtrack, missions and a daily reward streak",
+        "Plays fully offline. No ads, ever"
+      ],
+      "tags": ["Racing", "3D", "Offline", "No ads"],
+      "platforms": ["Android"],
+      "links": [
+        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/sandstride-racer", "short": "Get" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/sandstride-1.jpg", "alt": "Racing at 300 km/h through Alpine Frost", "kind": "desktop" },
+        { "src": "assets/img/shots/sandstride-2.jpg", "alt": "Sandstride Racer: no ads, ever", "kind": "desktop" },
+        { "src": "assets/img/shots/sandstride-3.jpg", "alt": "Painting the RAIDEN GT-X in the showroom", "kind": "desktop" },
+        { "src": "assets/img/shots/sandstride-4.jpg", "alt": "Tuning the AURELLE W16's engine, turbo, nitro and grip", "kind": "desktop" }
+      ]
+    },
+    {
+      "id": "pizza-stack",
+      "name": "Pizza Stack",
+      "tagline": "Drop the layers and stack the tallest pizza you can.",
+      "category": "games",
+      "kind": "Arcade · Stacking",
+      "status": "live",
+      "statusLabel": "Published",
+      "statusNote": "Free",
       "accent": "#e8bb5c",
-      "description": "Stack the pizza boxes as high as you dare. One wobble too many and the tower comes crashing down."
+      "icon": "assets/img/icons/pizza-stack.jpg",
+      "description": "An addictive stacking game made by Pizza Technologies. Drop each pizza layer onto the stack, land perfect drops and see how tall your pizza can get. Earn coins, complete daily missions and keep your daily reward streak alive.",
+      "features": [
+        "Tap to drop each layer and line it up for a perfect drop",
+        "Score, layers and perfect drops counted every run, with your best score saved",
+        "Coins to earn and a shop to spend them in",
+        "New missions every day and a seven-day reward streak",
+        "Plays offline"
+      ],
+      "tags": ["Arcade", "Stacking", "Offline"],
+      "platforms": ["Android"],
+      "links": [
+        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/pizza-stack", "short": "Get" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/pizza-stack-1.jpg", "alt": "Pizza Stack title screen", "kind": "phone" },
+        { "src": "assets/img/shots/pizza-stack-2.jpg", "alt": "A tall pizza stack mid-run", "kind": "phone" },
+        { "src": "assets/img/shots/pizza-stack-3.jpg", "alt": "Game over: score, best, layers and perfect drops", "kind": "phone" },
+        { "src": "assets/img/shots/pizza-stack-4.jpg", "alt": "Daily reward streak and today's missions", "kind": "phone" }
+      ]
     },
     {
       "id": "tennis-mayhem",
       "name": "Tennis Mayhem",
-      "tagline": "Fast, frantic, over-the-top tennis.",
+      "tagline": "Fast, frantic, swipe-to-play tennis for all ages.",
       "category": "games",
-      "kind": "Sports",
+      "kind": "Sports · Tennis",
       "status": "live",
       "statusLabel": "Published",
+      "statusNote": "Free",
       "accent": "#f3d07e",
-      "description": "Fast, frantic, over-the-top tennis where every rally can turn into total mayhem."
+      "description": "A tennis game made by Pizza Technologies, built for all ages and for maximum fun. Swipe to hit, win your matches in front of a packed crowd and lift the trophy at the end of each tournament.",
+      "features": [
+        "Swipe to play: one-finger controls anyone can pick up",
+        "Tournaments, with a trophy and a bonus for the winner",
+        "Match point moments in front of a packed stadium",
+        "Built for all ages"
+      ],
+      "tags": ["Sports", "Tennis", "All ages"],
+      "platforms": ["Android"],
+      "links": [
+        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/tennis-mayhem", "short": "Get" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/tennis-mayhem-1.jpg", "alt": "Tournament start: swipe to play", "kind": "phone" },
+        { "src": "assets/img/shots/tennis-mayhem-2.jpg", "alt": "A rally in front of the crowd", "kind": "phone" },
+        { "src": "assets/img/shots/tennis-mayhem-3.jpg", "alt": "Match point", "kind": "phone" },
+        { "src": "assets/img/shots/tennis-mayhem-4.jpg", "alt": "Winning the tournament trophy", "kind": "phone" }
+      ]
     },
     {
       "id": "cloudy-park-untamed",
       "name": "Cloudy Park Untamed",
-      "tagline": "Run, jump and explore where nothing stays tame for long.",
+      "tagline": "A 3D pinball table set in a wild jungle park.",
       "category": "games",
-      "kind": "Adventure",
+      "kind": "Pinball · 3D",
       "status": "live",
       "statusLabel": "Published",
+      "statusNote": "Free",
       "accent": "#f8e3a3",
-      "description": "A wild, colourful adventure through Cloudy Park. Run, jump and explore where nothing stays tame for long."
+      "description": "Cloudy Park Untamed is a 3D pinball game made by Pizza Technologies. Launch the ball across a colourful jungle table, keep it alive with the flippers and chase score multipliers, extra balls and the ball saver.",
+      "features": [
+        "A fully 3D pinball table in a jungle park",
+        "Score multipliers up to ×10, extra balls and a ball saver",
+        "Choose your language from the title screen",
+        "Free download for Windows"
+      ],
+      "tags": ["Pinball", "3D", "Windows"],
+      "platforms": ["Windows"],
+      "links": [
+        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/cloudypark", "short": "Get" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/cloudy-park-1.jpg", "alt": "The Cloudy Park pinball table", "kind": "desktop" },
+        { "src": "assets/img/shots/cloudy-park-2.jpg", "alt": "Cloudy Park Untamed title screen", "kind": "desktop" }
+      ]
     },
     {
       "id": "lugha-yetu",
@@ -249,12 +367,12 @@
     {
       "id": "mfanyikazi",
       "name": "Mfanyikazi & Msaidizi",
-      "monogram": "MM",
       "tagline": "Call trusted house help on demand.",
       "category": "services",
       "kind": "On-demand · Jobs",
       "status": "coming",
       "accent": "#c9973f",
+      "monogram": "MM",
       "description": "Call trusted house helps to work on demand, with real-time matching and dispatch, the way ride-hailing works.",
       "features": [
         "Request trusted house help on demand",
