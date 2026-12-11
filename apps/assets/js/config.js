@@ -1,0 +1,25 @@
+/* =========================================================
+   Store settings — edit these to change contacts and links.
+   The app catalogue itself lives in data/apps.json.
+   ========================================================= */
+
+export const CONFIG = {
+  storeName: 'Pizza Technologies App Store',
+
+  // The main company website, relative to this page. Every "Pizza Technologies" link points here.
+  mainSite: '../',
+
+  // WhatsApp number in international format, digits only (no +, no spaces).
+  whatsapp: '254184585411',
+
+  email: 'info@pizzatechnologies.co.ke',
+};
+
+// Status values an app can have in data/apps.json, in display order.
+export const STATUSES = {
+  live:        { label: 'Live',            short: 'Live' },
+  preview:     { label: 'Preview live',    short: 'Preview' },
+  ready:       { label: 'Ready to deploy', short: 'Ready' },
+  development: { label: 'In development',  short: 'In dev' },
+  coming:      { label: 'Coming soon',     short: 'Soon' },
+};

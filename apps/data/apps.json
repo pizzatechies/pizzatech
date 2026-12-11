@@ -1,0 +1,313 @@
+{
+  "categories": [
+    { "id": "systems",  "label": "Management systems",  "blurb": "Software that runs restaurants, properties, schools, churches and shops." },
+    { "id": "fintech",  "label": "Fintech",             "blurb": "Payments, wallets and money tools on African rails." },
+    { "id": "commerce", "label": "Online shops",        "blurb": "Storefronts that sell, take M-Pesa and close on WhatsApp." },
+    { "id": "learning", "label": "Learning",            "blurb": "Courses, languages and skills, made for learners here." },
+    { "id": "services", "label": "Bookings & services", "blurb": "Book appointments and find help on demand." },
+    { "id": "games",    "label": "Games",               "blurb": "Quick, fun games from our studio." }
+  ],
+
+  "apps": [
+    {
+      "id": "tenantflex",
+      "name": "TenantFlex",
+      "tagline": "Every bill and every payment for your complex, in one place.",
+      "category": "systems",
+      "kind": "Proptech · Billing",
+      "status": "preview",
+      "statusNote": "Live demo · launching soon",
+      "featured": true,
+      "accent": "#e8bb5c",
+      "description": "Tenancy, billing and payments for business and shopping complexes. Tenants see every charge and pay rent, electricity and water by M-Pesa, Airtel Money, card or bank, and get a receipt instantly. Management bills, collects, issues receipts and talks to tenants in one system.",
+      "features": [
+        "Tenants see every charge and pay rent, electricity and water in the app",
+        "Pay by M-Pesa, Airtel Money, T-Kash, card or bank transfer, plus cash at the office",
+        "Receipts issued the moment a payment completes, downloadable as PDF",
+        "Rent billed automatically on your billing day; meter readings become electricity and water bills",
+        "Two apps: one for tenants, one for complex management",
+        "Message tenants and post notices from the management app",
+        "Works for any number of complexes: malls, plazas, office parks and markets"
+      ],
+      "tags": ["M-Pesa", "Airtel Money", "Instant receipts", "Tenant app", "Manager app"],
+      "platforms": ["Web", "Windows", "Android", "iOS", "USSD"],
+      "links": [
+        { "label": "Try the live demo", "url": "https://pizzatechies.github.io/flexhub/demo.html" },
+        { "label": "Website", "url": "https://pizzatechies.github.io/flexhub/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/tenantflex-desktop.jpg", "alt": "TenantFlex website with the tenant and manager apps", "kind": "desktop" },
+        { "src": "assets/img/shots/tenantflex-phone.jpg", "alt": "TenantFlex on a phone", "kind": "phone" },
+        { "src": "assets/img/shots/tenantflex-demo-desktop.jpg", "alt": "TenantFlex live demo page", "kind": "desktop" },
+        { "src": "assets/img/shots/tenantflex-demo-phone.jpg", "alt": "TenantFlex live demo on a phone", "kind": "phone" }
+      ]
+    },
+    {
+      "id": "aurex",
+      "name": "Aurex",
+      "tagline": "Money, AI and markets, all in one place.",
+      "category": "fintech",
+      "kind": "Fintech · AI",
+      "status": "preview",
+      "statusNote": "Overview live · launching soon",
+      "featured": true,
+      "accent": "#e0b25a",
+      "description": "Peer-to-peer payments, a multi-provider AI hub and AI-assisted trading in one web app. Multi-currency wallets run on a double-entry ledger, with M-Pesa and MTN MoMo rails for paying in and out.",
+      "features": [
+        "Send and request money by @handle in 19 currencies",
+        "Pay in and out with M-Pesa, MTN MoMo, PayPal, Skrill or a bank",
+        "Chat with models from 11 AI providers in one place",
+        "Practise trading stocks, crypto and futures in a free demo account",
+        "AI analyst suggestions that need your confirmation before any trade",
+        "Multi-currency wallets on a double-entry ledger"
+      ],
+      "tags": ["P2P payments", "AI hub", "AI trading", "M-Pesa", "MTN MoMo"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Project overview", "url": "https://pizzatechies.github.io/P2P/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/aurex-desktop.jpg", "alt": "Aurex overview page", "kind": "desktop" },
+        { "src": "assets/img/shots/aurex-phone.jpg", "alt": "Aurex overview on a phone", "kind": "phone" }
+      ]
+    },
+    {
+      "id": "amber",
+      "name": "Amber",
+      "tagline": "Learn from people who do the work.",
+      "category": "learning",
+      "kind": "E-learning · Marketplace",
+      "status": "preview",
+      "statusNote": "Preview live · full launch soon",
+      "featured": true,
+      "accent": "#f3d07e",
+      "description": "An online learning marketplace: practical courses from working professionals, with lifetime access, certificates and an instructor studio for publishing and earning.",
+      "features": [
+        "Practical courses made by working professionals",
+        "Learn at your own pace with lifetime access",
+        "Earn a certificate when you finish a course",
+        "Instructor studio for publishing courses and earning",
+        "Browse by category, search, and see what's popular or highest rated"
+      ],
+      "tags": ["Course marketplace", "Instructor studio", "Certificates"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "View the preview", "url": "https://pizzatechies.github.io/amber/demo/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/amber-desktop.jpg", "alt": "Amber course marketplace home page", "kind": "desktop" },
+        { "src": "assets/img/shots/amber-phone.jpg", "alt": "Amber on a phone", "kind": "phone" }
+      ]
+    },
+    {
+      "id": "hoteli",
+      "name": "Hoteli",
+      "tagline": "A complete restaurant management system, ready to run yours.",
+      "category": "systems",
+      "kind": "Restaurants",
+      "status": "ready",
+      "statusNote": "Built, tested and ready to deploy",
+      "featured": true,
+      "accent": "#e8bb5c",
+      "description": "A complete restaurant management system. Fully built and tested, it is finished and ready to be deployed for your restaurant.",
+      "features": [
+        "Fully built and tested",
+        "Deployed and set up for your restaurant by our team"
+      ],
+      "tags": ["Restaurants", "Management system", "Ready to deploy"],
+      "cta": { "label": "Deploy Hoteli for my restaurant", "message": "Hello Pizza Technologies, I'd like Hoteli deployed for my restaurant." }
+    },
+    {
+      "id": "kevi-collection",
+      "name": "Ke Vi Collection",
+      "tagline": "Affordable jewellery, ordered on WhatsApp and paid with M-Pesa.",
+      "category": "commerce",
+      "kind": "E-commerce · Jewellery",
+      "status": "live",
+      "featured": true,
+      "accent": "#e8bb5c",
+      "description": "An online jewellery shop for affordable earrings, necklaces and bracelets. Browse the collection, add to bag and order on WhatsApp, with M-Pesa payment and delivery across Kenya.",
+      "features": [
+        "Product catalogue with categories, search and sorting",
+        "Add pieces to a bag and send the whole order on WhatsApp, or buy one instantly",
+        "M-Pesa payment",
+        "Delivery across Kenya"
+      ],
+      "tags": ["Product catalogue", "WhatsApp ordering", "M-Pesa"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Visit the shop", "url": "https://kevicollection.dpdns.org/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/kevi-desktop.jpg", "alt": "Ke Vi Collection home page", "kind": "desktop" },
+        { "src": "assets/img/shots/kevi-phone.jpg", "alt": "Ke Vi Collection on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Get a shop like this", "message": "Hello Pizza Technologies, I saw Ke Vi Collection on your App Store and I'd like an online shop like it." }
+    },
+    {
+      "id": "nuvore",
+      "name": "Nuvoré Perfume",
+      "tagline": "A perfume house storefront with twelve fragrances and WhatsApp checkout.",
+      "category": "commerce",
+      "kind": "E-commerce · Fragrance",
+      "status": "live",
+      "accent": "#e8bb5c",
+      "description": "A perfume house storefront: twelve fragrances filtered by scent family, a shopping cart and WhatsApp checkout, with prices from KSh 650 to KSh 8,000.",
+      "features": [
+        "Twelve fragrances, filtered by scent family",
+        "Shopping cart with WhatsApp checkout",
+        "Prices from KSh 650 to KSh 8,000",
+        "Nationwide delivery"
+      ],
+      "tags": ["Shop & cart", "Scent filters", "WhatsApp checkout"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Visit the shop", "url": "https://pizzatechies.github.io/nuvore/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/nuvore-desktop.jpg", "alt": "Nuvoré Perfume home page", "kind": "desktop" },
+        { "src": "assets/img/shots/nuvore-phone.jpg", "alt": "Nuvoré Perfume on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Get a shop like this", "message": "Hello Pizza Technologies, I saw Nuvoré Perfume on your App Store and I'd like an online shop like it." }
+    },
+    {
+      "id": "glow-by-wanji",
+      "name": "Glow by Wanji",
+      "tagline": "Lash extensions and makeup, booked straight to WhatsApp.",
+      "category": "services",
+      "kind": "Beauty · Bookings",
+      "status": "development",
+      "statusNote": "Preview available",
+      "accent": "#c9973f",
+      "description": "A booking site for lash extensions and makeup: a full lash menu with prices, a lash-shape previewer and appointments sent straight to WhatsApp.",
+      "features": [
+        "Full lash menu with full-set and refill prices",
+        "Lash-shape previewer: see every set in your favourite shape",
+        "Appointments sent straight to WhatsApp"
+      ],
+      "tags": ["Price menu", "Lash previewer", "WhatsApp booking"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Preview the site", "url": "https://pizzatechies.github.io/lash/#lashes" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/glow-desktop.jpg", "alt": "Glow by Wanji home page", "kind": "desktop" },
+        { "src": "assets/img/shots/glow-phone.jpg", "alt": "Glow by Wanji on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Get a booking site like this", "message": "Hello Pizza Technologies, I saw Glow by Wanji on your App Store and I'd like a booking site like it." }
+    },
+    {
+      "id": "pizza-stack",
+      "name": "Pizza Stack",
+      "tagline": "Stack the pizza boxes as high as you dare.",
+      "category": "games",
+      "kind": "Arcade",
+      "status": "live",
+      "statusLabel": "Published",
+      "accent": "#e8bb5c",
+      "description": "Stack the pizza boxes as high as you dare. One wobble too many and the tower comes crashing down."
+    },
+    {
+      "id": "tennis-mayhem",
+      "name": "Tennis Mayhem",
+      "tagline": "Fast, frantic, over-the-top tennis.",
+      "category": "games",
+      "kind": "Sports",
+      "status": "live",
+      "statusLabel": "Published",
+      "accent": "#f3d07e",
+      "description": "Fast, frantic, over-the-top tennis where every rally can turn into total mayhem."
+    },
+    {
+      "id": "cloudy-park-untamed",
+      "name": "Cloudy Park Untamed",
+      "tagline": "Run, jump and explore where nothing stays tame for long.",
+      "category": "games",
+      "kind": "Adventure",
+      "status": "live",
+      "statusLabel": "Published",
+      "accent": "#f8e3a3",
+      "description": "A wild, colourful adventure through Cloudy Park. Run, jump and explore where nothing stays tame for long."
+    },
+    {
+      "id": "lugha-yetu",
+      "name": "Lugha Yetu",
+      "tagline": "Learn Kenyan languages the fun way.",
+      "category": "learning",
+      "kind": "Edtech · Languages",
+      "status": "coming",
+      "accent": "#f3d07e",
+      "description": "Learn Kenyan languages the fun way: bite-sized, gamified lessons with streaks, XP and pronunciation practice.",
+      "features": [
+        "Bite-sized, gamified lessons",
+        "Streaks and XP to keep you going",
+        "Pronunciation practice"
+      ],
+      "tags": ["Kenyan languages", "Gamified", "Mobile"],
+      "platforms": ["Mobile"]
+    },
+    {
+      "id": "mfanyikazi",
+      "name": "Mfanyikazi & Msaidizi",
+      "monogram": "MM",
+      "tagline": "Call trusted house help on demand.",
+      "category": "services",
+      "kind": "On-demand · Jobs",
+      "status": "coming",
+      "accent": "#c9973f",
+      "description": "Call trusted house helps to work on demand, with real-time matching and dispatch, the way ride-hailing works.",
+      "features": [
+        "Request trusted house help on demand",
+        "Real-time matching and dispatch"
+      ],
+      "tags": ["On-demand", "Real-time matching", "House help"]
+    },
+    {
+      "id": "ecclesia",
+      "name": "Ecclesia",
+      "tagline": "Church management for induction and accountability.",
+      "category": "systems",
+      "kind": "Church management",
+      "status": "coming",
+      "accent": "#f0cf85",
+      "description": "A church management system for member induction and accountability, keeping every member connected and growing.",
+      "features": [
+        "Member induction",
+        "Accountability tracking",
+        "Keep every member connected"
+      ],
+      "tags": ["Induction", "Accountability", "Members"]
+    },
+    {
+      "id": "elimu-yetu",
+      "name": "Elimu Yetu",
+      "tagline": "School administration, academics and communication under one roof.",
+      "category": "systems",
+      "kind": "Edtech · Schools",
+      "status": "coming",
+      "accent": "#d9a548",
+      "description": "A school management system that brings administration, academics and communication under one roof.",
+      "features": [
+        "School administration",
+        "Academics",
+        "Communication"
+      ],
+      "tags": ["School management", "Academics", "Admin"]
+    },
+    {
+      "id": "ojo-sentinels",
+      "name": "Ojo Sentinels",
+      "tagline": "Store management with high-level security built in.",
+      "category": "systems",
+      "kind": "Retail · Security",
+      "status": "coming",
+      "accent": "#b8862f",
+      "description": "Store management with high-level security built in. Run your shop with eyes on everything.",
+      "features": [
+        "Store management",
+        "High-level security built in"
+      ],
+      "tags": ["Store management", "High security", "Retail"]
+    }
+  ]
+}

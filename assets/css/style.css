@@ -192,7 +192,8 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .logo:hover .logo-mark { transform: rotate(-14deg) scale(1.08); }
 .logo-text b { font-weight: 800; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; margin-left: 4px; }
 .nav-links { display: none; margin-left: auto; gap: 6px; }
-.nav-links a { position: relative; padding: 8px 14px; font-size: 15px; color: #d8cdc1; border-radius: 999px; transition: color .3s, background .3s; }
+.nav-links a { position: relative; padding: 8px 14px; font-size: 15px; color: #d8cdc1; border-radius: 999px; white-space: nowrap; transition: color .3s, background .3s; }
+@media (max-width: 1180px) { .nav-links { gap: 2px; } .nav-links a { padding: 8px 10px; } }
 .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255, 255, 255, .06); }
 .nav-links a.active::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--cheese); transform: translateX(-50%); box-shadow: 0 0 8px var(--cheese); }
 .nav-cta { display: none; }
@@ -953,6 +954,23 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .pf-count { margin-left: auto; font-family: var(--font-mono); font-size: 12.5px; color: var(--dim); }
 .pf-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cheese); box-shadow: 0 0 12px var(--cheese); animation: led 1.6s infinite; }
 .pf-dot.live { background: var(--basil); box-shadow: 0 0 12px var(--basil); }
+
+/* App Store banner under the featured projects */
+.pf-store {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin: clamp(32px, 5vw, 56px) 0 0; padding: 18px 20px;
+  border: 1px solid rgba(224, 178, 90, .3); border-radius: var(--radius);
+  background: radial-gradient(500px 200px at 100% 0%, rgba(224, 178, 90, .14), transparent 60%), rgba(255, 255, 255, .03);
+  transition: border-color .3s, transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.pf-store:hover { border-color: var(--cheese); transform: translateY(-2px); box-shadow: 0 24px 50px -28px rgba(224, 178, 90, .6); }
+.pf-store-icon { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: #0b090e; border: 1px solid rgba(243, 208, 126, .35); color: var(--cheese); }
+.pf-store-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.pf-store-text { flex: 1 1 260px; display: grid; gap: 2px; }
+.pf-store-text b { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -.01em; }
+.pf-store-text span { color: var(--muted); font-size: 15px; }
+.pf-store:hover .pf-store-btn svg { transform: translateX(4px); }
+@media (max-width: 560px) { .pf-store-btn { width: 100%; } }
 
 /* ----- coming-soon previews ----- */
 .pv-streak { display: flex; gap: 6px; } .pv-streak i { width: 14px; height: 14px; border-radius: 50%; background: var(--cheese); box-shadow: 0 0 8px var(--cheese); }

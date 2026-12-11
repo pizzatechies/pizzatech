@@ -19,10 +19,14 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
 | **Reach** | A draggable dotted globe with Africa lit up and data arcs to cities worldwide |
-| **Portfolio** | Websites (Ke Vi Collection and Nuvoré Perfume live, Glow by Wanji in development) with real screenshots, published games (Pizza Stack, Tennis Mayhem, Cloudy Park Untamed) with animated scenes, and nine products: Hoteli restaurant management system (finished, ready to deploy), Amber, TenantFlex and Aurex (live previews), plus Lugha Yetu, Mfanyikazi & Msaidizi, Ecclesia, Elimu Yetu and Ojo Sentinels |
+| **Portfolio** | Three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
 | **Order** | A pizza-order-style contact form with an animated Order → Plan → Build → Ship pipeline. It hands the enquiry to the visitor's email app |
 
 All animation pauses when it's offscreen. `prefers-reduced-motion` is respected. The layout works from 320px phones up to large desktops.
+
+## App Store page
+
+[`apps/`](apps/) is the **App Store** at <https://pizzatechnologies.dpdns.org/apps/>: every app, platform and system we've built or are building, with search, filters and a page for each app. It's linked from the main menu, the portfolio and the footer. To add or update an app, edit [`apps/data/apps.json`](apps/data/apps.json); see [`apps/README.md`](apps/README.md).
 
 ## Run it locally
 
