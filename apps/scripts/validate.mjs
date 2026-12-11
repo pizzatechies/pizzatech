@@ -57,15 +57,26 @@ for (const [i, a] of (data.apps || []).entries()) {
   if (a.version !== undefined && typeof a.version !== 'string') problems.push(`${where}: "version" must be text, like "1.2.0"`);
   if (a.icon && !isUrl(a.icon) && !localExists(a.icon)) problems.push(`${where}: icon file "${a.icon}" does not exist`);
 
-  for (const [j, l] of (a.links || []).entries()) {
-    if (!l.label || !l.url) { problems.push(`${where}: links[${j}] needs "label" and "url"`); continue; }
-    if (isUrl(l.url)) {
-      if (l.url.startsWith('http:')) warn.push(`${where}: links[${j}] uses http://; prefer https://`);
-    } else if (!localExists(l.url.endsWith('/') ? l.url + 'index.html' : l.url)) {
-      problems.push(`${where}: links[${j}] points to "${l.url}", which is not a web address or a file in this repo`);
+  const checkLinks = (links, at) => {
+    for (const [j, l] of (links || []).entries()) {
+      if (!l.label || !l.url) { problems.push(`${at}: links[${j}] needs "label" and "url"`); continue; }
+      if (isUrl(l.url)) {
+        if (l.url.startsWith('http:')) warn.push(`${at}: links[${j}] uses http://; prefer https://`);
+      } else if (!localExists(l.url.endsWith('/') ? l.url + 'index.html' : l.url)) {
+        problems.push(`${at}: links[${j}] points to "${l.url}", which is not a web address or a file in this repo`);
+      }
+      if (l.sha256 && !/^[0-9a-f]{64}$/.test(l.sha256)) problems.push(`${at}: links[${j}].sha256 must be 64 lowercase hex characters`);
+      if (l.short && l.short.length > 10) warn.push(`${at}: links[${j}].short is long; keep it to a word or two, like "Get"`);
     }
-    if (l.sha256 && !/^[0-9a-f]{64}$/.test(l.sha256)) problems.push(`${where}: links[${j}].sha256 must be 64 lowercase hex characters`);
-    if (l.short && l.short.length > 10) warn.push(`${where}: links[${j}].short is long; keep it to a word or two, like "Get"`);
+  };
+  checkLinks(a.links, where);
+  if (a.targets !== undefined && !Array.isArray(a.targets)) problems.push(`${where}: "targets" must be a list`);
+  for (const [j, t] of (Array.isArray(a.targets) ? a.targets : []).entries()) {
+    const at = `${where} targets[${j}]${t.name ? ` (${t.name})` : ''}`;
+    if (!t.name) problems.push(`${at}: missing "name"`);
+    if (t.features !== undefined && (!Array.isArray(t.features) || t.features.some((x) => typeof x !== 'string'))) problems.push(`${at}: "features" must be a list of text`);
+    if (t.icon && !isUrl(t.icon) && !localExists(t.icon)) problems.push(`${at}: icon file "${t.icon}" does not exist`);
+    checkLinks(t.links, at);
   }
   for (const [j, s] of (a.screenshots || []).entries()) {
     if (!s.src) { problems.push(`${where}: screenshots[${j}] needs "src"`); continue; }

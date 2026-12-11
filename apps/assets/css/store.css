@@ -395,6 +395,15 @@ img.app-icon { object-fit: cover; background: var(--bg-3); }
 .features { display: grid; gap: 12px; }
 .features li { display: flex; gap: 12px; align-items: flex-start; color: #e6dccf; }
 .features .ui-icon { margin-top: 3px; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: rgba(224, 178, 90, .14); color: var(--gold-2); stroke-width: 3; }
+.targets { display: grid; gap: 16px; }
+@media (min-width: 720px) { .targets { grid-template-columns: repeat(2, 1fr); } }
+.target { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .025); }
+.target-head { display: flex; align-items: center; gap: 14px; }
+.target-icon { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.target h3 { font-family: var(--font-display); font-size: 20px; letter-spacing: -.01em; }
+.target-for { color: var(--muted); font-size: 14.5px; }
+.target .features { gap: 10px; font-size: 15px; }
+.target-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 .install { margin-top: 36px; padding: 22px 24px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .app-about .install h2 { margin: 0 0 12px; font-size: 19px; }
 .install ol { display: grid; gap: 8px; padding-left: 22px; list-style: decimal; color: #e6dccf; }

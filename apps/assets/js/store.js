@@ -120,7 +120,7 @@ const norm = (s = '') => String(s).toLowerCase().normalize('NFD').replace(/[\u03
 
 function score(app, terms) {
   const name = norm(app.name);
-  const hay = norm([app.name, app.tagline, app.description, app.kind, catLabel(app.category), statusLabel(app), ...(app.tags || []), ...(app.features || []), ...(app.platforms || [])].join(' '));
+  const hay = norm([app.name, app.tagline, app.description, app.kind, catLabel(app.category), statusLabel(app), ...(app.tags || []), ...(app.features || []), ...(app.platforms || []), ...(app.targets || []).flatMap((t) => [t.name, t.for, ...(t.features || [])])].join(' '));
   let s = 0;
   for (const t of terms) {
     if (!hay.includes(t)) return -1;
@@ -382,19 +382,40 @@ function stopSpotlight() {
 
 /* ---------- app page ---------- */
 function installHelp(app) {
-  const apk = (app.links || []).find((l) => /\.apk(?:[?#]|$)/i.test(l.url));
-  if (!apk) return '';
-  const facts = [app.version && `Version ${app.version}`, apk.size, apk.requires].filter(Boolean);
+  const isApk = (l) => /\.apk(?:[?#]|$)/i.test(l.url);
+  const apks = [...(app.links || []), ...(app.targets || []).flatMap((t) => t.links || [])].filter(isApk);
+  if (!apks.length) return '';
+  const apk = apks[0];
+  const sizes = [...new Set(apks.map((l) => l.size).filter(Boolean))];
+  const size = sizes.length === 1 ? (apks.length > 1 ? `${sizes[0]} each` : sizes[0]) : '';
+  const facts = [app.version && `Version ${app.version}`, size, apk.requires].filter(Boolean);
+  const tapLinks = apks.map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)}</a>`).join(' or ');
   return `<section class="install" aria-label="Installing on Android">
     <h2>Installing on Android</h2>
     <ol>
-      <li>On your Android phone, tap <a href="${esc(apk.url)}"${linkAttrs(apk.url)}>${esc(apk.label)}</a>.</li>
+      <li>On your Android phone, tap ${apks.length > 1 ? `the app you need: ${tapLinks}` : tapLinks}.</li>
       <li>Open the file when the download finishes.</li>
       <li>If your phone asks, allow your browser to install apps, then tap <b>Install</b>.</li>
     </ol>
     ${facts.length ? `<p class="install-facts">${facts.map(esc).join(' · ')}</p>` : ''}
-    ${apk.sha256 ? `<p class="install-hash"><span>SHA-256</span> <code>${esc(apk.sha256)}</code></p>` : ''}
+    ${apks.filter((l) => l.sha256).map((l) => `<p class="install-hash"><span>SHA-256${apks.length > 1 ? ` · ${esc(l.label)}` : ''}</span> <code>${esc(l.sha256)}</code></p>`).join('')}
   </section>`;
+}
+
+// One listing, several apps for different people (e.g. a client app and a worker app).
+function targetsSection(app) {
+  if (!app.targets?.length) return '';
+  return `<h2>Who it's for</h2>
+    <div class="targets">${app.targets.map((t) => `
+      <article class="target">
+        <header class="target-head">
+          ${t.icon ? `<img class="target-icon" src="${esc(t.icon)}" alt="" width="48" height="48" loading="lazy">` : ''}
+          <div><h3>${esc(t.name)}</h3>${t.for ? `<p class="target-for">${esc(t.for)}</p>` : ''}</div>
+        </header>
+        ${t.features?.length ? `<ul class="features">${t.features.map((f) => `<li>${ui('check')}<span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
+        ${t.links?.length ? `<div class="target-links">${t.links.map((l, i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(l.url)}"${linkAttrs(l.url)}><span>${esc(l.label)}</span>${linkIcon(l.url)}</a>`).join('')}</div>` : ''}
+      </article>`).join('')}
+    </div>`;
 }
 
 function renderApp(app) {
@@ -455,6 +476,7 @@ function renderApp(app) {
           <h2>About ${esc(app.name)}</h2>
           <p>${esc(app.description || app.tagline)}</p>
           ${app.features?.length ? `<h2>What it does</h2><ul class="features">${app.features.map((f) => `<li>${ui('check')}<span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
+          ${targetsSection(app)}
           ${installHelp(app)}
           ${app.tags?.length ? `<ul class="tags" aria-label="Tags">${app.tags.map((t) => `<li><a href="#/?q=${encodeURIComponent(t)}">${esc(t)}</a></li>`).join('')}</ul>` : ''}
         </div>

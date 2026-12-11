@@ -154,71 +154,69 @@
     },
     {
       "id": "msaidizi",
-      "name": "Msaidizi",
-      "tagline": "Trusted house help on demand: book a mama fua, cleaner or cook.",
+      "name": "Msaidizi & Mfanyikazi",
+      "tagline": "Trusted house help on demand: one app for families, one for the helpers.",
       "category": "services",
       "kind": "On-demand · House help",
       "status": "preview",
-      "statusNote": "Demo app · coming to Google Play and the App Store",
+      "statusNote": "Demo apps · coming to Google Play and the App Store",
       "accent": "#c9973f",
       "icon": "assets/img/icons/msaidizi.svg",
-      "description": "Book house help in Kenya the way you book a ride. Drop a pin, pick a package and see an upfront price in KSh. The nearest good msaidizi is matched and travels over; you follow them live on the map and pay with M-Pesa or cash. Everyone is ID-verified. Its partner app, Mfanyikazi, is for the helpers.",
+      "description": "House help in Kenya that works like ride-hailing: two apps on one platform. Families use Msaidizi to book a mama fua, cleaner or cook, see an upfront price in KSh, follow their msaidizi on the map and pay with M-Pesa or cash. The helpers use Mfanyikazi to get verified, take jobs near them and get paid by M-Pesa. One phone number can use both.",
       "features": [
-        "Four packages: Mama Fua (laundry), Usafi (cleaning), Mpishi (cooking) and Kila Kitu (all three, 15% cheaper)",
-        "An upfront, itemised price in KSh that updates as you fill in the booking",
-        "Book now or schedule one-off and recurring visits",
-        "Follow your msaidizi live on the map, from “on the way” to “done”",
-        "Pay with M-Pesa (with an optional tip) or cash, then rate the visit",
-        "Everyone is ID-verified; helpers can show a Certificate of Good Conduct",
-        "Safety: an SOS button, a link to share the booking with someone you trust, and reporting or blocking"
+        "Everyone is ID-verified: helpers to work, families to book",
+        "Upfront prices in KSh; helpers keep 80% of the labour charge, plus all transport and tips",
+        "M-Pesa or cash, with a helper wallet that settles cash jobs automatically",
+        "Safety on both sides: SOS, sharing a booking with someone you trust, reporting and blocking"
       ],
-      "tags": ["House help", "M-Pesa", "Live tracking", "ID verified"],
+      "tags": ["House help", "M-Pesa", "Live tracking", "ID verified", "Jobs"],
       "platforms": ["Android", "iOS"],
       "links": [
-        { "label": "Download the demo APK", "url": "https://pizzatechke.github.io/mfanyikazi/download/msaidizi-demo.apk", "short": "Demo", "size": "25 MB", "requires": "Android 8.0 or newer" },
-        { "label": "Website", "url": "https://pizzatechke.github.io/mfanyikazi/" }
+        { "label": "Visit the website", "url": "https://pizzatechke.github.io/mfanyikazi/" }
+      ],
+      "targets": [
+        {
+          "name": "Msaidizi",
+          "for": "For families who book help",
+          "icon": "assets/img/icons/msaidizi.svg",
+          "features": [
+            "Four packages: Mama Fua (laundry), Usafi (cleaning), Mpishi (cooking) and Kila Kitu (all three, 15% cheaper)",
+            "An itemised price that updates as you fill in the booking",
+            "Book now, or schedule one-off and recurring visits",
+            "Follow your msaidizi live on the map",
+            "Pay by M-Pesa with an optional tip, or cash, then rate the visit"
+          ],
+          "links": [
+            { "label": "Download the Msaidizi demo", "url": "https://pizzatechke.github.io/mfanyikazi/download/msaidizi-demo.apk", "size": "25 MB", "requires": "Android 8.0 or newer" }
+          ]
+        },
+        {
+          "name": "Mfanyikazi",
+          "for": "For the mama fuas, cleaners and cooks who do the jobs",
+          "icon": "assets/img/icons/mfanyikazi.svg",
+          "features": [
+            "Get verified once: ID, selfie, next of kin and, optionally, a Certificate of Good Conduct",
+            "Go online whenever you like, and set the homes you'll work in and your days off",
+            "Job offers show the area, distance, tasks and exactly what you earn",
+            "Directions to the client and a simple job flow, from “on my way” to “finish”",
+            "Today's earnings and rating, and a wallet that pays out to M-Pesa"
+          ],
+          "links": [
+            { "label": "Download the Mfanyikazi demo", "url": "https://pizzatechke.github.io/mfanyikazi/download/mfanyikazi-demo.apk", "size": "25 MB", "requires": "Android 8.0 or newer" }
+          ]
+        }
       ],
       "screenshots": [
-        { "src": "assets/img/shots/msaidizi-1.jpg", "alt": "Msaidizi: trusted house help, on demand", "kind": "desktop" },
-        { "src": "assets/img/shots/msaidizi-2.jpg", "alt": "Choosing a package on the map", "kind": "phone" },
-        { "src": "assets/img/shots/msaidizi-3.jpg", "alt": "An upfront, itemised price", "kind": "phone" },
-        { "src": "assets/img/shots/msaidizi-4.jpg", "alt": "Following the msaidizi on the map", "kind": "phone" },
-        { "src": "assets/img/shots/msaidizi-5.jpg", "alt": "Paid by M-Pesa, then rating the visit", "kind": "phone" }
-      ]
-    },
-    {
-      "id": "mfanyikazi",
-      "name": "Mfanyikazi",
-      "tagline": "House-help jobs near you, paid by M-Pesa.",
-      "category": "services",
-      "kind": "On-demand · Jobs",
-      "status": "preview",
-      "statusNote": "Demo app · coming to Google Play and the App Store",
-      "accent": "#e0b25a",
-      "icon": "assets/img/icons/mfanyikazi.svg",
-      "description": "The app for the mama fuas, cleaners and cooks who take Msaidizi's jobs (mfanyikazi means “worker”). Get verified, go online, accept jobs near you and get paid by M-Pesa. Helpers keep 80% of the labour charge, plus all transport and tips.",
-      "features": [
-        "Get verified once: ID, selfie, next of kin and, optionally, a Certificate of Good Conduct",
-        "Go online or offline whenever you like",
-        "Job offers show the area, distance, tasks and exactly what you earn",
-        "Choose the homes you're happy to work in and set your days off",
-        "Directions to the client and a simple job flow, from “on my way” to “finish”",
-        "Today's earnings, jobs and rating, and a wallet that pays out to M-Pesa",
-        "Safety: SOS, sharing the job with someone you trust, and “Are you OK?” check-ins"
+        { "src": "assets/img/shots/msaidizi-1.jpg", "alt": "Msaidizi, for families: trusted house help, on demand", "kind": "desktop" },
+        { "src": "assets/img/shots/mfanyikazi-1.jpg", "alt": "Mfanyikazi, for helpers: house-help jobs near you", "kind": "desktop" },
+        { "src": "assets/img/shots/msaidizi-2.jpg", "alt": "Msaidizi: choosing a package on the map", "kind": "phone" },
+        { "src": "assets/img/shots/msaidizi-3.jpg", "alt": "Msaidizi: an upfront, itemised price", "kind": "phone" },
+        { "src": "assets/img/shots/msaidizi-4.jpg", "alt": "Msaidizi: following the msaidizi on the map", "kind": "phone" },
+        { "src": "assets/img/shots/mfanyikazi-2.jpg", "alt": "Mfanyikazi: a new job request and what you earn", "kind": "phone" },
+        { "src": "assets/img/shots/mfanyikazi-3.jpg", "alt": "Mfanyikazi: directions to the client", "kind": "phone" },
+        { "src": "assets/img/shots/mfanyikazi-5.jpg", "alt": "Mfanyikazi: the wallet, withdrawn to M-Pesa", "kind": "phone" }
       ],
-      "tags": ["Jobs", "M-Pesa payouts", "Verified helpers"],
-      "platforms": ["Android", "iOS"],
-      "links": [
-        { "label": "Download the demo APK", "url": "https://pizzatechke.github.io/mfanyikazi/download/mfanyikazi-demo.apk", "short": "Demo", "size": "25 MB", "requires": "Android 8.0 or newer" },
-        { "label": "Website", "url": "https://pizzatechke.github.io/mfanyikazi/mfanyikazi.html" }
-      ],
-      "screenshots": [
-        { "src": "assets/img/shots/mfanyikazi-1.jpg", "alt": "Mfanyikazi: get house-help jobs near you", "kind": "desktop" },
-        { "src": "assets/img/shots/mfanyikazi-2.jpg", "alt": "A new job request and what you earn", "kind": "phone" },
-        { "src": "assets/img/shots/mfanyikazi-3.jpg", "alt": "Directions to the client", "kind": "phone" },
-        { "src": "assets/img/shots/mfanyikazi-4.jpg", "alt": "Working on a job", "kind": "phone" },
-        { "src": "assets/img/shots/mfanyikazi-5.jpg", "alt": "The wallet, withdrawn to M-Pesa", "kind": "phone" }
-      ]
+      "cta": { "label": "Get early access", "message": "Hello Pizza Technologies, I'm interested in Msaidizi & Mfanyikazi. I'd like early access when they launch." }
     },
     {
       "id": "kevi-collection",
