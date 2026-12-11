@@ -124,8 +124,8 @@
       "tagline": "Learn Kenya's languages. Free, offline-first and built with native speakers.",
       "category": "learning",
       "kind": "Edtech · Languages",
-      "status": "ready",
-      "statusLabel": "Ready",
+      "status": "live",
+      "statusNote": "Free",
       "featured": true,
       "accent": "#d9541e",
       "icon": "assets/img/icons/lugha-zetu.svg",
@@ -142,15 +142,17 @@
       ],
       "tags": ["Kiswahili", "Kenyan languages", "Offline", "Free"],
       "platforms": ["Android", "iOS", "Web"],
-      "version": "1.7.0",
+      "links": [
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/lugha-zetu.apk", "short": "Get", "size": "3.9 MB", "requires": "Android 6.0 or newer", "sha256": "06a5ee04f3fb0189544d08c8b25f34e7c43704f03ae39d4ca372b518c975e7e3" }
+      ],
+      "version": "1.8",
       "screenshots": [
         { "src": "assets/img/shots/lugha-zetu-1.jpg", "alt": "The Kiswahili learning path on a computer", "kind": "desktop" },
         { "src": "assets/img/shots/lugha-zetu-2.jpg", "alt": "Karibu! Twiga welcomes you to Lugha Zetu", "kind": "phone" },
         { "src": "assets/img/shots/lugha-zetu-3.jpg", "alt": "Choosing a language to learn", "kind": "phone" },
         { "src": "assets/img/shots/lugha-zetu-4.jpg", "alt": "Unit 1, Salamu: the learning path", "kind": "phone" },
         { "src": "assets/img/shots/lugha-zetu-5.jpg", "alt": "A new word: jambo, hello", "kind": "phone" }
-      ],
-      "cta": { "label": "Get Lugha Zetu", "message": "Hello Pizza Technologies, I'd like to get Lugha Zetu. How can I install it?" }
+      ]
     },
     {
       "id": "msaidizi",
@@ -415,7 +417,8 @@
       "tags": ["Sports", "Tennis", "All ages"],
       "platforms": ["Android"],
       "links": [
-        { "label": "Download free on itch.io", "url": "https://pizzatech.itch.io/tennis-mayhem", "short": "Get" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/tennis-mayhem.apk", "short": "Get", "size": "28 MB", "requires": "Android 4.4 or newer", "sha256": "f5ea9034b9a34189154bd6ec8dcdaea8431da21a9fff0ab8cf8d30b1f4b345fa" },
+        { "label": "itch.io page", "url": "https://pizzatech.itch.io/tennis-mayhem" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/tennis-mayhem-1.jpg", "alt": "Tournament start: swipe to play", "kind": "phone" },
@@ -432,7 +435,7 @@
       "kind": "Pinball · 3D",
       "status": "live",
       "statusLabel": "Published",
-      "statusNote": "Free",
+      "statusNote": "Free · 262 MB download for Windows",
       "accent": "#f8e3a3",
       "description": "Cloudy Park Untamed is a 3D pinball game made by Pizza Technologies. Launch the ball across a colourful jungle table, keep it alive with the flippers and chase score multipliers, extra balls and the ball saver.",
       "features": [
