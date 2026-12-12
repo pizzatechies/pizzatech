@@ -143,9 +143,9 @@
       "tags": ["Kiswahili", "Kenyan languages", "Offline", "Free"],
       "platforms": ["Android", "iOS", "Web"],
       "links": [
-        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/lugha-zetu.apk", "short": "Get", "size": "3.9 MB", "requires": "Android 6.0 or newer", "sha256": "06a5ee04f3fb0189544d08c8b25f34e7c43704f03ae39d4ca372b518c975e7e3" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/lugha-zetu.apk", "short": "Get", "size": "3.9 MB", "requires": "Android 6.0 or newer", "sha256": "6a6568fc92fc07cd82cd88dacfe0c29c5980fd26c91f7ce3511da259c0aa5c97" }
       ],
-      "version": "1.8",
+      "version": "2.1",
       "screenshots": [
         { "src": "assets/img/shots/lugha-zetu-1.jpg", "alt": "The Kiswahili learning path on a computer", "kind": "desktop" },
         { "src": "assets/img/shots/lugha-zetu-2.jpg", "alt": "Karibu! Twiga welcomes you to Lugha Zetu", "kind": "phone" },
