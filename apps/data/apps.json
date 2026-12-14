@@ -276,30 +276,34 @@
     {
       "id": "life-source-church",
       "name": "Life Source Church Kenya",
-      "tagline": "A church website with service times, online prayer and M-Pesa giving.",
+      "tagline": "A church website and members app: service times, online prayer and M-Pesa giving.",
       "category": "community",
-      "kind": "Website · Church",
+      "kind": "Website & app · Church",
       "status": "live",
       "accent": "#d6b04a",
-      "description": "The website for Life Source Church Kenya, “an oasis of healing”. Visitors see this week's gatherings and what's up next, join Tuesday prayers and Thursday Bible study on Google Meet, add services to their calendar, give by M-Pesa and send a prayer request.",
+      "icon": "assets/img/icons/lifesource.png",
+      "description": "The website for Life Source Church Kenya, “an oasis of healing”. Visitors see this week's gatherings and what's up next, join Tuesday prayers and Thursday Bible study on Google Meet, add services to their calendar, give by M-Pesa and send a prayer request. Members also have the LifeSource app for Android, built on Ecclesia: it opens the church’s members site, locks with a fingerprint, face or phone PIN, and shows the next gathering in a home-screen widget.",
       "features": [
         "Weekly gatherings in East Africa Time, with an “Up next” card for the next service",
         "One-tap links to join online prayer and Bible study on Google Meet",
         "Add any gathering to Google Calendar or Apple / Outlook (.ics)",
         "Give page with the M-Pesa till number, a copy button and step-by-step instructions",
         "Contact form for questions, prayer requests and first visits, plus directions on Google Maps",
-        "About page with the church's story and its pastors"
+        "About page with the church's story and its pastors",
+        "The LifeSource app for Android opens the church’s members site, built on Ecclesia",
+        "App lock with fingerprint, face or phone PIN, and a home-screen widget for the next gathering"
       ],
-      "tags": ["Church website", "Events calendar", "M-Pesa giving", "Google Meet"],
-      "platforms": ["Web"],
+      "tags": ["Church website", "Events calendar", "M-Pesa giving", "Google Meet", "Android app"],
+      "platforms": ["Web", "Android"],
       "links": [
-        { "label": "Visit the site", "url": "https://lifesourcechurch254.co.ke/" }
+        { "label": "Visit the site", "url": "https://lifesourcechurch254.co.ke/" },
+        { "label": "Download the LifeSource app", "url": "https://pizzatechnologies.dpdns.org/downloads/lifesource.apk", "short": "Get", "size": "7.0 MB", "requires": "Android 7.0 or newer", "sha256": "12cdef378519ce69925de23fa9f85de2f9b4e3c353ad3fb4fdf53a6dac905012" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/lifesource-desktop.jpg", "alt": "Life Source Church Kenya home page", "kind": "desktop" },
         { "src": "assets/img/shots/lifesource-phone.jpg", "alt": "Life Source Church Kenya on a phone", "kind": "phone" }
       ],
-      "cta": { "label": "Get a church website like this", "message": "Hello Pizza Technologies, I saw Life Source Church Kenya on your App Store and I'd like a website like it for our church." }
+      "cta": { "label": "Get a church website and app like this", "message": "Hello Pizza Technologies, I saw Life Source Church Kenya on your App Store and I'd like a website and app like it for our church." }
     },
     {
       "id": "glow-by-wanji",
@@ -510,7 +514,8 @@
         "Ecclesia Connect, the members app for Android: fellowships, groups and sermons",
         "Lock the app with your fingerprint, face or phone PIN",
         "A home-screen widget shows your church's next gathering and how to join",
-        "Picture-in-picture, so video keeps playing while you use your phone"
+        "Picture-in-picture, so video keeps playing while you use your phone",
+        "Churches can have their own branded members app, like LifeSource for Life Source Church Kenya"
       ],
       "tags": ["Induction", "Accountability", "Members", "Android app"],
       "platforms": ["Android", "Web"],
