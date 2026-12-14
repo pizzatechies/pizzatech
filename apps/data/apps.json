@@ -502,11 +502,12 @@
       "tagline": "Church management, with a members app for Android.",
       "category": "systems",
       "kind": "Church management",
-      "status": "ready",
-      "statusNote": "Members app out now on Android",
+      "status": "live",
+      "statusLabel": "Ready · Live",
+      "statusNote": "Deployed live at Life Source Church Kenya",
       "accent": "#e2b43f",
       "icon": "assets/img/icons/ecclesia.png",
-      "description": "A church management system for member induction and accountability, keeping every member connected and growing. Members get Ecclesia Connect, the Android app for fellowships, groups and sermons: they enter the address their church gives them, and it opens their church's Ecclesia.",
+      "description": "A church management system for member induction and accountability, keeping every member connected and growing. Members get Ecclesia Connect, the Android app for fellowships, groups and sermons: they enter the address their church gives them, and it opens their church's Ecclesia. Ecclesia is ready to set up for your church, and already runs live for Life Source Church Kenya.",
       "features": [
         "Member induction",
         "Accountability tracking",
@@ -515,7 +516,8 @@
         "Lock the app with your fingerprint, face or phone PIN",
         "A home-screen widget shows your church's next gathering and how to join",
         "Picture-in-picture, so video keeps playing while you use your phone",
-        "Churches can have their own branded members app, like LifeSource for Life Source Church Kenya"
+        "Churches can have their own branded members app, like LifeSource for Life Source Church Kenya",
+        "Deployed live: Life Source Church Kenya runs its members site on Ecclesia"
       ],
       "tags": ["Induction", "Accountability", "Members", "Android app"],
       "platforms": ["Android", "Web"],
