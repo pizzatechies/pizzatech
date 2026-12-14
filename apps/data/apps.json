@@ -6,7 +6,7 @@
     { "id": "learning",  "label": "Learning",             "blurb": "Courses, languages and skills, made for learners here." },
     { "id": "services",  "label": "Bookings & services",  "blurb": "Book appointments and find help on demand." },
     { "id": "community", "label": "Churches & community", "blurb": "Websites for churches, ministries and community groups." },
-    { "id": "games",     "label": "Games",                "blurb": "Games made by our studio. Free to download on itch.io." }
+    { "id": "games",     "label": "Games",                "blurb": "Games made by our studio. Free to download here and on itch.io." }
   ],
 
   "apps": [
@@ -326,6 +326,44 @@
         { "src": "assets/img/shots/glow-phone.jpg", "alt": "Glow by Wanji on a phone", "kind": "phone" }
       ],
       "cta": { "label": "Get a booking site like this", "message": "Hello Pizza Technologies, I saw Glow by Wanji on your App Store and I'd like a booking site like it." }
+    },
+    {
+      "id": "gridhaven",
+      "name": "Gridhaven",
+      "tagline": "Build a 3D city, light it up at night and run for governor. Free and offline.",
+      "category": "games",
+      "kind": "City builder · 3D",
+      "status": "live",
+      "statusLabel": "Published",
+      "statusNote": "Free",
+      "featured": true,
+      "accent": "#3b8fe8",
+      "icon": "assets/img/icons/gridhaven.png",
+      "description": "Found your own town and watch it grow in a low-poly 3D city builder made by Pizza Technologies. Lay roads, zone homes, shops and industry, power the grid and balance the budget while the sun sets and the city lights up. Keep your residents happy to win elections and climb from mayor to governor to president. Plays fully offline, with computer-run towns as your neighbours.",
+      "features": [
+        "Name your city and its mayor, then start from a small starter town or from empty land",
+        "Lay roads and zone homes, shops and industry to keep demand in balance",
+        "Power the grid with coal plants or wind turbines, and add parks and schools",
+        "Set taxes and track income, upkeep and power demand in the budget",
+        "Win elections as mayor, then rise to governor and president",
+        "Map views for the power grid, pollution and land value",
+        "A day and night cycle: the sun sets and the city lights up",
+        "Build highways to neighbouring towns to trade power and share commuters",
+        "Plays fully offline. Join friends in an online region with a Gridhaven server address",
+        "Touch controls: drag to move, pinch to zoom and twist to turn. Plays in landscape"
+      ],
+      "tags": ["City builder", "3D", "Offline", "No ads"],
+      "platforms": ["Android"],
+      "version": "1.2.0",
+      "links": [
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/gridhaven.apk", "short": "Get", "size": "447 KB", "requires": "Android 7.0 or newer", "sha256": "236d2e9dc6668b384750effd1a50c07bddfa8ce02b5fc4d5f66b185e517edba2" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/gridhaven-1.jpg", "alt": "A starter town growing by day", "kind": "desktop" },
+        { "src": "assets/img/shots/gridhaven-2.jpg", "alt": "The city lights up at night", "kind": "desktop" },
+        { "src": "assets/img/shots/gridhaven-3.jpg", "alt": "The mayor's approval rating and the next step to governor", "kind": "desktop" },
+        { "src": "assets/img/shots/gridhaven-4.jpg", "alt": "Map views for the power grid, pollution and land value", "kind": "desktop" }
+      ]
     },
     {
       "id": "sandstride-racer",
