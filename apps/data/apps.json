@@ -495,18 +495,33 @@
     {
       "id": "ecclesia",
       "name": "Ecclesia",
-      "tagline": "Church management for induction and accountability.",
+      "tagline": "Church management, with a members app for Android.",
       "category": "systems",
       "kind": "Church management",
-      "status": "coming",
-      "accent": "#f0cf85",
-      "description": "A church management system for member induction and accountability, keeping every member connected and growing.",
+      "status": "ready",
+      "statusNote": "Members app out now on Android",
+      "accent": "#e2b43f",
+      "icon": "assets/img/icons/ecclesia.png",
+      "description": "A church management system for member induction and accountability, keeping every member connected and growing. Members get Ecclesia Connect, the Android app for fellowships, groups and sermons: they enter the address their church gives them, and it opens their church's Ecclesia.",
       "features": [
         "Member induction",
         "Accountability tracking",
-        "Keep every member connected"
+        "Keep every member connected",
+        "Ecclesia Connect, the members app for Android: fellowships, groups and sermons",
+        "Lock the app with your fingerprint, face or phone PIN",
+        "A home-screen widget shows your church's next gathering and how to join",
+        "Picture-in-picture, so video keeps playing while you use your phone"
       ],
-      "tags": ["Induction", "Accountability", "Members"]
+      "tags": ["Induction", "Accountability", "Members", "Android app"],
+      "platforms": ["Android", "Web"],
+      "version": "1.6.0",
+      "links": [
+        { "label": "Download Ecclesia Connect", "url": "https://pizzatechnologies.dpdns.org/downloads/ecclesia-connect.apk", "short": "Get", "size": "7.1 MB", "requires": "Android 7.0 or newer", "sha256": "729566defa47a23d95762d9c0d9319b0534dba3a1bfdbca53930522b7abeb35e" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/ecclesia-connect-1.jpg", "alt": "Ecclesia Connect: connect to your church", "kind": "phone" }
+      ],
+      "cta": { "label": "Set up Ecclesia for my church", "message": "Hello Pizza Technologies, I'd like Ecclesia set up for my church." }
     },
     {
       "id": "elimu-yetu",
