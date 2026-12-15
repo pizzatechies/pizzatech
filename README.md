@@ -26,7 +26,16 @@ All animation pauses when it's offscreen. `prefers-reduced-motion` is respected.
 
 ## App Store page
 
-[`apps/`](apps/) is the **App Store** at <https://pizzatechnologies.dpdns.org/apps/>: every app, platform and system we've built or are building, with search, filters and a page for each app. It's linked from the main menu, the portfolio and the footer. To add or update an app, edit [`apps/data/apps.json`](apps/data/apps.json); see [`apps/README.md`](apps/README.md).
+[`apps/`](apps/) is the **App Store** at <https://pizzatechnologies.dpdns.org/apps/>: every app, platform and system we've built or are building, with search, filters and a page for each app. It's linked from the main menu, the portfolio and the footer. To add or update an app, edit [`apps/data/apps.json`](apps/data/apps.json), then run `node apps/scripts/build-pages.mjs`; see [`apps/README.md`](apps/README.md).
+
+## Search engines
+
+- **Titles, descriptions and link previews**: every page has its own, with a 1200×630 preview image (`assets/img/og.jpg` for the home page).
+- **Structured data** (JSON-LD) tells Google who we are (organisation, academy, founder, book) and what each app is (game, app or website).
+- **A real page for every app** at `apps/app/<id>/`, built from the catalogue by `apps/scripts/build-pages.mjs`, which also writes [`sitemap.xml`](sitemap.xml).
+- [`robots.txt`](robots.txt) points search engines to the sitemap, and [`404.html`](404.html) is the page for broken links.
+
+After a launch, submit `https://pizzatechnologies.dpdns.org/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and turn on **Enforce HTTPS** in the repository's Settings → Pages.
 
 ## Run it locally
 
