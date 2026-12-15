@@ -144,9 +144,9 @@
               <p data-for="win">Open <b>Command Prompt</b>, go to the folder, and run:</p>
               <p data-for="mac linux" hidden>Open <b>Terminal</b>, go to the folder, and run:</p>
               <div class="cmd" data-for="win"><code><span class="d">cd %USERPROFILE%\Downloads</span>
-<span data-cmd="join-win">copy /b pizzatech-os-2.1.0-amd64.iso.part1+pizzatech-os-2.1.0-amd64.iso.part2 pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+<span data-cmd="join-win">copy /b pizzatech-os-2.1.1-amd64.iso.part1+pizzatech-os-2.1.1-amd64.iso.part2 pizzatech-os-2.1.1-amd64.iso</span></code><button class="copy">Copy</button></div>
               <div class="cmd" data-for="mac linux" hidden><code><span class="d">cd ~/Downloads</span>
-<span data-cmd="join-unix">cat pizzatech-os-2.1.0-amd64.iso.part* &gt; pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+<span data-cmd="join-unix">cat pizzatech-os-2.1.1-amd64.iso.part* &gt; pizzatech-os-2.1.1-amd64.iso</span></code><button class="copy">Copy</button></div>
               <p class="small">The ISO is about 3.9 GB. You can delete the <code>.part</code> files once it's joined and checked.</p>
             </div>
           </li>
@@ -156,9 +156,9 @@
               <h3>Check it isn't damaged</h3>
               <p>Run this and compare the long code it prints with this one:</p>
               <p class="sha" id="shaLine"><code id="isoSha">shown once the release is published</code></p>
-              <div class="cmd" data-for="win"><code><span data-cmd="sha-win">certutil -hashfile pizzatech-os-2.1.0-amd64.iso SHA256</span></code><button class="copy">Copy</button></div>
-              <div class="cmd" data-for="mac" hidden><code><span data-cmd="sha-mac">shasum -a 256 pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
-              <div class="cmd" data-for="linux" hidden><code><span data-cmd="sha-linux">sha256sum pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="win"><code><span data-cmd="sha-win">certutil -hashfile pizzatech-os-2.1.1-amd64.iso SHA256</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="mac" hidden><code><span data-cmd="sha-mac">shasum -a 256 pizzatech-os-2.1.1-amd64.iso</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="linux" hidden><code><span data-cmd="sha-linux">sha256sum pizzatech-os-2.1.1-amd64.iso</span></code><button class="copy">Copy</button></div>
               <p class="small">If it doesn't match, download the parts again.</p>
             </div>
           </li>
@@ -170,7 +170,7 @@
               <p data-for="win"><a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a>: pick the stick and the ISO, press Start, and when asked choose <b>Write in DD Image mode</b>. Or use <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>.</p>
               <p data-for="mac" hidden><a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>: Flash from file, pick the ISO, pick the stick, Flash.</p>
               <p data-for="linux" hidden>Use <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>, GNOME Disks (Restore Disk Image), or <code>dd</code>. Find the stick with <code>lsblk</code> and replace <code>/dev/sdX</code>: the wrong letter erases the wrong disk.</p>
-              <div class="cmd" data-for="linux" hidden><code><span data-cmd="dd">sudo dd if=pizzatech-os-2.1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="linux" hidden><code><span data-cmd="dd">sudo dd if=pizzatech-os-2.1.1-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</span></code><button class="copy">Copy</button></div>
             </div>
           </li>
           <li data-reveal>
