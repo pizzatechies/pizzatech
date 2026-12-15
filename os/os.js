@@ -89,50 +89,52 @@
   }
 
   /* ---------- boot tour ---------- */
-  const tabs = $$('.tour-steps button');
-  const shot = $('#tourShot');
-  const ALTS = {
-    'installer-boot': 'The installer booting with the animated Pizza Technologies logo',
-    'disk-unlock': 'The branded disk encryption unlock prompt',
-    'sign-in': 'The Pizza Technologies sign-in screen with the clock and power controls',
-    desktop: 'The KDE Plasma desktop with the Pizza Technologies wallpaper and panel',
-  };
-  Object.keys(ALTS).forEach((k) => load(`img/${k}.webp`));
-  let current = 0;
-  let timer = null;
-  const STEP_MS = 5000;
-  function show(i, auto) {
-    current = i;
-    tabs.forEach((b, j) => {
-      b.setAttribute('aria-selected', String(j === i));
-      const p = $('.prog', b);
-      p.style.transition = 'none';
-      p.style.width = '0';
-      if (j === i && auto && !REDUCED) {
-        void p.offsetWidth;
-        p.style.transition = `width ${STEP_MS}ms linear`;
-        p.style.width = '100%';
-      }
-    });
-    const key = tabs[i].dataset.shot;
-    shot.classList.add('swap');
-    setTimeout(() => {
-      shot.src = `img/${key}.webp`;
-      shot.alt = ALTS[key];
-      shot.classList.remove('swap');
-    }, 250);
-  }
-  function play() {
-    clearInterval(timer);
-    show(current, true);
-    timer = setInterval(() => show((current + 1) % tabs.length, true), STEP_MS);
-  }
-  tabs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(timer); show(i, false); }));
-  const tour = $('.tour');
-  if (tour && 'IntersectionObserver' in window && !REDUCED) {
-    let started = false;
-    new IntersectionObserver((e) => {
-      if (e[0].isIntersecting && !started) { started = true; play(); }
-    }, { threshold: 0.4 }).observe(tour);
+  if ($('#tourShot')) {
+    const tabs = $$('.tour-steps button');
+    const shot = $('#tourShot');
+    const ALTS = {
+      'installer-boot': 'The installer booting with the animated Pizza Technologies logo',
+      'disk-unlock': 'The branded disk encryption unlock prompt',
+      'sign-in': 'The Pizza Technologies sign-in screen with the clock and power controls',
+      desktop: 'The KDE Plasma desktop with the Pizza Technologies wallpaper and panel',
+    };
+    Object.keys(ALTS).forEach((k) => load(`img/${k}.webp`));
+    let current = 0;
+    let timer = null;
+    const STEP_MS = 5000;
+    function show(i, auto) {
+      current = i;
+      tabs.forEach((b, j) => {
+        b.setAttribute('aria-selected', String(j === i));
+        const p = $('.prog', b);
+        p.style.transition = 'none';
+        p.style.width = '0';
+        if (j === i && auto && !REDUCED) {
+          void p.offsetWidth;
+          p.style.transition = `width ${STEP_MS}ms linear`;
+          p.style.width = '100%';
+        }
+      });
+      const key = tabs[i].dataset.shot;
+      shot.classList.add('swap');
+      setTimeout(() => {
+        shot.src = `img/${key}.webp`;
+        shot.alt = ALTS[key];
+        shot.classList.remove('swap');
+      }, 250);
+    }
+    function play() {
+      clearInterval(timer);
+      show(current, true);
+      timer = setInterval(() => show((current + 1) % tabs.length, true), STEP_MS);
+    }
+    tabs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(timer); show(i, false); }));
+    const tour = $('.tour');
+    if (tour && 'IntersectionObserver' in window && !REDUCED) {
+      let started = false;
+      new IntersectionObserver((e) => {
+        if (e[0].isIntersecting && !started) { started = true; play(); }
+      }, { threshold: 0.4 }).observe(tour);
+    }
   }
 })();

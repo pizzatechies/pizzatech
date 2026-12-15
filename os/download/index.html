@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Download Pizza Technologies OS</title>
+  <meta name="description" content="Download the Pizza Technologies OS installer: Ubuntu 26.04 LTS with KDE Plasma 6, full-disk encryption and the locked black-and-gold desktop. Free, installs offline onto a blank disk.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Download Pizza Technologies OS">
+  <meta property="og:description" content="The installer for Pizza Technologies OS: Ubuntu 26.04 LTS + KDE Plasma 6, encrypted and hardened.">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/os/download/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/os/img/desktop.webp">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/os/download/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../os.css">
+  <link rel="stylesheet" href="download.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="os-page">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>Technologies</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Download">
+        <a href="../">The OS</a>
+        <a href="#files">Files</a>
+        <a href="#steps">Install guide</a>
+        <a href="#vm">Try in a VM</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#files" class="btn btn-primary btn-sm nav-cta"><span>Download</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="../">The OS</a>
+      <a href="#files">Files</a>
+      <a href="#steps">Install guide</a>
+      <a href="#vm">Try in a VM</a>
+      <a href="#faq">FAQ</a>
+      <a href="../../">Pizza Technologies</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO + FILES ============ -->
+    <section class="dl-hero" id="files">
+      <div class="os-hero-bg" aria-hidden="true"></div>
+      <div class="container dl-hero-grid">
+        <div>
+          <span class="eyebrow"><i></i>Free download</span>
+          <h1 class="os-title">Get <em>Pizza Technologies OS</em>.</h1>
+          <p class="os-lede">Ubuntu 26.04 LTS with KDE Plasma 6, our black-and-gold desktop, full-disk encryption and hardened defaults, in one installer that works offline.</p>
+          <ul class="dl-facts">
+            <li><b>64-bit PC</b><span>x86-64 with UEFI</span></li>
+            <li><b>25 GB+</b><span>blank disk</span></li>
+            <li><b>8 GB RAM</b><span>recommended</span></li>
+            <li><b>8 GB+</b><span>USB stick</span></li>
+          </ul>
+        </div>
+
+        <div class="dl-card" id="dlCard" aria-live="polite">
+          <div class="dl-card-head">
+            <img src="../../assets/img/logo.svg" alt="" width="56" height="56">
+            <div>
+              <b id="dlTitle">Pizza Technologies OS</b>
+              <span id="dlMeta">Checking for the latest release…</span>
+            </div>
+          </div>
+          <div id="dlBody">
+            <div class="dl-skeleton"></div><div class="dl-skeleton"></div>
+          </div>
+          <p class="dl-note">The ISO is over GitHub's 2 GB limit per file, so it comes in parts. Download them all, then join them (step 2 below).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAFETY ============ -->
+    <section class="dl-safety">
+      <div class="container">
+        <div class="warn" data-reveal>
+          <div class="warn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg></div>
+          <div>
+            <h2>Read this before you boot it</h2>
+            <ul>
+              <li>The installer is automatic. The default entry, <b>Install Pizza Technologies OS (blank disk only)</b>, only installs onto a disk with nothing on it, of 25 GB or more. If it can't find exactly one, it stops and changes nothing.</li>
+              <li>The <b>Reinstall</b> entry is different: on a computer with a single disk it <b>erases that disk</b>, with everything on it. Only choose it on a computer you mean to wipe.</li>
+              <li>Back up anything you care about first. A spare disk or a virtual machine is the easiest way to try it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="dl-steps" id="steps">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Install guide</span>
+          <h2 class="sec-title">Six steps to a <em>gold</em> desktop.</h2>
+          <p class="sec-sub">Pick your computer's system for the commands. Everything you type is in the boxes; click to copy.</p>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="Your computer">
+          <button role="tab" data-os="win" aria-selected="true">Windows</button>
+          <button role="tab" data-os="mac" aria-selected="false">macOS</button>
+          <button role="tab" data-os="linux" aria-selected="false">Linux</button>
+        </div>
+
+        <ol class="guide">
+          <li data-reveal>
+            <span class="n">01</span>
+            <div>
+              <h3>Download every part</h3>
+              <p>Use the buttons at the top of this page and save all the <code>.part</code> files, plus <code>SHA256SUMS</code>, in the same folder (your Downloads folder is fine).</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="n">02</span>
+            <div>
+              <h3>Join the parts into one ISO</h3>
+              <p data-for="win">Open <b>Command Prompt</b>, go to the folder, and run:</p>
+              <p data-for="mac linux" hidden>Open <b>Terminal</b>, go to the folder, and run:</p>
+              <div class="cmd" data-for="win"><code><span class="d">cd %USERPROFILE%\Downloads</span>
+<span data-cmd="join-win">copy /b pizzatech-os-2.1.0-amd64.iso.part1+pizzatech-os-2.1.0-amd64.iso.part2 pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="mac linux" hidden><code><span class="d">cd ~/Downloads</span>
+<span data-cmd="join-unix">cat pizzatech-os-2.1.0-amd64.iso.part* &gt; pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+              <p class="small">The ISO is about 3.9 GB. You can delete the <code>.part</code> files once it's joined and checked.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="n">03</span>
+            <div>
+              <h3>Check it isn't damaged</h3>
+              <p>Run this and compare the long code it prints with this one:</p>
+              <p class="sha" id="shaLine"><code id="isoSha">shown once the release is published</code></p>
+              <div class="cmd" data-for="win"><code><span data-cmd="sha-win">certutil -hashfile pizzatech-os-2.1.0-amd64.iso SHA256</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="mac" hidden><code><span data-cmd="sha-mac">shasum -a 256 pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+              <div class="cmd" data-for="linux" hidden><code><span data-cmd="sha-linux">sha256sum pizzatech-os-2.1.0-amd64.iso</span></code><button class="copy">Copy</button></div>
+              <p class="small">If it doesn't match, download the parts again.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="n">04</span>
+            <div>
+              <h3>Write it to a USB stick</h3>
+              <p>This erases the USB stick.</p>
+              <p data-for="win"><a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a>: pick the stick and the ISO, press Start, and when asked choose <b>Write in DD Image mode</b>. Or use <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>.</p>
+              <p data-for="mac" hidden><a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>: Flash from file, pick the ISO, pick the stick, Flash.</p>
+              <p data-for="linux" hidden>Use <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>, GNOME Disks (Restore Disk Image), or <code>dd</code>. Find the stick with <code>lsblk</code> and replace <code>/dev/sdX</code>: the wrong letter erases the wrong disk.</p>
+              <div class="cmd" data-for="linux" hidden><code><span data-cmd="dd">sudo dd if=pizzatech-os-2.1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</span></code><button class="copy">Copy</button></div>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="n">05</span>
+            <div>
+              <h3>Boot from the stick</h3>
+              <p>Plug it in, restart, and open the boot menu (usually <kbd>F12</kbd>, <kbd>F10</kbd>, <kbd>F9</kbd> or <kbd>Esc</kbd> as the computer starts). Choose the USB stick in <b>UEFI</b> mode. If it won't start from the stick, turn off <b>Secure Boot</b> in the firmware settings and try again.</p>
+              <p>In the menu, keep the first entry: <b>Install Pizza Technologies OS (blank disk only)</b>.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="n">06</span>
+            <div>
+              <h3>Make it yours</h3>
+              <p>The installer asks you once for <b>your name, a computer name, a username and a password</b> (<kbd>Tab</kbd> moves to the next box), then choose <b>Done</b>. It then asks you to confirm before it formats the blank disk: choose <b>Continue</b>. Then it does the rest by itself, without internet: about 20 to 40 minutes. When it says so, remove the stick and restart.</p>
+              <p>On the first start you choose the <b>disk passphrase</b>: you'll type it every time the computer starts, to unlock the encrypted disk. Use 12 or more characters and keep it safe. Nobody, including us, can recover the disk without it.</p>
+              <p>Then sign in with your username and password. Connect to the internet and Firefox installs itself; updates come automatically every day.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ VM ============ -->
+    <section class="dl-vm" id="vm">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>No spare computer?</span>
+          <h2 class="sec-title">Try it in a <em>virtual machine</em>.</h2>
+          <p class="sec-sub">The safest way to look around. Nothing on your computer is touched.</p>
+        </div>
+        <div class="steps">
+          <div class="step" data-reveal><span class="n">01</span><h3>Create a VM</h3><p>In VirtualBox, VMware or virt-manager: type Linux, Ubuntu (64-bit).</p></div>
+          <div class="step" data-reveal style="--d:.08s"><span class="n">02</span><h3>Give it room</h3><p>8 GB of memory, 2 or more processors, and a new, empty 40 GB disk.</p></div>
+          <div class="step" data-reveal style="--d:.16s"><span class="n">03</span><h3>Turn on EFI</h3><p>VirtualBox: Settings, System, tick <b>Enable EFI</b>. virt-manager: firmware UEFI.</p></div>
+          <div class="step" data-reveal style="--d:.24s"><span class="n">04</span><h3>Boot the ISO</h3><p>Attach the joined ISO as the optical drive and start the VM. The empty virtual disk is found automatically.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="dl-faq" id="faq">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Questions</span>
+          <h2 class="sec-title">Good to <em>know</em>.</h2>
+        </div>
+        <div class="faq">
+          <details data-reveal><summary>Is it free?</summary><p>Yes. Pizza Technologies OS is built on Ubuntu and other free software, and the installer costs nothing.</p></details>
+          <details data-reveal><summary>Can I install it next to Windows?</summary><p>No. To keep data safe it never resizes or shares a disk: it only installs onto a whole, blank disk. Use a second disk, or a virtual machine.</p></details>
+          <details data-reveal><summary>I forgot my disk passphrase.</summary><p>Then the data on that disk can't be recovered. That is what encryption is for. You can reinstall onto the disk to use the computer again.</p></details>
+          <details data-reveal><summary>Can I change the theme?</summary><p>No, and that's on purpose: the Pizza Technologies look is locked. You can still set up your display, sound, network, keyboard and apps.</p></details>
+          <details data-reveal><summary>How do updates work?</summary><p>Security updates from Ubuntu install automatically every day. Ubuntu 26.04 LTS gets standard security updates until 2031.</p></details>
+          <details data-reveal><summary>Where's the source?</summary><p>Everything that builds this installer is in <a href="https://github.com/pizzatechies/Pizza-Os" target="_blank" rel="noopener">github.com/pizzatechies/Pizza-Os</a>, and each release is built there from that source.</p></details>
+          <details data-reveal><summary>Is this Ubuntu?</summary><p>It's Ubuntu 26.04 LTS with our desktop and settings on top. Ubuntu is a trademark of Canonical Ltd.; Pizza Technologies OS is not made or endorsed by Canonical.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../../" class="footer-logo"><img src="../../assets/img/logo.svg" width="150" height="150" alt="Pizza Technologies"></a>
+          <p>Software, hand-tossed in Africa.<br>Served hot to the world.</p>
+        </div>
+        <div>
+          <h4>The OS</h4>
+          <a href="../">Tour</a><a href="#files">Download</a><a href="#steps">Install guide</a><a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Pizza Technologies</h4>
+          <a href="../../">Home</a><a href="../../#menu">Services</a><a href="../../apps/">App Store</a>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <a class="js-email" href="#">Email us</a>
+          <a href="https://wa.me/254184585411" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span>Ubuntu is a trademark of Canonical Ltd. KDE® and Plasma are trademarks of KDE e.V.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/core.js" defer></script>
+  <script src="../os.js" defer></script>
+  <script src="download.js" defer></script>
+</body>
+</html>
