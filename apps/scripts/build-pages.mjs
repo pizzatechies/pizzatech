@@ -212,12 +212,14 @@ for (const app of apps) {
 
 /* ---------- sitemap ---------- */
 const imagesOf = (app) => [...new Set([...(app.screenshots || []).map((s) => s.src), ...(app.icon ? [app.icon] : [])])];
+// The website's other pages, relative to its root. Add new pages here.
+const SITE_PAGES = ['', 'os/'];
 const urlEntry = (loc, images = []) => `  <url>\n    <loc>${esc(loc)}</loc>\n${images.map((i) => `    <image:image><image:loc>${esc(abs(i))}</image:loc></image:image>\n`).join('')}  </url>`;
 outputs.set(join(siteRoot, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by apps/scripts/build-pages.mjs: run it after changing apps/data/apps.json. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${[
-    urlEntry(SITE),
+    ...SITE_PAGES.map((p) => urlEntry(new URL(p, SITE).href)),
     urlEntry(STORE),
     ...apps.map((a) => urlEntry(abs(appPath(a)), imagesOf(a))),
   ].join('\n')}
