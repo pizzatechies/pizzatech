@@ -9,6 +9,10 @@ export const CONFIG = {
   // The main company website, relative to this page. Every "Pizza Technologies" link points here.
   mainSite: '../',
 
+  // The store's public address. The page generator (scripts/build-pages.mjs) uses it for the
+  // addresses search engines and link previews see; it ends with a slash.
+  storeUrl: 'https://pizzatechnologies.dpdns.org/apps/',
+
   // WhatsApp number in international format, digits only (no +, no spaces).
   whatsapp: '254184585411',
 

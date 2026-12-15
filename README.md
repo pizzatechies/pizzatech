@@ -26,7 +26,16 @@ All animation pauses when it's offscreen. `prefers-reduced-motion` is respected.
 
 ## App Store page
 
-[`apps/`](apps/) is the **App Store** at <https://pizzatechnologies.dpdns.org/apps/>: every app, platform and system we've built or are building, with search, filters and a page for each app. It's linked from the main menu, the portfolio and the footer. To add or update an app, edit [`apps/data/apps.json`](apps/data/apps.json); see [`apps/README.md`](apps/README.md).
+[`apps/`](apps/) is the **App Store** at <https://pizzatechnologies.dpdns.org/apps/>: every app, platform and system we've built or are building, with search, filters and a page for each app. It's linked from the main menu, the portfolio and the footer. To add or update an app, edit [`apps/data/apps.json`](apps/data/apps.json), then run `node apps/scripts/build-pages.mjs`; see [`apps/README.md`](apps/README.md).
+
+## Search engines
+
+- **Titles, descriptions and link previews**: every page has its own, with a 1200×630 preview image (`assets/img/og.jpg` for the home page).
+- **Structured data** (JSON-LD) tells Google who we are (organisation, academy, founder, book) and what each app is (game, app or website).
+- **A real page for every app** at `apps/app/<id>/`, built from the catalogue by `apps/scripts/build-pages.mjs`, which also writes [`sitemap.xml`](sitemap.xml).
+- [`robots.txt`](robots.txt) points search engines to the sitemap, and [`404.html`](404.html) is the page for broken links.
+
+After a launch, submit `https://pizzatechnologies.dpdns.org/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and turn on **Enforce HTTPS** in the repository's Settings → Pages.
 
 ## Run it locally
 
@@ -43,13 +52,13 @@ Edit the values at the top of `assets/js/core.js`:
 ```js
 const CONFIG = {
   CONTACT_EMAIL: 'pizzatechnologies254@gmail.com', // where order tickets & enquiries go
-  BOOK_URL: '',                                 // store link for "The Silicon Savannah Fortress"
+  BOOK_URL: 'https://www.amazon.com/dp/B0H7SQXK4H', // Amazon page for "The Silicon Savannah Fortress"
   GAME_LINKS: { civitas: '…', sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // APKs in downloads/ or itch.io pages
 };
 ```
 
 - `CONTACT_EMAIL` receives order tickets. The WhatsApp number lives in the `wa.me` links in `index.html`.
-- While `BOOK_URL` is empty, "Get your copy" opens an email request instead of a store link.
+- "Get your copy" opens `BOOK_URL` (the Amazon listing) in a new tab. If it's left empty, the button opens an email request instead.
 - A **Play now** button appears on each game card once its link is set.
 
 ## Things to personalise

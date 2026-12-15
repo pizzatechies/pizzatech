@@ -8,7 +8,7 @@
   /* ===== Site config — edit these ===== */
   const CONFIG = {
     CONTACT_EMAIL: 'pizzatechnologies254@gmail.com', // where order tickets & enquiries go
-    BOOK_URL: '', // store link for "The Silicon Savannah Fortress" (falls back to an email request)
+    BOOK_URL: 'https://www.amazon.com/dp/B0H7SQXK4H', // store link for "The Silicon Savannah Fortress" (empty = email request)
     GAME_LINKS: { // download links for the game cards' buttons: an APK in downloads/ or a store page
       civitas: 'downloads/civitas.apk',
       sandstrideRacer: 'downloads/sandstride-racer.apk',

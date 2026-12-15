@@ -12,7 +12,7 @@ editing that file and nothing else.
 - **Home:** a featured carousel, live counts, category and status filters, sorting, and shelves for
   *Live now*, *Try the previews* and *In the oven*.
 - **Search** across names, descriptions, features and tags (press `/` to jump to it).
-- **A page for every app** at `apps/#/app/<id>`: screenshots with a full-screen viewer, description,
+- **A page for every app** at `apps/app/<id>/`: screenshots with a full-screen viewer, description,
   feature list, details, and buttons to open the app, try the demo, share it, or message us on WhatsApp.
 - **WhatsApp buttons** that fit the app's status: *Notify me* for apps in the oven, *Get early access*
   for previews, *Deploy for me* for systems ready to deploy, or your own wording.
@@ -51,23 +51,31 @@ Add an entry to the `apps` list in `data/apps.json`. Only the first five fields 
 }
 ```
 
-Then check it from the website's root folder, and publish:
+Then check it and rebuild the app pages from the website's root folder, and publish:
 
 ```bash
 node apps/scripts/validate.mjs
 ```
 
 ```bash
+node apps/scripts/build-pages.mjs
+```
+
+The second command writes a real page for every app (`apps/app/<id>/index.html`), the store's list
+of apps that search engines read, and the site's `sitemap.xml`. Don't edit those pages by hand: they
+are rebuilt from `data/apps.json`. The page markup itself lives in `assets/js/views.js`.
+
+```bash
 git add -A && git commit -m "App Store: add My New App" && git push
 ```
 
-GitHub also runs the same check on every push that changes the store.
+GitHub also runs both checks on every push that changes the store, and fails if the app pages are out of date.
 
 ### Fields
 
 | Field | Required | What it does |
 |---|---|---|
-| `id` | yes | Lowercase with dashes. Becomes the page address `apps/#/app/<id>`. Don't change it once shared. `assets`, `data` and `scripts` are taken by the store. |
+| `id` | yes | Lowercase with dashes. Becomes the page address `apps/app/<id>/`. Don't change it once shared. `assets`, `data` and `scripts` are taken by the store. |
 | `name`, `tagline` | yes | Shown on cards and the app page. |
 | `category` | yes | One of the `id`s in the `categories` list at the top of the file. Add new categories there. |
 | `status` | yes | `live`, `preview` (demo or preview available), `ready` (built, ready to deploy), `development`, or `coming`. |
