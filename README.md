@@ -52,13 +52,13 @@ Edit the values at the top of `assets/js/core.js`:
 ```js
 const CONFIG = {
   CONTACT_EMAIL: 'pizzatechnologies254@gmail.com', // where order tickets & enquiries go
-  BOOK_URL: '',                                 // store link for "The Silicon Savannah Fortress"
+  BOOK_URL: 'https://www.amazon.com/dp/B0H7SQXK4H', // Amazon page for "The Silicon Savannah Fortress"
   GAME_LINKS: { civitas: '…', sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // APKs in downloads/ or itch.io pages
 };
 ```
 
 - `CONTACT_EMAIL` receives order tickets. The WhatsApp number lives in the `wa.me` links in `index.html`.
-- While `BOOK_URL` is empty, "Get your copy" opens an email request instead of a store link.
+- "Get your copy" opens `BOOK_URL` (the Amazon listing) in a new tab. If it's left empty, the button opens an email request instead.
 - A **Play now** button appears on each game card once its link is set.
 
 ## Things to personalise
