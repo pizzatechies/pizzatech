@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pizza Technologies OS — the company desktop, locked and loaded</title>
+  <meta name="description" content="Pizza Technologies OS: Ubuntu 26.04 LTS with KDE Plasma 6 in black and gold. Full-disk encryption, a locked company theme, hardened defaults, daily signed updates and an unattended installer that only touches a blank disk.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pizza Technologies OS">
+  <meta property="og:description" content="Ubuntu 26.04 LTS + KDE Plasma 6, branded, encrypted and hardened for every Pizza Technologies laptop.">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/os/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/os/img/desktop.webp">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/os/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="os.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="os-page">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>Technologies</b></span>
+      </a>
+      <nav class="nav-links" aria-label="OS">
+        <a href="#tour">Tour</a>
+        <a href="#desktop">Desktop</a>
+        <a href="#security">Security</a>
+        <a href="#updates">Updates</a>
+        <a href="#install">Install</a>
+        <a href="#specs">Specs</a>
+      </nav>
+      <a href="#get" class="btn btn-primary btn-sm nav-cta"><span>Get it for your team</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="#tour">Tour</a>
+      <a href="#desktop">Desktop</a>
+      <a href="#security">Security</a>
+      <a href="#updates">Updates</a>
+      <a href="#install">Install</a>
+      <a href="#specs">Specs</a>
+      <a href="#get">Get it</a>
+      <a href="../">Back to Pizza Technologies</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="os-hero">
+      <div class="os-hero-bg" aria-hidden="true"></div>
+      <div class="container os-hero-grid">
+        <div class="os-hero-copy">
+          <span class="eyebrow"><i></i>Pizza Technologies OS · 2.0</span>
+          <h1 class="os-title">The company desktop,<br><em>baked in.</em></h1>
+          <p class="os-lede">Every Pizza Technologies laptop runs one operating system: Ubuntu 26.04 LTS with KDE Plasma 6, dressed in black and gold, encrypted from the first boot and locked so it stays that way.</p>
+          <div class="os-cta">
+            <a class="btn btn-primary" href="#tour"><span>Take the tour</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="#get"><span>Get it for your team</span></a>
+          </div>
+          <ul class="os-stats">
+            <li><b>26.04</b><span>Ubuntu LTS base</span></li>
+            <li><b>Plasma 6</b><span>on Wayland</span></li>
+            <li><b>LUKS2</b><span>full-disk encryption</span></li>
+            <li><b>Daily</b><span>signed updates</span></li>
+          </ul>
+        </div>
+        <div class="os-boot" aria-label="The Pizza Technologies boot animation" role="img">
+          <div class="os-boot-screen">
+            <div class="boot-sprite" id="bootSprite"></div>
+            <img class="boot-word" src="img/wordmark.webp" alt="" width="560" height="64">
+            <div class="boot-bar"><i id="bootBar"></i></div>
+          </div>
+          <p class="os-boot-cap"><span class="dot"></span> The real boot animation: 84 frames, drawn from the company logo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOUR ============ -->
+    <section class="os-tour" id="tour">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Power on to desktop</span>
+          <h2 class="sec-title">From cold boot to <em>clocked in</em>.</h2>
+          <p class="sec-sub">These are real screenshots of an installed laptop, taken in a test machine. Every screen between the power button and the desktop carries the brand.</p>
+        </div>
+        <div class="tour" data-reveal>
+          <ol class="tour-steps" role="tablist" aria-label="Boot steps">
+            <li><button role="tab" aria-selected="true" data-shot="installer-boot" data-i="0"><span class="n">01</span><b>Installer</b><small>The USB installer boots straight into the animated logo and sets the laptop up unattended.</small><i class="prog"></i></button></li>
+            <li><button role="tab" aria-selected="false" data-shot="disk-unlock" data-i="1"><span class="n">02</span><b>Disk unlock</b><small>The encrypted disk asks for its passphrase on a branded screen, before anything else loads.</small><i class="prog"></i></button></li>
+            <li><button role="tab" aria-selected="false" data-shot="sign-in" data-i="2"><span class="n">03</span><b>Sign in</b><small>A gold sign-in card with the clock, the company notice and power controls.</small><i class="prog"></i></button></li>
+            <li><button role="tab" aria-selected="false" data-shot="desktop" data-i="3"><span class="n">04</span><b>Desktop</b><small>Plasma 6 with the logo wallpaper, the logo start button and the work apps pinned.</small><i class="prog"></i></button></li>
+          </ol>
+          <figure class="laptop">
+            <div class="laptop-lid">
+              <div class="laptop-screen">
+                <img id="tourShot" src="img/installer-boot.webp" alt="The installer booting with the animated Pizza Technologies logo" width="1280" height="800">
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESKTOP ============ -->
+    <section class="os-desktop" id="desktop">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>The desktop</span>
+          <h2 class="sec-title">One look. <em>Locked in.</em></h2>
+          <p class="sec-sub">The company theme ships as part of the operating system itself. Staff get a fast, familiar desktop, and nobody can theme it away.</p>
+        </div>
+        <div class="feat-grid">
+          <article class="feat" data-reveal>
+            <div class="feat-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>KDE Plasma 6 on Wayland</h3>
+            <p>A modern, smooth desktop with a bottom panel, a start menu and a system tray: easy for anyone coming from Windows.</p>
+          </article>
+          <article class="feat" data-reveal style="--d:.08s">
+            <div class="feat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+            <h3>Black and gold, everywhere</h3>
+            <p>Our own colour scheme, generated from the brand palette, covers windows, menus, highlights and the sign-in screen.</p>
+          </article>
+          <article class="feat" data-reveal style="--d:.16s">
+            <div class="feat-ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+            <h3>Theme that can't be removed</h3>
+            <p>Colours, wallpaper, look-and-feel and splash are locked with KDE Kiosk, the matching settings pages are hidden, and the package is protected from removal.</p>
+          </article>
+          <article class="feat" data-reveal>
+            <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z"/><path d="M12 8v8M8 12h8"/></svg></div>
+            <h3>The real logo, all the way through</h3>
+            <p>Boot, disk unlock, sign-in, the post-sign-in splash, the wallpaper and the start button all use the official Pizza Technologies emblem.</p>
+          </article>
+          <article class="feat" data-reveal style="--d:.08s">
+            <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg></div>
+            <h3>Work apps pinned</h3>
+            <p>Files, browser and terminal are on the panel from the first sign-in. The company help link sits in the start menu.</p>
+          </article>
+          <article class="feat" data-reveal style="--d:.16s">
+            <div class="feat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Auto-lock in 5 minutes</h3>
+            <p>The screen locks after five idle minutes and every time the lid opens. Staff can't switch it off.</p>
+          </article>
+        </div>
+
+        <div class="wall" data-reveal>
+          <img src="img/wallpaper.webp" alt="The Pizza Technologies OS wallpaper: the gold emblem on black" width="1920" height="1080" loading="lazy">
+          <div class="wall-cap"><span class="eyebrow"><i></i>Wallpaper</span><p>Drawn at 4K from the logo's own geometry, so it stays sharp on any screen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECURITY ============ -->
+    <section class="os-security" id="security">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Security</span>
+          <h2 class="sec-title">Hardened <em>before</em> it's handed over.</h2>
+          <p class="sec-sub">Laptops leave IT safe by default. No checklist to follow, no settings for staff to forget.</p>
+        </div>
+        <div class="sec-split">
+          <ul class="shield-list">
+            <li data-reveal><b>Full-disk encryption</b><span>LUKS2 on every install. A lost laptop is a lost laptop, not a data leak.</span></li>
+            <li data-reveal><b>Firewall on</b><span>UFW blocks all incoming connections from the first boot.</span></li>
+            <li data-reveal><b>AppArmor enforcing</b><span>Apps are confined by Ubuntu's mandatory access control profiles.</span></li>
+            <li data-reveal><b>Strong passwords</b><span>At least 14 characters from 3 character types, checked against a dictionary, for root too.</span></li>
+            <li data-reveal><b>Audit logging</b><span>auditd records sign-ins, privilege use and changes to key system files.</span></li>
+            <li data-reveal><b>Kernel hardening</b><span>Restricted kernel pointers and logs, ptrace locked down, unprivileged BPF and kexec off, network spoofing protections on.</span></li>
+            <li data-reveal><b>Fewer ways in</b><span>Unused filesystems and network protocols are disabled, along with FireWire and Thunderbolt networking.</span></li>
+            <li data-reveal><b>No surprises</b><span>No telemetry, and USB drives don't mount on their own.</span></li>
+          </ul>
+          <div class="term" data-reveal aria-label="Example security check on a Pizza Technologies OS laptop">
+            <div class="term-bar"><i></i><i></i><i></i><span>konsole — pizzatech-laptop</span></div>
+            <pre id="termOut"><span class="p">$</span> sudo ufw status
+Status: <span class="ok">active</span>
+<span class="p">$</span> lsblk -o NAME,TYPE | grep crypt
+└─dm_crypt-0 <span class="ok">crypt</span>
+<span class="p">$</span> sudo aa-status --enabled &amp;&amp; echo AppArmor on
+<span class="ok">AppArmor on</span>
+<span class="p">$</span> systemctl is-active auditd
+<span class="ok">active</span>
+<span class="p">$</span> sysctl kernel.kptr_restrict
+kernel.kptr_restrict = <span class="ok">2</span>
+<span class="p">$</span> <span class="cur"></span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UPDATES ============ -->
+    <section class="os-updates" id="updates">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Updates</span>
+          <h2 class="sec-title">Patched <em>every day</em>, without asking.</h2>
+          <p class="sec-sub">Ubuntu security fixes and our own OS updates install automatically. Company updates are signed and tested on a pilot group before everyone gets them.</p>
+        </div>
+        <div class="pipe" data-reveal>
+          <div class="pipe-step"><span class="n">1</span><b>Build</b><p>IT builds a new version of the company package.</p></div>
+          <div class="pipe-arrow" aria-hidden="true"></div>
+          <div class="pipe-step"><span class="n">2</span><b>Sign</b><p>It's signed with the company key, kept offline on an IT machine.</p></div>
+          <div class="pipe-arrow" aria-hidden="true"></div>
+          <div class="pipe-step"><span class="n">3</span><b>Pilot</b><p>Pilot laptops get it first.</p></div>
+          <div class="pipe-arrow" aria-hidden="true"></div>
+          <div class="pipe-step"><span class="n">4</span><b>Stable</b><p>Once it's proven, it's promoted to every laptop.</p></div>
+        </div>
+        <div class="upd-grid">
+          <div class="upd" data-reveal><b>Upstream first</b><p>We don't fork Ubuntu. Canonical's security updates keep flowing exactly as they do on any Ubuntu machine.</p></div>
+          <div class="upd" data-reveal style="--d:.08s"><b>Hosted on AWS</b><p>The update channel is a private S3 bucket behind CloudFront, served over HTTPS.</p></div>
+          <div class="upd" data-reveal style="--d:.16s"><b>Supported until 2031</b><p>Ubuntu 26.04 is a long-term support release, with five years of standard security updates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section class="os-install" id="install">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Installer</span>
+          <h2 class="sec-title">Plug in. Power on. <em>Walk away.</em></h2>
+          <p class="sec-sub">One USB stick sets up a laptop with no questions and no internet. It's built to be safe around data that matters.</p>
+        </div>
+        <div class="steps">
+          <div class="step" data-reveal><span class="n">01</span><h3>Boot the USB</h3><p>The installer shows the animated logo while it gets going.</p></div>
+          <div class="step" data-reveal style="--d:.08s"><span class="n">02</span><h3>It finds a blank disk</h3><p>The installer only ever erases a disk with nothing on it. If it can't find one, it stops and says so.</p></div>
+          <div class="step" data-reveal style="--d:.16s"><span class="n">03</span><h3>Fully offline</h3><p>Every package is on the stick, so a laptop can be set up anywhere, no Wi-Fi needed.</p></div>
+          <div class="step" data-reveal style="--d:.24s"><span class="n">04</span><h3>Ready to hand over</h3><p>Encrypted, branded and hardened. Firefox installs itself the first time the laptop is online.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPS ============ -->
+    <section class="os-apps" id="apps">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>In the box</span>
+          <h2 class="sec-title">Ready for <em>work</em> on day one.</h2>
+        </div>
+        <ul class="app-cloud" data-reveal>
+          <li><b>Firefox</b><span>Web</span></li>
+          <li><b>LibreOffice</b><span>Writer · Calc · Impress</span></li>
+          <li><b>Dolphin</b><span>Files</span></li>
+          <li><b>Konsole</b><span>Terminal</span></li>
+          <li><b>Kate</b><span>Code &amp; text</span></li>
+          <li><b>Okular</b><span>PDF &amp; documents</span></li>
+          <li><b>Gwenview</b><span>Images</span></li>
+          <li><b>Spectacle</b><span>Screenshots</span></li>
+          <li><b>Ark</b><span>Archives</span></li>
+          <li><b>KCalc</b><span>Calculator</span></li>
+          <li><b>Discover</b><span>Software centre</span></li>
+          <li><b>System Monitor</b><span>Performance</span></li>
+          <li><b>Printing</b><span>CUPS</span></li>
+          <li><b>Bluetooth</b><span>Bluedevil</span></li>
+          <li><b>Firmware updates</b><span>fwupd</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SPECS ============ -->
+    <section class="os-specs" id="specs">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><i></i>Under the hood</span>
+          <h2 class="sec-title">The <em>spec sheet</em>.</h2>
+        </div>
+        <dl class="spec" data-reveal>
+          <div><dt>Base</dt><dd>Ubuntu Server 26.04 LTS “Resolute”, unmodified</dd></div>
+          <div><dt>Desktop</dt><dd>KDE Plasma 6 on Wayland, SDDM sign-in</dd></div>
+          <div><dt>Company layer</dt><dd>One Debian package, <code>pizzatech-desktop</code>, protected from removal</dd></div>
+          <div><dt>Boot</dt><dd>Animated Plymouth theme, also used for the disk unlock prompt</dd></div>
+          <div><dt>Encryption</dt><dd>LUKS2 full-disk encryption</dd></div>
+          <div><dt>Security</dt><dd>UFW, AppArmor, auditd, hardened sysctl, password quality rules</dd></div>
+          <div><dt>Updates</dt><dd>Daily unattended upgrades from Ubuntu and the signed company channel</dd></div>
+          <div><dt>Installer</dt><dd>Offline, unattended, blank-disk only, UEFI</dd></div>
+          <div><dt>Hardware</dt><dd>64-bit PC (amd64), 25 GB disk or more</dd></div>
+          <div><dt>Phones</dt><dd>An Android plan is in the works: same brand, company-managed</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ GET IT ============ -->
+    <section class="os-get" id="get">
+      <div class="container">
+        <div class="get-card" data-reveal>
+          <img src="../assets/img/logo.svg" alt="" width="120" height="120">
+          <h2 class="sec-title">Want it on <em>your</em> team's laptops?</h2>
+          <p class="sec-sub">Pizza Technologies OS runs on our own machines. We can build a branded, locked and encrypted desktop like it for your organisation.</p>
+          <div class="os-cta">
+            <a class="btn btn-primary js-email" href="#"><span>Email us</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="https://wa.me/254184585411?text=Hello%20Pizza%20Technologies%2C%20I%27d%20like%20to%20talk%20about%20Pizza%20Technologies%20OS." target="_blank" rel="noopener"><span>WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">PIZZA<span>OS</span></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../" class="footer-logo"><img src="../assets/img/logo.svg" width="150" height="150" alt="Pizza Technologies"></a>
+          <p>Software, hand-tossed in Africa.<br>Served hot to the world.</p>
+        </div>
+        <div>
+          <h4>The OS</h4>
+          <a href="#tour">Tour</a><a href="#desktop">Desktop</a><a href="#security">Security</a><a href="#updates">Updates</a><a href="#specs">Specs</a>
+        </div>
+        <div>
+          <h4>Pizza Technologies</h4>
+          <a href="../">Home</a><a href="../#menu">Services</a><a href="../#oven">Projects</a><a href="../apps/">App Store</a>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <a class="js-email" href="#">Email us</a>
+          <a href="https://wa.me/254184585411" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span>Ubuntu is a trademark of Canonical Ltd. KDE® and Plasma are trademarks of KDE e.V.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="os.js" defer></script>
+</body>
+</html>
