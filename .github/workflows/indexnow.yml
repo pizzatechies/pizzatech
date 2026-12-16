@@ -1,0 +1,57 @@
+name: Tell search engines about changed pages
+
+# After each push to the live branch, wait for GitHub Pages to publish it,
+# then send the pages that changed to IndexNow (Bing, Yandex and others).
+# Run it by hand ("Run workflow") to send every page in the sitemap.
+
+on:
+  push:
+    branches: [claude/serene-fermat-nmlwcz]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the previous commit to compare against
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: git fetch --no-tags --depth=1 origin ${{ github.event.before }} || true
+
+      - name: Wait for GitHub Pages to publish this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            build=$(gh api "repos/${{ github.repository }}/pages/builds/latest" --jq '.status + " " + .commit' 2>/dev/null || echo "unknown -")
+            echo "Pages build: $build"
+            case "$build" in
+              "built ${{ github.sha }}") exit 0 ;;
+              errored*) echo "::warning::The Pages build failed; sending anyway."; exit 0 ;;
+              unknown*) [ "$i" -ge 3 ] && { echo "Cannot read the Pages status; waiting 2 minutes instead."; sleep 120; exit 0; } ;;
+            esac
+            sleep 15
+          done
+          echo "::warning::Pages did not report this commit as built within 15 minutes; sending anyway."
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send the changed pages to IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            node .github/indexnow.mjs ${{ github.event.before }} ${{ github.sha }}
+          else
+            node .github/indexnow.mjs --all
+          fi

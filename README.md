@@ -34,6 +34,7 @@ All animation pauses when it's offscreen. `prefers-reduced-motion` is respected.
 - **Structured data** (JSON-LD) tells Google who we are (organisation, academy, founder, book) and what each app is (game, app or website).
 - **A real page for every app** at `apps/app/<id>/`, built from the catalogue by `apps/scripts/build-pages.mjs`, which also writes [`sitemap.xml`](sitemap.xml).
 - [`robots.txt`](robots.txt) points search engines to the sitemap, and [`404.html`](404.html) is the page for broken links.
+- **IndexNow**: after every push to the live branch, [`.github/workflows/indexnow.yml`](.github/workflows/indexnow.yml) waits for Pages to publish, then sends the pages that changed to Bing, Yandex and the other IndexNow engines, so they are recrawled within hours. The key is in `ef72514881caef073ba6ba1f937a7ce8.txt` at the root and in `.github/indexnow.mjs`. Keep both. Add any new hand-made page to `SITE_PAGES` in `apps/scripts/build-pages.mjs` so it is in the sitemap. To send every page, use **Run workflow** on the action.
 
 After a launch, submit `https://pizzatechnologies.dpdns.org/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and turn on **Enforce HTTPS** in the repository's Settings → Pages.
 
