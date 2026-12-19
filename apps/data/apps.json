@@ -306,6 +306,35 @@
       "cta": { "label": "Get a church website and app like this", "message": "Hello Pizza Technologies, I saw Life Source Church Kenya on your App Store and I'd like a website and app like it for our church." }
     },
     {
+      "id": "leadership-team-essentials",
+      "name": "Leadership & Team Essentials",
+      "tagline": "Leadership training, team building and business services, with free consultations a tap away.",
+      "category": "services",
+      "kind": "Website · Leadership training",
+      "status": "live",
+      "accent": "#e0b25a",
+      "description": "The website for Leadership & Team Essentials Limited, a Kenyan firm that trains corporate institutions, church leadership and business people under the motto “Enlighten · Enhance · Elevate”. It presents its two core programmes, leadership training and team building, alongside seven business services: human resources, bookkeeping, tax returns, marketing and advertising, data management and analysis, physical security and cybersecurity. Visitors can read leadership articles, learn about the CEO’s book The Art of Strategic Deafness, and book a free consultation, an appointment or an evaluation by email or WhatsApp.",
+      "features": [
+        "Home page showing who they train, their services, and quick ways to book an appointment, get a free evaluation or ask for invoice payment details",
+        "What we do: leadership training, team building and seven business services, each with what it covers and who it is for",
+        "About page with the firm's story, vision, mission, core values and its CEO",
+        "Leadership blog with topic filters and search",
+        "The CEO's book, The Art of Strategic Deafness, with a button to enquire about a copy",
+        "Contact form for consultations, appointments and service enquiries that sends by email or WhatsApp",
+        "Call, WhatsApp and email contacts on every page, plus a floating WhatsApp button"
+      ],
+      "tags": ["Business website", "Leadership training", "Blog", "WhatsApp"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Visit the site", "url": "https://leadershipandteamessentials.co.ke/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/lte-desktop.jpg", "alt": "Leadership & Team Essentials home page", "kind": "desktop" },
+        { "src": "assets/img/shots/lte-phone.jpg", "alt": "Leadership & Team Essentials on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Get a business website like this", "message": "Hello Pizza Technologies, I saw Leadership & Team Essentials on your App Store and I'd like a website like it for my business." }
+    },
+    {
       "id": "glow-by-wanji",
       "name": "Glow by Wanji",
       "tagline": "Lash extensions and makeup, booked straight to WhatsApp.",

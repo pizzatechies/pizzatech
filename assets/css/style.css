@@ -1098,6 +1098,13 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
   .game.lead .gm-shot img { position: absolute; inset: 0; }
 }
 @media (min-width: 900px) { .games.five { grid-template-columns: repeat(3, 1fr); } .game.lead .gm-screen { flex-basis: 240px; } }
+/* A lead website card: its browser window grows to fill the wide card instead of keeping 16:10 */
+@media (min-width: 640px) {
+  .game.site.lead .site-shot { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .game.site.lead .site-img { position: relative; flex: 1 0 300px; aspect-ratio: auto; }
+  .game.site.lead .site-img img { position: absolute; inset: 0; }
+}
+@media (min-width: 900px) { .game.site.lead .site-img { flex-basis: 200px; } }
 .game {
   position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column;
   background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
