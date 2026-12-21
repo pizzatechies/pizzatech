@@ -81,6 +81,14 @@
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/glow-phone.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://pizzatechnologies.dpdns.org/apps/app/top-corner/</loc>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/top-corner-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/top-corner-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/top-corner-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/top-corner-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/icons/top-corner.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pizzatechnologies.dpdns.org/apps/app/civitas/</loc>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/civitas-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/civitas-2.jpg</image:loc></image:image>

@@ -361,6 +361,44 @@
       "cta": { "label": "Get a booking site like this", "message": "Hello Pizza Technologies, I saw Glow by Wanji on your App Store and I'd like a booking site like it." }
     },
     {
+      "id": "top-corner",
+      "name": "Top Corner",
+      "tagline": "Curl free kicks into the top corner, play 11-a-side and run a club through a league career.",
+      "category": "games",
+      "kind": "Football · 3D",
+      "status": "live",
+      "statusLabel": "Published",
+      "statusNote": "Free",
+      "featured": true,
+      "accent": "#f5c842",
+      "icon": "assets/img/icons/top-corner.png",
+      "description": "A 3D football game made by Pizza Technologies, played under the floodlights of a packed stadium. Swipe up from the ball to shoot, and bend your swipe to curl free kicks past the wall and the keeper. Take on Redcliffe, Northgate or Obsidian in a full 11-a-side match, or take Harbour City from Division Two to the title in career mode, with a league table, transfers and promotion. Every club and player is made up, and you can rename them all. Plays offline.",
+      "features": [
+        "Free Kicks: swipe up from the ball to shoot, bend the swipe to curl it and swipe faster for power",
+        "Three misses and the run ends: build your score multiplier and beat your best",
+        "Quick Match: 11-a-side against Redcliffe (easy), Northgate (normal) or Obsidian (hard), over 3, 6 or 10 minutes",
+        "An on-screen stick with pass, shoot, through ball and sprint buttons. Keyboard controls work too",
+        "Career: take Harbour City from Division Two to the title in 14-match seasons, with promotion and relegation",
+        "Play each match or simulate it, and earn coins from your results",
+        "Pick your eleven from the squad and sign players in the transfer market",
+        "A daily challenge, player levels and a ball shop with eight balls to unlock",
+        "Every club is made up: rename clubs, change kits, and import or export a team file",
+        "Plays offline in landscape, and your progress stays on your phone"
+      ],
+      "tags": ["Football", "3D", "Offline", "No ads"],
+      "platforms": ["Android"],
+      "version": "1.0.1",
+      "links": [
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/top-corner.apk", "short": "Get", "size": "2.4 MB", "requires": "Android 8.0 or newer", "sha256": "2b55f9c329bcf73b9c88aedc52106668f70dd385b2b2bdff708990de9457d8e2" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/top-corner-1.jpg", "alt": "Striking a free kick at goal under the floodlights", "kind": "desktop" },
+        { "src": "assets/img/shots/top-corner-2.jpg", "alt": "An 11-a-side quick match with the on-screen stick and buttons", "kind": "desktop" },
+        { "src": "assets/img/shots/top-corner-3.jpg", "alt": "The main menu: Free Kicks, Quick Match, Career and Teams", "kind": "desktop" },
+        { "src": "assets/img/shots/top-corner-4.jpg", "alt": "Career mode: Harbour City top of Division Two after three rounds", "kind": "desktop" }
+      ]
+    },
+    {
       "id": "civitas",
       "name": "Civitas",
       "tagline": "Build a 3D city, light it up at night and run for governor. Free and offline.",
