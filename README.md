@@ -19,7 +19,7 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
 | **Reach** | A draggable dotted globe with Africa lit up and data arcs to cities worldwide |
-| **Portfolio** | Websites (Leadership & Team Essentials, Ke Vi Collection, Nuvoré Perfume and Life Source Church Kenya live, Glow by Wanji in development) with real screenshots, six published games (Top Corner, Civitas, Sandstride Racer, Pizza Stack and Tennis Mayhem as APKs hosted on this site; Cloudy Park Untamed, a Windows game, on itch.io), three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
+| **Portfolio** | Websites (Leadership & Team Essentials, Ke Vi Collection, Nuvoré Perfume and Life Source Church Kenya live, Glow by Wanji in development) with real screenshots, six published games (Swerve FC, Civitas, Sandstride Racer, Pizza Stack and Tennis Mayhem as APKs hosted on this site; Cloudy Park Untamed, a Windows game, on itch.io), three featured products with live previews (TenantFlex, Aurex and Amber), and a link to the App Store for every website, game and system |
 | **Order** | A pizza-order-style contact form with an animated Order → Plan → Build → Ship pipeline. It hands the enquiry to the visitor's email app |
 
 All animation pauses when it's offscreen. `prefers-reduced-motion` is respected. The layout works from 320px phones up to large desktops.
@@ -54,7 +54,7 @@ Edit the values at the top of `assets/js/core.js`:
 const CONFIG = {
   CONTACT_EMAIL: 'pizzatechnologies254@gmail.com', // where order tickets & enquiries go
   BOOK_URL: 'https://www.amazon.com/dp/B0H7SQXK4H', // Amazon page for "The Silicon Savannah Fortress"
-  GAME_LINKS: { topCorner: '…', civitas: '…', sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // APKs in downloads/ or itch.io pages
+  GAME_LINKS: { swerveFc: '…', civitas: '…', sandstrideRacer: '…', pizzaStack: '…', tennisMayhem: '…', cloudyPark: '…' }, // APKs in downloads/ or itch.io pages
 };
 ```
 
