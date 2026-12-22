@@ -14,7 +14,7 @@ There's no build step and no framework. It's plain HTML, CSS and vanilla JavaScr
 | **The Kitchen** | Four live engineering workstations over an animated circuit board. Each has an IDE typing real code for our products plus a live tool panel: browser preview with performance scores, Go test runner with a traffic graph, Lugha Zetu on a device emulator, and an AI training chart with GPU telemetry |
 | **Live Build** | An IDE types a component tree while a phone assembles the matching UI piece by piece, then deploys with confetti. It alternates between Aurex and Lugha Zetu |
 | **The Menu** | Services as 3D-tilt cards with animated icons and rotating gradient borders |
-| **Academy** | Cyber security and coding training tracks, with a live *cyber range*: a shield blocks incoming attacks while a threat log streams |
+| **Academy** | The 3-month coding bootcamp (11 Jan – 1 Apr 2027, KSh 10,000: web development and cyber security, with its video ad and a downloadable poster in `assets/media/`), cyber security and coding training tracks, with a live *cyber range*: a shield blocks incoming attacks while a threat log streams |
 | **The Book** | A 3D rotating book of *The Silicon Savannah Fortress: Where African Innovation Meets Digital Security* by Keith Baraka Kaunda, on a circuit-board backdrop |
 | **Systems** | A live architecture diagram with request packets flowing between services, plus metrics, a sparkline and logs |
 | **The Recipe** | A pizza that assembles itself layer by layer as you scroll through the six-step process |
