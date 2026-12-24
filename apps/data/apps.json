@@ -372,7 +372,7 @@
       "featured": true,
       "accent": "#f5c842",
       "icon": "assets/img/icons/swerve-fc.png",
-      "description": "A 3D football game made by Pizza Technologies, played under the floodlights of a packed stadium. Swipe up from the ball to shoot, and bend your swipe to curl free kicks past the wall and the keeper. Take on Redcliffe, Northgate or Obsidian in a full 11-a-side match, or take Harbour City from Division Two to the title in career mode, with a league table, transfers and promotion. Every club and player is made up, and you can rename them all. Plays offline.",
+      "description": "A 3D football game made by Pizza Technologies, with animated 3D players in a packed stadium. Swipe up from the ball to shoot, and bend your swipe to curl free kicks past the wall and the keeper. Take on Redcliffe, Northgate or Obsidian in a full 11-a-side match, or take Harbour City from Division Two to the title in career mode, with a league table, transfers and promotion. Every club and player is made up, and you can rename them all. Plays offline.",
       "features": [
         "Free Kicks: swipe up from the ball to shoot, bend the swipe to curl it and swipe faster for power",
         "Three misses and the run ends: build your score multiplier and beat your best",
@@ -387,15 +387,15 @@
       ],
       "tags": ["Football", "3D", "Offline", "No ads"],
       "platforms": ["Android"],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "links": [
-        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/swerve-fc.apk", "short": "Get", "size": "2.7 MB", "requires": "Android 8.0 or newer", "sha256": "49397145ee7532ff28191956da1c1793c66513dbc2680e1c76ef066caf804b45" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/swerve-fc.apk", "short": "Get", "size": "5.0 MB", "requires": "Android 8.0 or newer", "sha256": "9d9bebc73dedde197e4da5e8b03f2e516e60374c9cd23da9b309c593a54e21db" }
       ],
       "screenshots": [
-        { "src": "assets/img/shots/swerve-fc-1.jpg", "alt": "Striking a free kick at goal under the floodlights", "kind": "desktop" },
-        { "src": "assets/img/shots/swerve-fc-2.jpg", "alt": "An 11-a-side quick match with the on-screen stick and buttons", "kind": "desktop" },
+        { "src": "assets/img/shots/swerve-fc-1.jpg", "alt": "A free kick curling toward the top corner in a packed stadium", "kind": "desktop" },
+        { "src": "assets/img/shots/swerve-fc-2.jpg", "alt": "An 11-a-side quick match with 3D players, the on-screen stick and buttons", "kind": "desktop" },
         { "src": "assets/img/shots/swerve-fc-3.jpg", "alt": "The main menu: Free Kicks, Quick Match, Career and Teams", "kind": "desktop" },
-        { "src": "assets/img/shots/swerve-fc-4.jpg", "alt": "Career mode: Harbour City top of Division Two after three rounds", "kind": "desktop" }
+        { "src": "assets/img/shots/swerve-fc-4.jpg", "alt": "Career mode: Harbour City third in Division Two after three rounds", "kind": "desktop" }
       ]
     },
     {
