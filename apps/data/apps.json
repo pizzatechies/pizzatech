@@ -382,21 +382,23 @@
         "Blocks with faces whose eyes follow the shape you are holding",
         "Party, Seaside and Midnight colour themes, a Christmas theme from 1 December to 6 January, and one hidden theme to find",
         "Six secret guests to discover, and three more at Christmas",
+        "An opening where the name stacks up block by block and the pizza block lands on top",
         "Sound and vibration you can switch off",
         "Plays offline in portrait, and your progress stays on your phone"
       ],
       "tags": ["Puzzle", "Blocks", "Offline"],
       "platforms": ["Android"],
-      "version": "1.1",
+      "version": "1.2",
       "links": [
-        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "5.4 MB", "requires": "Android 7.0 or newer", "sha256": "6f89f67357c737d6a8c3456fe81218e9fa3330c63e3576e9947c2c4ffd429e4f" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "5.5 MB", "requires": "Android 7.0 or newer", "sha256": "a1f4996d721d008af8cbbf629235733389e6de051228f74a06fb6e78fa2df6d1" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/blockaroni-1.jpg", "alt": "Blockaroni home screen: Adventure, Classic and the colour themes", "kind": "phone" },
         { "src": "assets/img/shots/blockaroni-2.jpg", "alt": "Two lines cleared at once: Double!", "kind": "phone" },
         { "src": "assets/img/shots/blockaroni-3.jpg", "alt": "The Adventure map: level 11 on the Pepperoni pizza", "kind": "phone" },
         { "src": "assets/img/shots/blockaroni-4.jpg", "alt": "Level 11: clear lines through pepperoni and olives to collect them", "kind": "phone" },
-        { "src": "assets/img/shots/blockaroni-5.jpg", "alt": "A Classic game in the Midnight theme", "kind": "phone" }
+        { "src": "assets/img/shots/blockaroni-5.jpg", "alt": "A Classic game in the Midnight theme", "kind": "phone" },
+        { "src": "assets/img/shots/blockaroni-6.jpg", "alt": "The opening: the pizza block lands on the name, spelled out in blocks", "kind": "phone" }
       ]
     },
     {
