@@ -361,6 +361,45 @@
       "cta": { "label": "Get a booking site like this", "message": "Hello Pizza Technologies, I saw Glow by Wanji on your App Store and I'd like a booking site like it." }
     },
     {
+      "id": "blockaroni",
+      "name": "Blockaroni",
+      "tagline": "A pizza block puzzle: fill rows and columns to clear them, through 48 levels or an endless game.",
+      "category": "games",
+      "kind": "Puzzle · Blocks",
+      "status": "live",
+      "statusLabel": "Published",
+      "statusNote": "Free",
+      "featured": true,
+      "accent": "#ff6a55",
+      "icon": "assets/img/icons/blockaroni.png",
+      "description": "A colourful block puzzle made by Pizza Technologies. Drag three shapes at a time onto an 8 by 8 board and fill a row or column to clear it. Adventure takes you through 48 levels, six pizzas of eight slices each, where clearing lines collects pepperoni, olives, mushrooms and basil. Classic is endless: keep clearing lines, build streaks and chase your best score. The blocks are cheerful characters with faces, there are colour themes to pick from, and secret guests are hiding at the party. Plays offline.",
+      "features": [
+        "Drag shapes onto an 8 by 8 board and fill rows or columns to clear them",
+        "Clear more than one line at once for bonus points, and keep clearing to build a streak",
+        "Adventure: 48 levels across six pizzas, from Margherita to The Works",
+        "Clear lines through toppings to collect the pepperoni, olives, mushrooms and basil each level asks for",
+        "Classic: an endless game, with your best score saved",
+        "Blocks with faces whose eyes follow the shape you are holding",
+        "Party, Seaside and Midnight colour themes, a Christmas theme from 1 December to 6 January, and one hidden theme to find",
+        "Six secret guests to discover, and three more at Christmas",
+        "Sound and vibration you can switch off",
+        "Plays offline in portrait, and your progress stays on your phone"
+      ],
+      "tags": ["Puzzle", "Blocks", "Offline"],
+      "platforms": ["Android"],
+      "version": "1.1",
+      "links": [
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "5.4 MB", "requires": "Android 7.0 or newer", "sha256": "6f89f67357c737d6a8c3456fe81218e9fa3330c63e3576e9947c2c4ffd429e4f" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/blockaroni-1.jpg", "alt": "Blockaroni home screen: Adventure, Classic and the colour themes", "kind": "phone" },
+        { "src": "assets/img/shots/blockaroni-2.jpg", "alt": "Two lines cleared at once: Double!", "kind": "phone" },
+        { "src": "assets/img/shots/blockaroni-3.jpg", "alt": "The Adventure map: level 11 on the Pepperoni pizza", "kind": "phone" },
+        { "src": "assets/img/shots/blockaroni-4.jpg", "alt": "Level 11: clear lines through pepperoni and olives to collect them", "kind": "phone" },
+        { "src": "assets/img/shots/blockaroni-5.jpg", "alt": "A Classic game in the Midnight theme", "kind": "phone" }
+      ]
+    },
+    {
       "id": "swerve-fc",
       "name": "Swerve FC",
       "tagline": "Curl free kicks into the top corner, play 11-a-side and run a club through a league career.",

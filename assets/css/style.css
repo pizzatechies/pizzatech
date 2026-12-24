@@ -1160,6 +1160,14 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 @media (min-width: 900px) { .games.five { grid-template-columns: repeat(3, 1fr); } .game.lead .gm-screen { flex-basis: 240px; } }
 /* Groups of six: one per row on phones, 2 × 3 on tablets, 3 × 2 on laptops */
 @media (min-width: 640px) and (max-width: 899px) { .games.six { grid-template-columns: repeat(2, 1fr); } }
+/* Groups of seven: the newest game leads across the whole row, then 2 × 3 on tablets, 3 × 2 on laptops */
+@media (min-width: 640px) { .games.seven { grid-template-columns: repeat(2, 1fr); } .games.seven .game.lead { grid-column: 1 / -1; } }
+@media (min-width: 900px) {
+  .games.seven { grid-template-columns: repeat(3, 1fr); }
+  .games.seven .game.lead { flex-direction: row; }
+  .games.seven .game.lead .gm-screen { flex: 1.35 1 0; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .games.seven .game.lead .gm-body { flex: 1 1 0; justify-content: center; padding: 34px 36px; }
+}
 /* A lead website card: its browser window grows to fill the wide card instead of keeping 16:10 */
 @media (min-width: 640px) {
   .game.site.lead .site-shot { flex: 1 0 auto; display: flex; flex-direction: column; }
