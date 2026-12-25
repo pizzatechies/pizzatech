@@ -378,20 +378,21 @@
         "Clear more than one line at once for bonus points, and keep clearing to build a streak",
         "Adventure: 48 levels across six pizzas, from Margherita to The Works",
         "Clear lines through toppings to collect the pepperoni, olives, mushrooms and basil each level asks for",
-        "Classic: an endless game, with your best score saved",
+        "Classic: an endless game, with your best score saved. New games take turns starting on an empty board or with a few shapes already on it",
         "Blocks with faces whose eyes follow the shape you are holding",
         "Party, Seaside and Midnight colour themes, a Christmas theme from 1 December to 6 January, and one hidden theme to find",
         "Six secret guests to discover, and three more at Christmas",
         "An opening where the name stacks up block by block and the pizza block lands on top",
         "Sound and vibration you can switch off",
         "Plays offline in portrait, and your progress stays on your phone",
+        "Only the ads you ask for: when a game ends, you can choose to watch a short ad to keep playing. No banners and no pop-up ads",
         "Start over from scratch whenever you like: it tells you exactly what you would lose and asks first"
       ],
       "tags": ["Puzzle", "Blocks", "Offline"],
       "platforms": ["Android"],
-      "version": "1.3",
+      "version": "1.5",
       "links": [
-        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "5.5 MB", "requires": "Android 7.0 or newer", "sha256": "42ad97284624447d4b5879270d0aac13eeed763f91b83f0c5267e1af40e0df21" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "9.9 MB", "requires": "Android 7.0 or newer", "sha256": "53cddb04951b6012ea48d8785433f6e4e07f07642971fff43a2e4838625d959b" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/blockaroni-1.jpg", "alt": "Blockaroni home screen: Adventure, Classic and the colour themes", "kind": "phone" },
