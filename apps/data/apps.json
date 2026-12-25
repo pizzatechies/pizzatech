@@ -384,13 +384,14 @@
         "Six secret guests to discover, and three more at Christmas",
         "An opening where the name stacks up block by block and the pizza block lands on top",
         "Sound and vibration you can switch off",
-        "Plays offline in portrait, and your progress stays on your phone"
+        "Plays offline in portrait, and your progress stays on your phone",
+        "Start over from scratch whenever you like: it tells you exactly what you would lose and asks first"
       ],
       "tags": ["Puzzle", "Blocks", "Offline"],
       "platforms": ["Android"],
-      "version": "1.2",
+      "version": "1.3",
       "links": [
-        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "5.5 MB", "requires": "Android 7.0 or newer", "sha256": "a1f4996d721d008af8cbbf629235733389e6de051228f74a06fb6e78fa2df6d1" }
+        { "label": "Download the APK", "url": "https://pizzatechnologies.dpdns.org/downloads/blockaroni.apk", "short": "Get", "size": "5.5 MB", "requires": "Android 7.0 or newer", "sha256": "42ad97284624447d4b5879270d0aac13eeed763f91b83f0c5267e1af40e0df21" }
       ],
       "screenshots": [
         { "src": "assets/img/shots/blockaroni-1.jpg", "alt": "Blockaroni home screen: Adventure, Classic and the colour themes", "kind": "phone" },
