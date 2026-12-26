@@ -1236,7 +1236,7 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .tn-boom { position: absolute; z-index: 5; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-8deg); font-family: var(--font-display); font-weight: 800; font-size: 30px; color: #b8862f; -webkit-text-stroke: 1.5px #fff; opacity: 0; animation: boom 4.8s var(--ease-back) infinite; }
 @keyframes boom { 0%, 64% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(.3); } 70% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1.15); } 82% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } 90%, 100% { opacity: 0; } }
 
-/* Games shown with a real screenshot (Swerve FC, Civitas, Sandstride Racer, Cloudy Park Untamed) */
+/* Games shown with a real screenshot (Civitas, Sandstride Racer, Cloudy Park Untamed) */
 .gm-shot { background: #0d0b08; }
 .gm-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .game:hover .gm-shot img { transform: scale(1.06); }

@@ -11,6 +11,9 @@
     <loc>https://pizzatechnologies.dpdns.org/os/download/</loc>
   </url>
   <url>
+    <loc>https://pizzatechnologies.dpdns.org/apps/app/blockaroni/privacy/</loc>
+  </url>
+  <url>
     <loc>https://pizzatechnologies.dpdns.org/apps/</loc>
   </url>
   <url>
@@ -89,14 +92,6 @@
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/blockaroni-5.jpg</image:loc></image:image>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/blockaroni-6.jpg</image:loc></image:image>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/icons/blockaroni.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://pizzatechnologies.dpdns.org/apps/app/swerve-fc/</loc>
-    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/swerve-fc-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/swerve-fc-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/swerve-fc-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/swerve-fc-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/icons/swerve-fc.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://pizzatechnologies.dpdns.org/apps/app/civitas/</loc>

@@ -11,7 +11,6 @@
     BOOK_URL: 'https://www.amazon.com/dp/B0H7SQXK4H', // store link for "The Silicon Savannah Fortress" (empty = email request)
     GAME_LINKS: { // download links for the game cards' buttons: an APK in downloads/ or a store page
       blockaroni: 'downloads/blockaroni.apk',
-      swerveFc: 'downloads/swerve-fc.apk',
       civitas: 'downloads/civitas.apk',
       sandstrideRacer: 'downloads/sandstride-racer.apk',
       pizzaStack: 'downloads/pizza-stack.apk',
