@@ -48,9 +48,11 @@ Reseller and VPS plans are the `reseller` and `vps` sections of `catalog.js`. Or
 
 ## Pizza POS
 
-[`pos/`](pos/) is **Pizza POS** at <https://pizzatechnologies.dpdns.org/pos/>, an online point of sale with four monthly plans: Small Business Starter, Medium Business Advanced, Super Advanced Business and the Small Biz Restaurant POS. Each has a one-time setup fee. "Get started" puts the plan in the same cart as hosting (`hosting/cart/?a=add&pos=pos-starter`), so the first order pays the setup fee and the first month, and the order is sent on WhatsApp or by email.
+[`pos/`](pos/) is **Pizza POS** at <https://pizzatechnologies.dpdns.org/pos/>, a point of sale that runs on the shop's own computer, with four monthly plans: Small Business Starter, Medium Business Advanced, Super Advanced Business and the Small Biz Restaurant POS. Each has a one-time setup fee. "Get started" puts the plan in the same cart as hosting (`hosting/cart/?a=add&pos=pos-starter`), so the first order pays the setup fee and the first month, and the order is sent on WhatsApp or by email.
 
 Plan prices, setup fees, limits and features are in the `pos` section of [`hosting/assets/catalog.js`](hosting/assets/catalog.js).
+
+The app itself is in the `POS` repository. The pictures in `pos/img/` are screenshots of it with sample products. When the app gains something the page says it can't do (live eTIMS receipts, checking the shop from home, stock across locations, tables and kitchen orders), update the Help answers in `pos/index.html`.
 
 ## Website design
 

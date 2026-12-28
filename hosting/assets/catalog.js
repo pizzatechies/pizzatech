@@ -273,14 +273,14 @@ window.PTH_CATALOG = {
     ]
   },
 
-  // Pizza POS: an online point of sale, billed monthly (pos/ page). `setup` is a
+  // Pizza POS: a point of sale that runs on the shop's own computer, billed monthly (pos/ page). `setup` is a
   // one-time fee; the first order pays setup plus the first month.
   pos: {
     plans: [
       { id: 'pos-starter', name: 'Small Business Starter', audience: 'Small business', label: 'Starter', kind: 'business',
         blurb: 'One shop, warehouse or outlet getting started: sell, manage stock and keep every customer and purchase on record.',
         monthly: 2500, setup: 5000,
-        specs: { locations: '1', users: '2', products: '250', registers: '1+', customers: 'Unlimited', purchases: 'Unlimited', sales: 'Unlimited', storage: 'Up to 25 GB' } },
+        specs: { locations: '1', users: '2', products: '250', registers: '1+', customers: 'Unlimited', purchases: 'Unlimited', sales: 'Unlimited' } },
       { id: 'pos-advanced', name: 'Medium Business Advanced', audience: 'Medium business', label: 'Advanced', kind: 'business', popular: true,
         blurb: 'Up to three locations and eight users, with room for 1,500 products.',
         monthly: 3500, setup: 5000,
@@ -290,30 +290,33 @@ window.PTH_CATALOG = {
         monthly: 6500, setup: 5000,
         specs: { locations: 'Unlimited', users: 'Unlimited', products: 'Unlimited', registers: 'Unlimited', customers: 'Unlimited', purchases: 'Unlimited', sales: 'Unlimited' } },
       { id: 'pos-restaurant', name: 'Small Biz Restaurant POS', audience: 'Small biz restaurant', label: 'Restaurant POS', kind: 'restaurant',
-        blurb: 'For cafés, hotels and eateries: a cashier POS with stock, purchases, expenses and full reports.',
+        blurb: 'For cafés, hotels and eateries that take orders at the counter: a cashier POS with stock, purchases, expenses and full reports.',
         monthly: 2000, setup: 15000,
         specs: { users: '8', products: 'Up to 500' },
         modules: ['POS for the cashier', 'Stock management', 'Purchases', 'Expenses', 'Customers', 'Full reports', 'Users and permissions'] }
     ],
     // Card lines and compare-table rows. A plan without a value shows "Ask us" in the table.
     specRows: [
-      { key: 'locations', label: 'Locations (shops, warehouses or outlets)', one: 'location: a shop, warehouse or outlet', many: 'locations: shops, warehouses or outlets' },
+      { key: 'locations', label: 'Locations (shops, warehouses or outlets)', one: 'location: a shop, warehouse or outlet', many: 'locations, each with its own Pizza POS' },
       { key: 'users', label: 'Users', one: 'user', many: 'users' },
       { key: 'products', label: 'Products', one: 'product', many: 'products' },
       { key: 'registers', label: 'Registers (tills)', one: 'register', many: 'registers' },
       { key: 'customers', label: 'Customers', one: 'customer', many: 'customers', restaurant: 'Customer module' },
       { key: 'purchases', label: 'Purchases', one: 'purchase', many: 'purchases', restaurant: 'Purchases module' },
-      { key: 'sales', label: 'Sales', one: 'sale', many: 'sales', restaurant: 'POS for the cashier' },
-      { key: 'storage', label: 'Storage', one: 'storage', many: 'storage', cardOnly: true }
+      { key: 'sales', label: 'Sales', one: 'sale', many: 'sales', restaurant: 'POS for the cashier' }
     ],
     included: [
-      { icon: 'pos', title: 'POS for the cashier', text: 'A fast selling screen for the till that runs in the browser on a laptop, tablet or phone.' },
+      { icon: 'pos', title: 'POS for the cashier', text: 'Scan with a barcode scanner, search or tap. Handles weighed items, discounts, held sales, split payments and refunds.' },
+      { icon: 'bolt', title: 'Sells without internet', text: "It runs on your shop's own computer, so the queue keeps moving when the connection drops." },
       { icon: 'box', title: 'Stock management', text: 'Every sale and purchase updates your stock, so you know what is on the shelf.' },
-      { icon: 'receipt', title: 'Purchases', text: 'Record what you buy from suppliers and what it cost you.' },
+      { icon: 'receipt', title: 'Purchases', text: 'Record each delivery from a supplier and what it cost you.' },
       { icon: 'doc', title: 'Expenses', text: 'Track rent, wages and other running costs next to your sales.' },
-      { icon: 'users', title: 'Customers', text: 'Keep a list of your customers and what they have bought.' },
-      { icon: 'chart', title: 'Full reports', text: 'Sales, stock, purchases and expenses for any day, week or month.' },
+      { icon: 'users', title: 'Customers', text: "Keep each customer's contacts, points and what they owe you on account." },
+      { icon: 'star', title: 'Customer points', text: 'Give points on every sale, or connect a points system you already use if it has an API.' },
+      { icon: 'chart', title: 'Full reports', text: 'Sales, tax, costs, expenses and profit for any day, week or month, with files for your spreadsheet.' },
       { icon: 'lock', title: 'Users and permissions', text: 'Every staff member gets their own login, and you choose what each one can see and do.' },
+      { icon: 'store', title: 'Several tills', text: 'Tills share the same products and stock. If the link between them drops, each keeps selling and catches up later.' },
+      { icon: 'layout', title: "Your shop's look", text: 'Your logo, colours, words, taxes and receipt. The till works in English, Kiswahili and four more languages.' },
       { icon: 'chat', title: 'Setup, training and support', text: 'We set it up with your products, train your team and help on WhatsApp.' }
     ]
   }
