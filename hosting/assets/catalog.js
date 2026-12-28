@@ -303,7 +303,7 @@ window.PTH_CATALOG = {
       { key: 'sales', label: 'Sales', one: 'sale', many: 'sales', restaurant: 'POS for the cashier' }
     ],
     included: [
-      { icon: 'pos', title: 'POS for the cashier', text: 'Scan, search or tap. Handles weighed items, discounts, held sales, split payments and refunds.' },
+      { icon: 'pos', title: 'POS for the cashier', text: 'Scan with a barcode scanner, search or tap. Handles weighed items, discounts, held sales, split payments and refunds.' },
       { icon: 'bolt', title: 'Sells without internet', text: "It runs on your shop's own computer, so the queue keeps moving when the connection drops." },
       { icon: 'box', title: 'Stock management', text: 'Every sale and purchase updates your stock, so you know what is on the shelf.' },
       { icon: 'receipt', title: 'Purchases', text: 'Record each delivery from a supplier and what it cost you.' },
