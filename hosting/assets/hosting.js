@@ -22,6 +22,7 @@
   const plan = (id) => C.plans.find((p) => p.id === id);
   const addon = (id) => C.addons.find((a) => a.id === id);
   const tld = (t) => C.tlds.find((x) => x.tld === t);
+  const posPlan = (id) => (C.pos ? C.pos.plans.find((p) => p.id === id) : undefined);
 
   function planPrice(p, cycleId) {
     const c = cycle(cycleId);
@@ -87,9 +88,13 @@
       return planPrice(p, i.cycle) + (i.addons || []).reduce((s, a) => s + (addon(a) ? addonPrice(addon(a), i.cycle) : 0), 0);
     }
     if (i.type === 'domain') return domainPrice(i.tld, i.action, i.years);
+    // Pizza POS: the one-time setup plus the first month is due when ordering
+    if (i.type === 'pos') { const p = posPlan(i.plan); return p ? p.setup + p.monthly : 0; }
     return 0;
   }
   const cartTotal = () => cart.items.reduce((s, i) => s + itemPrice(i), 0);
+  // What Pizza POS costs each month after the first
+  const cartMonthly = () => cart.items.reduce((s, i) => s + (i.type === 'pos' && posPlan(i.plan) ? posPlan(i.plan).monthly : 0), 0);
   function updateBadges() {
     const n = cart.items.length;
     $$('[data-cart-count]').forEach((b) => { b.textContent = n; b.hidden = n === 0; });
@@ -183,7 +188,15 @@
     whatsapp: '<path d="M20 11.6a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.3-4.3A8.2 8.2 0 1 1 20 11.6z"/><path d="M9 8.6c.2-.5.6-.5.9-.5l.5.1c.2.1.3.3.4.6l.5 1.3c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.5.9 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.3.6c.3.1.4.3.4.5 0 .5-.2 1.1-.7 1.4-.5.3-1.3.5-2.3.1a9.4 9.4 0 0 1-4.4-4c-.6-1-.6-1.9-.4-2.3z"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
-    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    pos: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h4M7 11h2M14 8h3v4h-3z"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',
+    printer: '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.2 2.4 3.5 5.2"/>',
+    store: '<path d="M4 10v10h16V10M3 4h18l1 4a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2z"/><path d="M10 20v-5h4v5"/>',
+    utensils: '<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.5-3.5 4.3-3.5 8H17"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'
   };
   const icon = (name, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name] || ''}</svg>`;
   function paintIcons(root = document) {
@@ -209,7 +222,7 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
     }
     const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
-    $$('.js-email').forEach((a) => { a.href = 'mailto:' + C.contact.email + '?subject=' + encodeURIComponent('Pizza Technologies Hosting'); });
+    $$('.js-email').forEach((a) => { a.href = 'mailto:' + C.contact.email + '?subject=' + encodeURIComponent(a.dataset.subject || 'Pizza Technologies Hosting'); });
     $$('.js-wa').forEach((a) => { a.href = wa(a.dataset.text || 'Hello Pizza Technologies, I have a question about hosting.'); a.target = '_blank'; a.rel = 'noopener'; });
     revealAll(); paintIcons(); bindCurrency(); updateBadges();
   }
@@ -236,9 +249,9 @@
 
   window.PTH = {
     C, $, $$, esc, REDUCED, BASE, store, url, wa, mail, icon, paintIcons, revealAll,
-    cycle, plan, addon, tld, planPrice, addonPrice, domainPrice, perMonth, round10,
+    cycle, plan, addon, tld, posPlan, planPrice, addonPrice, domainPrice, perMonth, round10,
     money, kes, get currency() { return currency; }, setCurrency,
-    get cart() { return cart; }, addItem, removeItem, updateItem, clearCart, hasDomain, itemPrice, cartTotal, updateBadges,
+    get cart() { return cart; }, addItem, removeItem, updateItem, clearCart, hasDomain, itemPrice, cartTotal, cartMonthly, updateBadges,
     parseDomain, validLabel, checkDomain
   };
 

@@ -40,6 +40,12 @@ Prices, plan specs, add-ons, domain extensions, billing periods and exchange rat
 | `hosting/domains/` | Register or transfer a domain, plus the full price list |
 | `hosting/cart/` | Configure a plan, review the cart, check out and send the order |
 
+## Pizza POS
+
+[`pos/`](pos/) is **Pizza POS** at <https://pizzatechnologies.dpdns.org/pos/>, an online point of sale with four monthly plans: Small Business Starter, Medium Business Advanced, Super Advanced Business and the Small Biz Restaurant POS. Each has a one-time setup fee. "Get started" puts the plan in the same cart as hosting (`hosting/cart/?a=add&pos=pos-starter`), so the first order pays the setup fee and the first month, and the order is sent on WhatsApp or by email.
+
+Plan prices, setup fees, limits and features are in the `pos` section of [`hosting/assets/catalog.js`](hosting/assets/catalog.js).
+
 ## Search engines
 
 - **Titles, descriptions and link previews**: every page has its own, with a 1200×630 preview image (`assets/img/og.jpg` for the home page).

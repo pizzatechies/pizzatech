@@ -161,5 +161,63 @@ window.PTH_CATALOG = {
     { id: 'vps', name: 'VPS hosting', text: 'Your own virtual server with root access, sized to your app.' },
     { id: 'reseller', name: 'Reseller hosting', text: 'Sell hosting under your own brand with WHM and cPanel accounts.' },
     { id: 'dedicated', name: 'Dedicated servers', text: 'A whole machine for big databases, streaming and heavy apps.' }
-  ]
+  ],
+
+  // Pizza POS: an online point of sale, billed monthly (pos/ page). `setup` is a
+  // one-time fee; the first order pays setup plus the first month.
+  pos: {
+    plans: [
+      { id: 'pos-starter', name: 'Small Business Starter', audience: 'Small business', label: 'Starter', kind: 'business',
+        blurb: 'One shop moving off the exercise book: sell fast, print receipts and always know your stock.',
+        monthly: 2500, setup: 5000,
+        specs: { shops: '1', staff: '3', products: 'Up to 500', devices: '2' } },
+      { id: 'pos-advanced', name: 'Medium Business Advanced', audience: 'Medium business', label: 'Advanced', kind: 'business', popular: true,
+        blurb: 'Busy shops and a second branch: credit customers, suppliers, promotions and real profit numbers.',
+        monthly: 3500, setup: 5000,
+        specs: { shops: '2', staff: '10', products: 'Unlimited', devices: '5' } },
+      { id: 'pos-super', name: 'Super Advanced Business', audience: 'Growing business', label: 'Super Advanced', kind: 'business',
+        blurb: 'Several branches run from one dashboard, with stock transfers, loyalty points and staff roles.',
+        monthly: 6500, setup: 5000,
+        specs: { shops: 'Up to 5', staff: 'Unlimited', products: 'Unlimited', devices: 'Unlimited' } },
+      { id: 'pos-restaurant', name: 'Small Biz Restaurant POS', audience: 'Small biz restaurant', label: 'Restaurant POS', kind: 'restaurant',
+        blurb: 'Cafés, hotels and eateries: take orders by table, send them to the kitchen and split the bill.',
+        monthly: 2000, setup: 15000,
+        specs: { shops: '1', staff: '5', products: 'Unlimited', devices: '3' } }
+    ],
+    specRows: [
+      { key: 'shops', label: 'Shops or branches', one: 'shop', many: 'shops or branches' },
+      { key: 'staff', label: 'Staff logins', one: 'staff login', many: 'staff logins' },
+      { key: 'products', label: 'Products or menu items', one: 'product', many: 'products', restaurant: 'menu items' },
+      { key: 'devices', label: 'Devices selling at once', one: 'device selling at once', many: 'devices selling at once' }
+    ],
+    // What each plan adds. `plans` lists the plans that have it.
+    features: [
+      { id: 'barcode', label: 'Barcode scanning', plans: ['pos-starter', 'pos-advanced', 'pos-super'] },
+      { id: 'customers', label: 'Customer accounts and credit sales', plans: ['pos-advanced', 'pos-super'] },
+      { id: 'suppliers', label: 'Suppliers and purchase orders', plans: ['pos-advanced', 'pos-super'] },
+      { id: 'discounts', label: 'Discounts and promotions', plans: ['pos-advanced', 'pos-super', 'pos-restaurant'] },
+      { id: 'profit', label: 'Profit and expense reports', plans: ['pos-advanced', 'pos-super'] },
+      { id: 'exports', label: 'Excel exports for your accountant', plans: ['pos-advanced', 'pos-super'] },
+      { id: 'transfers', label: 'Stock transfers between branches', plans: ['pos-super'] },
+      { id: 'dashboard', label: 'Owner dashboard across all branches', plans: ['pos-super'] },
+      { id: 'loyalty', label: 'Customer loyalty points', plans: ['pos-super'] },
+      { id: 'roles', label: 'Custom staff roles and permissions', plans: ['pos-super'] },
+      { id: 'priority', label: 'Priority support', plans: ['pos-super'] },
+      { id: 'tables', label: 'Orders by table', plans: ['pos-restaurant'] },
+      { id: 'kitchen', label: 'Order tickets sent to the kitchen', plans: ['pos-restaurant'] },
+      { id: 'split', label: 'Split bills', plans: ['pos-restaurant'] },
+      { id: 'modifiers', label: 'Menu extras, like "no onions"', plans: ['pos-restaurant'] },
+      { id: 'takeaway', label: 'Takeaway and delivery orders', plans: ['pos-restaurant'] }
+    ],
+    included: [
+      { icon: 'pos', title: 'Sell from any device', text: 'Runs in the browser on a laptop, tablet or Android phone. No special till needed.' },
+      { icon: 'receipt', title: 'Cash, M-Pesa and card', text: 'Record every payment type at the counter and see how much came in each way.' },
+      { icon: 'box', title: 'Stock that counts itself', text: 'Every sale updates your stock, and you get a warning before something runs out.' },
+      { icon: 'chart', title: 'Today\'s sales on your phone', text: 'Check sales, best sellers and who sold what, from anywhere, any time.' },
+      { icon: 'printer', title: 'Printed or digital receipts', text: 'Print on a receipt printer, or send the receipt to the customer\'s phone.' },
+      { icon: 'users', title: 'A login for every cashier', text: 'Each staff member signs in with their own PIN, so every sale has a name on it.' },
+      { icon: 'backup', title: 'Cloud backups', text: 'Your sales and stock are saved online, so a broken laptop doesn\'t lose your records.' },
+      { icon: 'chat', title: 'Setup, training and support', text: 'We load your products, train your team and answer on WhatsApp when you need us.' }
+    ]
+  }
 };

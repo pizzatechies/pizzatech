@@ -214,7 +214,11 @@
   /* =========================================================
      2. The cart
      ========================================================= */
-  function lineDescription(i) {
+  function lineDescription(i, fmt = money) {
+    if (i.type === 'pos') {
+      const p = P.posPlan(i.plan);
+      return { title: `Pizza POS · ${p.name}`, sub: `${fmt(p.setup)} one-time setup + first month, then ${fmt(p.monthly)} a month` };
+    }
     if (i.type === 'hosting') {
       const p = P.plan(i.plan);
       const how = { register: 'registering', transfer: 'transferring', own: 'your own domain' }[i.domain.mode];
@@ -229,8 +233,8 @@
       app.innerHTML = `<div class="empty">
         <span class="empty-ico">${icon('cart')}</span>
         <h1 class="c-title">Your cart is <em>empty</em>.</h1>
-        <p class="c-sub">Pick a hosting tier or find a domain to get started.</p>
-        <div class="h-cta-row"><a class="btn btn-primary" href="../#plans"><span>Browse hosting</span>${icon('arrow')}</a><a class="btn btn-ghost" href="../domains/"><span>Find a domain</span></a></div>
+        <p class="c-sub">Pick a hosting tier, find a domain or choose a Pizza POS plan to get started.</p>
+        <div class="h-cta-row"><a class="btn btn-primary" href="../#plans"><span>Browse hosting</span>${icon('arrow')}</a><a class="btn btn-ghost" href="../domains/"><span>Find a domain</span></a><a class="btn btn-ghost" href="../../pos/#plans"><span>Pizza POS</span></a></div>
       </div>`;
       return;
     }
@@ -242,7 +246,7 @@
           <h1 class="c-title">Review your <em>order</em>.</h1>
           <div class="lines">${items.map(lineHTML).join('')}</div>
           ${!hasHosting && lonelyDomains.length ? `<a class="upsell" href="../#plans"><span class="promo-ico">${icon('server')}</span><span><b>Add hosting for ${esc(lonelyDomains[0].name)}</b><small>Website, email and free SSL from ${money(Math.min(...C.plans.map((p) => p.yearly)))} a year.</small></span>${icon('arrow')}</a>` : ''}
-          <div class="keep"><a href="../#plans">+ Add hosting</a><a href="../domains/">+ Register a domain</a><a href="../domains/?a=transfer">+ Transfer a domain</a><button type="button" class="link-btn danger" id="emptyCart">Empty cart</button></div>
+          <div class="keep"><a href="../#plans">+ Add hosting</a><a href="../domains/">+ Register a domain</a><a href="../domains/?a=transfer">+ Transfer a domain</a><a href="../../pos/#plans">+ Add Pizza POS</a><button type="button" class="link-btn danger" id="emptyCart">Empty cart</button></div>
         </div>
         <aside class="summary" aria-label="Order summary">
           <div class="sum-card">
@@ -250,6 +254,7 @@
             ${items.map((i) => { const d = lineDescription(i); return `<div class="sum-row"><span>${esc(d.title)}</span><b>${money(P.itemPrice(i))}</b></div>`; }).join('')}
             <div class="sum-total"><span>Total due today</span><b>${money(P.cartTotal(), { approx: true })}</b></div>
             ${P.currency !== 'KES' ? `<p class="fine">Billed as ${P.kes(P.cartTotal())}.</p>` : ''}
+            ${monthlyNote()}
             <button class="btn btn-primary btn-block" type="button" id="toCheckout"><span>Checkout</span>${icon('arrow')}</button>
             <label class="cur-inline cur-sum"><span>Currency</span><select class="select select-sm" data-currency-select aria-label="Currency"></select></label>
             <p class="fine">No payment is taken on this site. We send you an invoice after you send your order.</p>
@@ -267,11 +272,18 @@
       if (it) P.updateItem(uidv, { addons: it.addons.filter((a) => a !== aid) });
     }));
   }
+  function monthlyNote(fmt = money) {
+    const m = P.cartMonthly();
+    return m ? `<p class="fine">Then ${fmt(m)} a month for Pizza POS.</p>` : '';
+  }
   function lineHTML(i) {
     const d = lineDescription(i);
     let controls = '';
     let extra = '';
-    if (i.type === 'hosting') {
+    if (i.type === 'pos') {
+      const p = P.posPlan(i.plan);
+      extra = `<p class="fine">Due today: ${money(p.setup)} setup and ${money(p.monthly)} for the first month. After that, ${money(p.monthly)} a month. We set it up and train your team.</p>`;
+    } else if (i.type === 'hosting') {
       controls = `<label class="mini"><span>Billing</span><select class="select select-sm" data-cycle-for="${i.uid}">${C.cycles.map((c) => `<option value="${c.id}"${c.id === i.cycle ? ' selected' : ''}>${esc(c.label)} · ${money(P.planPrice(P.plan(i.plan), c.id))}</option>`).join('')}</select></label>`;
       if (i.addons && i.addons.length) extra = `<ul class="line-addons">${i.addons.map((id) => { const a = P.addon(id); return a ? `<li>${icon('check')} ${esc(a.name)} <span>${money(P.addonPrice(a, i.cycle))}</span><button type="button" class="link-btn" data-drop-addon="${i.uid}|${id}" aria-label="Remove ${esc(a.name)}">Remove</button></li>` : ''; }).join('')}</ul>`;
     } else if (i.action === 'register') {
@@ -283,7 +295,7 @@
     }
     const linked = i.for ? '<span class="tag">with your hosting</span>' : '';
     return `<article class="line">
-      <span class="line-ico">${icon(i.type === 'hosting' ? 'server' : i.action === 'transfer' ? 'transfer' : 'globe')}</span>
+      <span class="line-ico">${icon(i.type === 'pos' ? 'pos' : i.type === 'hosting' ? 'server' : i.action === 'transfer' ? 'transfer' : 'globe')}</span>
       <div class="line-body"><h3>${esc(d.title)} ${linked}</h3><p>${esc(d.sub)}</p>${extra}<div class="line-ctl">${controls}</div></div>
       <div class="line-end"><b>${money(P.itemPrice(i))}</b><button type="button" class="icon-btn" data-remove="${i.uid}" aria-label="Remove ${esc(d.title)}">${icon('trash')}</button></div>
     </article>`;
@@ -324,14 +336,15 @@
           <section class="c-box">
             <h2 class="c-h"><span>3</span> Anything else?</h2>
             <label class="f f-wide"><span>Order notes <small>optional</small></span><textarea name="notes" rows="3" placeholder="e.g. Please move my website from my old host">${v('notes')}</textarea></label>
-            <label class="opt opt-terms"><input type="checkbox" name="terms" required><span class="opt-box"></span><span class="opt-text"><b>I agree to the order terms</b><small>Hosting can be refunded within 30 days. Domain registrations, transfers and paid SSL certificates can't be refunded once processed. Services renew at the end of each period unless cancelled.</small></span></label>
+            <label class="opt opt-terms"><input type="checkbox" name="terms" required><span class="opt-box"></span><span class="opt-text"><b>I agree to the order terms</b><small>${termsText()}</small></span></label>
           </section>
         </div>
         <aside class="summary" aria-label="Order summary">
           <div class="sum-card">
             <h2 class="sum-h">Order summary</h2>
             ${P.cart.items.map((i) => { const d = lineDescription(i); return `<div class="sum-row"><span>${esc(d.title)}<small>${esc(d.sub)}</small></span><b>${money(P.itemPrice(i))}</b></div>`; }).join('')}
-            <div class="sum-total"><span>Total</span><b>${P.kes(P.cartTotal())}</b></div>
+            <div class="sum-total"><span>Total due today</span><b>${P.kes(P.cartTotal())}</b></div>
+            ${monthlyNote(P.kes)}
             <p class="cfg-error" id="coError" role="alert" hidden></p>
             <button class="btn btn-primary btn-block" type="submit" data-send="whatsapp"><span>Place order on WhatsApp</span>${icon('whatsapp')}</button>
             <button class="btn btn-ghost btn-block" type="submit" data-send="email"><span>Place order by email</span>${icon('mail')}</button>
@@ -366,6 +379,15 @@
       go('step=done&order=' + encodeURIComponent(order.id));
     });
   }
+  function termsText() {
+    const kinds = new Set(P.cart.items.map((i) => i.type));
+    const t = [];
+    if (kinds.has('hosting')) t.push('Hosting can be refunded within 30 days.');
+    if (kinds.has('hosting') || kinds.has('domain')) t.push("Domain registrations, transfers and paid SSL certificates can't be refunded once processed.");
+    if (kinds.has('pos')) t.push("Pizza POS setup fees can't be refunded once setup has started. The POS is billed monthly and you can stop it before any new month.");
+    t.push('Services renew at the end of each period unless cancelled.');
+    return t.join(' ');
+  }
   function readForm(form) {
     const f = form.elements;
     return { first: f.first.value.trim(), last: f.last.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), company: f.company.value.trim(), city: f.city.value.trim(), country: f.country.value.trim(), pay: (form.querySelector('input[name="pay"]:checked') || {}).value || 'M-Pesa', notes: f.notes.value.trim() };
@@ -375,9 +397,12 @@
     const stamp = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     const rand = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
     const lines = P.cart.items.map((i) => {
-      const desc = lineDescription(i);
+      const desc = lineDescription(i, P.kes);
       const out = { title: desc.title, sub: desc.sub, price: P.itemPrice(i), type: i.type };
-      if (i.type === 'hosting') {
+      if (i.type === 'pos') {
+        const p = P.posPlan(i.plan);
+        out.name = p.name; out.setup = p.setup; out.monthly = p.monthly;
+      } else if (i.type === 'hosting') {
         out.cycle = P.cycle(i.cycle).label;
         out.addons = (i.addons || []).map((id) => ({ name: P.addon(id).name, price: P.addonPrice(P.addon(id), i.cycle) }));
         out.base = P.planPrice(P.plan(i.plan), i.cycle);
@@ -385,13 +410,17 @@
       } else { out.years = i.action === 'transfer' ? 1 : (i.years || 1); out.action = i.action; out.name = i.name; }
       return out;
     });
-    return { id: `PTH-${stamp}-${rand}`, date: d.toISOString(), lines, total: P.cartTotal(), customer, sentBy };
+    return { id: `PTH-${stamp}-${rand}`, date: d.toISOString(), lines, total: P.cartTotal(), monthly: P.cartMonthly(), customer, sentBy };
   }
   function orderText(o) {
     const c = o.customer;
-    const L = [`Hello Pizza Technologies, I'd like to place this hosting order.`, '', `Order ${o.id}`];
+    const what = o.lines.every((l) => l.type === 'pos') ? 'Pizza POS order' : o.lines.some((l) => l.type === 'pos') ? 'order for hosting and Pizza POS' : 'hosting order';
+    const L = [`Hello Pizza Technologies, I'd like to place this ${what}.`, '', `Order ${o.id}`];
     o.lines.forEach((l) => {
-      if (l.type === 'hosting') {
+      if (l.type === 'pos') {
+        L.push(`• Pizza POS, ${l.name}: ${P.kes(l.setup)} setup + ${P.kes(l.monthly)} first month = ${P.kes(l.price)}`);
+        L.push(`   Then ${P.kes(l.monthly)} a month`);
+      } else if (l.type === 'hosting') {
         L.push(`• ${l.title}, ${l.cycle.toLowerCase()}: ${P.kes(l.base)}`);
         L.push(`   Domain: ${l.domain.name} (${{ register: 'register new', transfer: 'transfer in', own: 'I own it' }[l.domain.mode]})`);
         if (l.wordpress) L.push('   Install WordPress: yes');
@@ -400,7 +429,9 @@
         L.push(`• ${l.action === 'transfer' ? 'Domain transfer' : 'Domain registration'}: ${l.name}, ${l.years} ${l.years === 1 ? 'year' : 'years'}: ${P.kes(l.price)}`);
       }
     });
-    L.push(`Total: ${P.kes(o.total)}`, '', `Name: ${c.first} ${c.last}`, `Email: ${c.email}`, `Phone: ${c.phone}`);
+    L.push(`Total due now: ${P.kes(o.total)}`);
+    if (o.monthly) L.push(`Then ${P.kes(o.monthly)} a month for Pizza POS`);
+    L.push('', `Name: ${c.first} ${c.last}`, `Email: ${c.email}`, `Phone: ${c.phone}`);
     if (c.company) L.push(`Company: ${c.company}`);
     L.push(`Location: ${c.city}, ${c.country}`, `Pay by: ${c.pay}`);
     if (c.notes) L.push(`Notes: ${c.notes}`);
@@ -434,15 +465,17 @@
           <ol class="next">
             <li><b>Send</b> your order on WhatsApp or by email.</li>
             <li><b>Pay</b> the invoice we send you by ${esc(o.customer.pay)}.</li>
-            <li><b>Go live:</b> we email your cPanel login and nameservers${o.lines.some((l) => l.type === 'domain') ? ' and register your domain' : ''}.</li>
+            ${o.lines.some((l) => l.type === 'hosting' || l.type === 'domain') ? `<li><b>Go live:</b> we email your cPanel login and nameservers${o.lines.some((l) => l.type === 'domain') ? ' and register your domain' : ''}.</li>` : ''}
+            ${o.lines.some((l) => l.type === 'pos') ? '<li><b>Set up your POS:</b> we load your products or menu, create staff logins and train your team.</li>' : ''}
           </ol>
         </div>
         <aside class="summary">
           <div class="sum-card">
             <h2 class="sum-h">What you ordered</h2>
             ${o.lines.map((l) => `<div class="sum-row"><span>${esc(l.title)}<small>${esc(l.sub)}</small></span><b>${P.kes(l.price)}</b></div>`).join('')}
-            <div class="sum-total"><span>Total</span><b>${P.kes(o.total)}</b></div>
-            <a class="btn btn-ghost btn-block" href="../#plans"><span>Back to hosting</span></a>
+            <div class="sum-total"><span>Total due now</span><b>${P.kes(o.total)}</b></div>
+            ${o.monthly ? `<p class="fine">Then ${P.kes(o.monthly)} a month for Pizza POS.</p>` : ''}
+            <a class="btn btn-ghost btn-block" href="${o.lines.every((l) => l.type === 'pos') ? '../../pos/' : '../#plans'}"><span>${o.lines.every((l) => l.type === 'pos') ? 'Back to Pizza POS' : 'Back to hosting'}</span></a>
           </div>
         </aside>
       </div>`;
@@ -465,6 +498,12 @@
   function route() {
     const q = qs();
     if (q.get('a') === 'add' && q.get('pid')) return configure(q.get('pid'));
+    if (q.get('a') === 'add' && q.get('pos')) {
+      // cart/?a=add&pos=pos-starter puts that Pizza POS plan in the cart, once
+      const id = q.get('pos');
+      if (P.posPlan(id) && !P.cart.items.some((i) => i.type === 'pos' && i.plan === id)) P.addItem({ type: 'pos', plan: id });
+      return go('', false);
+    }
     if (q.get('step') === 'checkout') return checkout();
     if (q.get('step') === 'done') return done();
     return cartView();

@@ -685,7 +685,9 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .dish h3 { font-family: var(--font-display); font-size: 1.55rem; letter-spacing: -.02em; transform: translateZ(30px); }
 .dish p { color: var(--muted); margin: 12px 0 20px; font-size: 15.5px; transform: translateZ(20px); }
 .dish .tags { transform: translateZ(20px); }
-.menu-hosting { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; padding: 22px 26px; border-radius: var(--radius); border: 1px solid rgba(232, 187, 92, .35); background: radial-gradient(ellipse 60% 160% at 100% 50%, rgba(232, 187, 92, .16), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); transition: border-color .4s, transform .5s var(--ease), opacity 1s var(--ease); }
+.menu-promos { margin-top: 20px; display: grid; gap: 20px; }
+@media (min-width: 1080px) { .menu-promos { grid-template-columns: 1fr 1fr; } }
+.menu-hosting { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; padding: 22px 26px; border-radius: var(--radius); border: 1px solid rgba(232, 187, 92, .35); background: radial-gradient(ellipse 60% 160% at 100% 50%, rgba(232, 187, 92, .16), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); transition: border-color .4s, transform .5s var(--ease), opacity 1s var(--ease); }
 .menu-hosting:hover { border-color: var(--cheese); transform: translateY(-3px); }
 .mh-rack { flex: none; display: grid; gap: 5px; width: 62px; padding: 9px; border-radius: 14px; background: rgba(232, 187, 92, .08); border: 1px solid rgba(232, 187, 92, .25); }
 .mh-rack i { height: 9px; border-radius: 3px; background: rgba(255, 255, 255, .06); position: relative; }
@@ -698,6 +700,11 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .mh-go { display: inline-flex; align-items: center; gap: 8px; color: var(--cheese); font-weight: 600; white-space: nowrap; }
 .mh-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
 .menu-hosting:hover .mh-go svg { transform: translateX(4px); }
+.mh-till { gap: 4px; background: #f6efe2; border-color: transparent; }
+.mh-till i { height: 4px; border-radius: 2px; background: rgba(42, 29, 16, .35); }
+.mh-till i:nth-child(2) { width: 70%; }
+.mh-till i:last-child { height: 8px; margin-top: 3px; background: #2a1d10; }
+.mh-till i::after { display: none; }
 
 
 /* =========================================================

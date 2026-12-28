@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pizza POS — online point of sale for shops and restaurants in Kenya</title>
+  <meta name="description" content="Pizza POS is an online point of sale for Kenyan shops and restaurants. Sell from any device, record cash, M-Pesa and card, track stock and see today's sales on your phone. From KSh 2,000 a month.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pizza POS by Pizza Technologies">
+  <meta property="og:description" content="An online point of sale for shops and restaurants. Four plans, from KSh 2,000 a month, with setup and training included.">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/pos/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/assets/img/og.jpg">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/pos/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../hosting/assets/hosting.css">
+  <link rel="stylesheet" href="pos.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="hosting-page pos-page" data-base="../hosting/">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>POS</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Pizza POS">
+        <a href="#plans">Plans</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#compare">Compare</a>
+        <a href="#how">How it works</a>
+        <a href="#help">Help</a>
+      </nav>
+      <a href="../hosting/cart/" class="cart-btn" aria-label="View cart"><span data-icon="cart"></span><span class="cart-label">Cart</span><b class="cart-count" data-cart-count hidden>0</b></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="#plans">Plans</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#compare">Compare</a>
+      <a href="#how">How it works</a>
+      <a href="#help">Help</a>
+      <a href="../hosting/">Web hosting</a>
+      <a href="../hosting/cart/">Cart</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="h-hero pos-hero">
+      <div class="container h-hero-grid">
+        <div class="h-hero-copy">
+          <p class="eyebrow" data-reveal><i></i> Pizza Technologies POS</p>
+          <h1 class="h-title" data-reveal>Sell more. <em>Count everything.</em></h1>
+          <p class="h-sub" data-reveal>Pizza POS is an online point of sale for shops and restaurants. Sell from any device, record cash, M-Pesa and card, keep your stock right and see today's sales on your phone. From <b data-pos-from>KSh 2,000</b> a month, with setup and training included.</p>
+          <div class="h-cta-row pos-hero-cta" data-reveal>
+            <a class="btn btn-primary" href="#plans"><span>See the plans</span><span data-icon="arrow"></span></a>
+            <a class="btn btn-ghost js-wa" href="#" data-text="Hello Pizza Technologies, I'd like a free demo of Pizza POS."><span>Book a free demo</span><span data-icon="whatsapp"></span></a>
+          </div>
+          <ul class="h-trust" data-reveal>
+            <li><span data-icon="pos"></span> Any laptop, tablet or phone</li>
+            <li><span data-icon="receipt"></span> Cash, M-Pesa and card</li>
+            <li><span data-icon="users"></span> Setup and training</li>
+            <li><span data-icon="chat"></span> Help on WhatsApp</li>
+          </ul>
+        </div>
+
+        <!-- a working till: items ring up, the total counts, the sale is paid -->
+        <div class="till-wrap" data-reveal aria-hidden="true">
+          <div class="till">
+            <div class="till-top"><span class="rack-dots"><i></i><i></i><i></i></span><span>pizza-pos · till 1</span><span class="rack-ok"><i></i> online</span></div>
+            <div class="till-body">
+              <div class="till-grid" id="tillGrid"></div>
+              <div class="till-receipt">
+                <div class="tr-head"><span>Sale <b id="tillNo">#1042</b></span><span id="tillClerk">Wanjiru</span></div>
+                <ul class="tr-lines" id="tillLines"></ul>
+                <div class="tr-total"><span>Total</span><b id="tillTotal">KSh 0</b></div>
+                <div class="tr-pay" id="tillPay"><span data-icon="check"></span> <span id="tillPayText">M-Pesa · paid</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="till-phone">
+            <span class="tp-label">Today, all tills</span>
+            <b class="tp-val" id="tillToday">KSh 48,250</b>
+            <span class="tp-sub"><span id="tillSales">63</span> sales · best seller <b id="tillBest">Milk 500ml</b></span>
+            <svg class="tp-spark" viewBox="0 0 120 34" preserveAspectRatio="none"><path id="tillSpark" d="M0 30 L12 26 L24 27 L36 20 L48 22 L60 15 L72 17 L84 10 L96 12 L108 6 L120 4"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="store pos-store" id="plans">
+      <div class="container">
+        <div class="pos-plans-head">
+          <div class="sec-head store-head" data-reveal>
+            <p class="eyebrow"><i></i> Plans for shops</p>
+            <h2 class="sec-title">Pick the size of <em>your business</em>.</h2>
+            <p class="sec-sub">Every plan has the full till, stock, receipts and reports. Bigger plans add more shops, more staff and tools for credit customers, suppliers and branches.</p>
+          </div>
+          <label class="cur-inline" data-reveal><span>Currency</span><select class="select select-sm" data-currency-select aria-label="Currency"></select></label>
+        </div>
+        <div class="plans pos-plans" id="posPlans"></div>
+        <p class="note plans-note">Prices are per month. The one-time setup fee covers loading your products, creating staff logins and training your team. Need more than 5 branches? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I need Pizza POS for more than 5 branches.">Ask us for a quote</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ RESTAURANTS ============ -->
+    <section class="pos-rest" id="restaurants">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> For restaurants</p>
+          <h2 class="sec-title">From table to kitchen <em>in one tap</em>.</h2>
+          <p class="sec-sub">A POS made for cafés, hotels and eateries: orders by table, tickets straight to the kitchen, and bills split at the end of the meal.</p>
+        </div>
+        <div class="rest-grid">
+          <div id="posRestaurant"></div>
+          <div class="ticket-wrap" data-reveal aria-hidden="true">
+            <div class="ticket">
+              <div class="tk-head"><b>Table 4</b><span>Order 218 · 12:41</span></div>
+              <ul class="tk-lines">
+                <li><b>2×</b> Chicken biryani</li>
+                <li><b>1×</b> Pilau, beef<small>+ kachumbari</small></li>
+                <li><b>1×</b> Tilapia, fried<small>no onions</small></li>
+                <li><b>3×</b> Chai</li>
+              </ul>
+              <div class="tk-foot"><span>Waiter: Otieno</span><span class="tk-sent"><i></i> sent to kitchen</span></div>
+            </div>
+            <div class="tables">
+              <span class="t-free">1</span><span class="t-busy">2</span><span class="t-free">3</span><span class="t-busy on">4</span><span class="t-bill">5</span><span class="t-free">6</span>
+            </div>
+            <p class="tables-key"><span class="t-free"></span> free <span class="t-busy"></span> eating <span class="t-bill"></span> bill asked</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="compare" id="compare">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Compare</p>
+          <h2 class="sec-title">All four plans, <em>side by side</em>.</h2>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table class="cmp pos-cmp" id="posCompare"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INCLUDED ============ -->
+    <section class="included" id="included">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> In every plan</p>
+          <h2 class="sec-title">Everything a <em>counter</em> needs.</h2>
+          <p class="sec-sub">No add-ons to unlock the basics. These come with every Pizza POS plan.</p>
+        </div>
+        <div class="feat-grid" id="posIncluded"></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="pos-how" id="how">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> How it works</p>
+          <h2 class="sec-title">Selling in <em>days</em>, not months.</h2>
+        </div>
+        <ol class="how-steps">
+          <li data-reveal><span class="hs-no">01</span><h3>Choose a plan</h3><p>Order online or on WhatsApp. Pay the setup fee and your first month.</p></li>
+          <li data-reveal style="--d:.08s"><span class="hs-no">02</span><h3>We set it up</h3><p>We load your products or menu with prices and stock, and create a login for each cashier.</p></li>
+          <li data-reveal style="--d:.16s"><span class="hs-no">03</span><h3>We train your team</h3><p>A hands-on session so everyone can sell, refund and close the day with confidence.</p></li>
+          <li data-reveal style="--d:.24s"><span class="hs-no">04</span><h3>Start selling</h3><p>Open the till on your device and watch today's sales on your phone. We're on WhatsApp if you need us.</p></li>
+        </ol>
+        <div class="hw-card" data-reveal>
+          <span class="promo-ico"><span data-icon="printer"></span></span>
+          <div><h3>Need a receipt printer or barcode scanner?</h3><p>Pizza POS works with the laptop, tablet or phone you already have. We can also supply and set up receipt printers, barcode scanners and cash drawers.</p></div>
+          <a class="btn btn-ghost btn-sm js-wa" href="#" data-text="Hello Pizza Technologies, I'd like a quote for POS hardware (receipt printer, barcode scanner, cash drawer)."><span>Get a hardware quote</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HELP ============ -->
+    <section class="help-sec" id="help">
+      <div class="container help-grid">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Help</p>
+          <h2 class="sec-title">Questions, <em>answered</em>.</h2>
+          <p class="sec-sub">Still stuck? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about Pizza POS.">Ask us on WhatsApp</a> or <a class="inline js-email" href="#" data-subject="Pizza POS">email us</a>.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details open><summary>Which plan should I choose?</summary><p>One shop with a few cashiers fits Small Business Starter. If you sell on credit, buy from regular suppliers or have a second branch, choose Medium Business Advanced. Super Advanced Business is for up to five branches run from one dashboard. Restaurants, cafés and hotels should choose the Restaurant POS.</p></details>
+          <details><summary>What does the setup fee cover?</summary><p>We load your products or menu with prices and opening stock, create staff logins, set up your receipts with your business name, connect a printer if you have one, and train your team. It's paid once, when you start.</p></details>
+          <details><summary>Why is restaurant setup higher?</summary><p>A restaurant needs more setting up: the full menu with extras and options, your tables, kitchen tickets and training for waiters, cashiers and the kitchen.</p></details>
+          <details><summary>How do I pay each month?</summary><p>We send an invoice every month that you can pay by M-Pesa, bank transfer or card. Your first payment is the setup fee plus the first month.</p></details>
+          <details><summary>Do I need internet?</summary><p>Yes. Pizza POS runs online, so your sales and stock are saved to the cloud and you can check them from anywhere. A normal mobile data bundle or Wi-Fi is enough.</p></details>
+          <details><summary>Can I change plans later?</summary><p>Yes. Move up when you open a new branch or hire more staff, and we'll carry over your products, stock and sales history.</p></details>
+          <details><summary>Can I stop the subscription?</summary><p>Yes. Pizza POS is billed month by month, so you can stop before any new month. Setup fees can't be refunded once setup has started.</p></details>
+          <details><summary>Can I see a demo first?</summary><p>Of course. <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I'd like a free demo of Pizza POS.">Message us on WhatsApp</a> and we'll show you Pizza POS working with products like yours.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="h-cta">
+      <div class="container">
+        <div class="h-cta-card" data-reveal>
+          <h2 class="sec-title">Ready to <em>ring it up</em>?</h2>
+          <p class="sec-sub">Pick a plan and we'll have your till running, your stock loaded and your team trained.</p>
+          <div class="h-cta-row">
+            <a class="btn btn-primary" href="#plans"><span>See the plans</span><span data-icon="arrow"></span></a>
+            <a class="btn btn-ghost js-wa" href="#" data-text="Hello Pizza Technologies, I'd like a free demo of Pizza POS."><span>Book a free demo</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">PIZZA<span>POS</span></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../" class="footer-logo"><img src="../assets/img/logo.svg" width="150" height="150" alt="Pizza Technologies"></a>
+          <p>Software, hand-tossed in Africa.<br>Served hot to the world.</p>
+        </div>
+        <div>
+          <h4>Pizza POS</h4>
+          <a href="#plans">Plans</a><a href="#restaurants">Restaurants</a><a href="#compare">Compare plans</a><a href="#how">How it works</a><a href="../hosting/cart/">Cart</a>
+        </div>
+        <div>
+          <h4>Pizza Technologies</h4>
+          <a href="../">Home</a><a href="../hosting/">Web hosting</a><a href="../#menu">Services</a><a href="../apps/">App Store</a>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <a class="js-email" href="#" data-subject="Pizza POS">Email us</a>
+          <a class="js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about Pizza POS.">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span>M-Pesa is a trademark of Safaricom.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script src="../hosting/assets/catalog.js" defer></script>
+  <script src="../hosting/assets/hosting.js" defer></script>
+  <script src="pos.js" defer></script>
+</body>
+</html>
