@@ -123,7 +123,10 @@
   }
   function renderMore() {
     const g = $('#moreGrid'); if (!g || g.dataset.done) return; g.dataset.done = '1';
-    const html = C.onRequest.map((s) => `<a class="more-card" href="${P.wa(`Hello Pizza Technologies, I'd like a quote for ${s.name.toLowerCase()}.`)}" target="_blank" rel="noopener" data-reveal>
+    const html = C.onRequest.map((s) => s.href
+      ? `<a class="more-card" href="${P.url(s.href)}" data-reveal>
+      <span class="promo-ico">${icon('server')}</span><div><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></div><span class="more-go">${esc(s.go)} ${icon('arrow')}</span></a>`
+      : `<a class="more-card" href="${P.wa(`Hello Pizza Technologies, I'd like a quote for ${s.name.toLowerCase()}.`)}" target="_blank" rel="noopener" data-reveal>
       <span class="promo-ico">${icon('server')}</span><div><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></div><span class="more-go">Ask for a quote ${icon('whatsapp')}</span></a>`).join('');
     g.insertAdjacentHTML('afterbegin', html);
   }

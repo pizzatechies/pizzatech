@@ -7,33 +7,18 @@
   const { C, $, $$, esc, icon, money } = P;
   const POS = C.pos;
   const LADDER = ['pos-starter', 'pos-advanced', 'pos-super'];
-  // What every shop plan starts with, shown on the Starter card
-  const BASICS = ['Fast till with printed or digital receipts', 'Cash, M-Pesa and card payments', 'Stock tracking with low-stock alerts', 'Daily sales reports on your phone'];
 
   const orderUrl = (p) => P.url('cart/?a=add&pos=' + encodeURIComponent(p.id));
-  const has = (f, id) => f.plans.includes(id);
 
+  // "<b>250</b> products", "<b>1</b> location: a shop, warehouse or outlet"
   function specLine(p, r) {
     const v = p.specs[r.key];
-    let label = v === '1' ? r.one : r.many;
-    if (r.restaurant && p.kind === 'restaurant') label = r.restaurant;
-    return `<li>${icon('check')}<span><b>${esc(v)}</b> ${esc(label)}</span></li>`;
+    return `<li>${icon('check')}<span><b>${esc(v)}</b> ${esc(v === '1' ? r.one : r.many)}</span></li>`;
   }
 
   function planCard(p, i) {
-    let extrasTitle = '';
-    let extras = [];
-    if (p.kind === 'restaurant') {
-      extras = POS.features.filter((f) => has(f, p.id)).map((f) => f.label);
-    } else {
-      const idx = LADDER.indexOf(p.id);
-      if (idx === 0) extras = BASICS.concat(POS.features.filter((f) => has(f, p.id)).map((f) => f.label));
-      else {
-        const prev = P.posPlan(LADDER[idx - 1]);
-        extrasTitle = `Everything in ${prev.label}, plus:`;
-        extras = POS.features.filter((f) => has(f, p.id) && !has(f, prev.id)).map((f) => f.label);
-      }
-    }
+    const specs = POS.specRows.filter((r) => p.specs[r.key]).map((r) => specLine(p, r)).join('');
+    const modules = p.modules || [];
     return `<article class="plan pos-plan${p.popular ? ' popular' : ''}" id="${p.id}" data-reveal style="--d:${(i * 0.08).toFixed(2)}s">
       ${p.popular ? '<span class="plan-flag">Most popular</span>' : ''}
       <div class="plan-head">
@@ -45,9 +30,8 @@
         <p class="pos-start">${money(p.setup + p.monthly)} to start, then ${money(p.monthly)} a month</p>
       </div>
       <div class="plan-body">
-        <ul class="plan-specs">${POS.specRows.map((r) => specLine(p, r)).join('')}</ul>
-        ${extrasTitle ? `<p class="plan-plus">${esc(extrasTitle)}</p>` : ''}
-        <ul class="plan-extras">${extras.map((t) => `<li>${icon('star')}<span>${esc(t)}</span></li>`).join('')}</ul>
+        <ul class="plan-specs">${specs}</ul>
+        ${modules.length ? `<p class="plan-plus">Modules</p><ul class="plan-extras">${modules.map((t) => `<li>${icon('star')}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
         <a class="plan-all" href="#included">+ everything in <u>every plan</u></a>
       </div>
     </article>`;
@@ -60,22 +44,21 @@
 
   function renderCompare() {
     const plans = LADDER.map(P.posPlan).concat(POS.plans.filter((p) => p.kind === 'restaurant'));
-    const pop = (p) => (p.popular ? ' class="pop"' : '');
+    const cls = (p, extra) => { const c = [p.popular ? 'pop' : '', extra || ''].filter(Boolean).join(' '); return c ? ` class="${c}"` : ''; };
     const yes = `<span class="sr">Yes</span>${icon('check')}`;
-    const no = `<span class="sr">No</span>${icon('cross')}`;
     const words = (t) => t.split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ');
-    const head = `<thead><tr><th scope="col"><span class="cmp-cycle">Prices per month</span></th>${plans.map((p) => `<th scope="col"${pop(p)}><span class="cmp-tier">${esc(p.audience)}</span><span class="cmp-name">${words(p.label)}</span></th>`).join('')}</tr></thead>`;
+    // a plan without a value: a restaurant module, or ask us
+    const cell = (p, r) => p.specs[r.key] ? esc(p.specs[r.key]) : (p.kind === 'restaurant' && r.restaurant ? 'Included' : '<small>Ask us</small>');
+    const head = `<thead><tr><th scope="col"><span class="cmp-cycle">Prices per month</span></th>${plans.map((p) => `<th scope="col"${cls(p)}><span class="cmp-tier">${esc(p.audience)}</span><span class="cmp-name">${words(p.label)}</span></th>`).join('')}</tr></thead>`;
     const rows = [
-      `<tr class="price-row"><th scope="row">Monthly price</th>${plans.map((p) => `<td${pop(p)}><span class="cmp-price">${money(p.monthly)}</span><small>a month</small></td>`).join('')}</tr>`,
-      `<tr><th scope="row">One-time setup</th>${plans.map((p) => `<td${pop(p)}>${money(p.setup)}</td>`).join('')}</tr>`,
-      `<tr><th scope="row">To start</th>${plans.map((p) => `<td${pop(p)}>${money(p.setup + p.monthly)}<small>setup + first month</small></td>`).join('')}</tr>`,
-      ...POS.specRows.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${plans.map((p) => `<td${pop(p)}>${esc(p.specs[r.key])}</td>`).join('')}</tr>`),
-      ...BASICS.map((b) => `<tr><th scope="row">${esc(b)}</th>${plans.map((p) => `<td${pop(p)} class="yes">${yes}</td>`).join('')}</tr>`),
-      ...POS.features.map((f) => `<tr><th scope="row">${esc(f.label)}</th>${plans.map((p) => `<td${pop(p)} class="${has(f, p.id) ? 'yes' : 'no'}">${has(f, p.id) ? yes : no}</td>`).join('')}</tr>`),
-      `<tr class="order-row"><th scope="row"><span class="sr">Order</span></th>${plans.map((p) => `<td${pop(p)}><a class="btn btn-primary btn-sm" href="${orderUrl(p)}"><span>Start</span></a></td>`).join('')}</tr>`
+      `<tr class="price-row"><th scope="row">Monthly price</th>${plans.map((p) => `<td${cls(p)}><span class="cmp-price">${money(p.monthly)}</span><small>a month</small></td>`).join('')}</tr>`,
+      `<tr><th scope="row">One-time setup</th>${plans.map((p) => `<td${cls(p)}>${money(p.setup)}</td>`).join('')}</tr>`,
+      `<tr><th scope="row">To start</th>${plans.map((p) => `<td${cls(p)}>${money(p.setup + p.monthly)}<small>setup + first month</small></td>`).join('')}</tr>`,
+      ...POS.specRows.filter((r) => !r.cardOnly).map((r) => `<tr><th scope="row">${esc(r.label)}</th>${plans.map((p) => `<td${cls(p)}>${cell(p, r)}</td>`).join('')}</tr>`),
+      ...POS.included.map((x) => `<tr><th scope="row">${esc(x.title)}</th>${plans.map((p) => `<td${cls(p, 'yes')}>${yes}</td>`).join('')}</tr>`),
+      `<tr class="order-row"><th scope="row"><span class="sr">Order</span></th>${plans.map((p) => `<td${cls(p)}><a class="btn btn-primary btn-sm" href="${orderUrl(p)}"><span>Start</span></a></td>`).join('')}</tr>`
     ];
-    // a td can't carry two class attributes: merge "pop" into yes/no cells
-    $('#posCompare').innerHTML = (head + `<tbody>${rows.join('')}</tbody>`).replace(/<td class="pop" class="(yes|no)">/g, '<td class="pop $1">');
+    $('#posCompare').innerHTML = head + `<tbody>${rows.join('')}</tbody>`;
   }
 
   function renderIncluded() {

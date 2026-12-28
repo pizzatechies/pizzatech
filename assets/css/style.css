@@ -705,6 +705,12 @@ section { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
 .mh-till i:nth-child(2) { width: 70%; }
 .mh-till i:last-child { height: 8px; margin-top: 3px; background: #2a1d10; }
 .mh-till i::after { display: none; }
+@media (min-width: 1080px) { .menu-web { grid-column: 1 / -1; } }
+.mh-site { gap: 4px; width: 62px; padding: 7px; }
+.mh-site i { height: 6px; }
+.mh-site i:first-child { height: 4px; width: 60%; background: rgba(243, 208, 126, .55); }
+.mh-site i:nth-child(2) { height: 14px; background: linear-gradient(90deg, rgba(243, 208, 126, .35), rgba(255, 255, 255, .06)); }
+.mh-site i::after { display: none; }
 
 
 /* =========================================================

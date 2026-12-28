@@ -1,0 +1,74 @@
+/* Reseller, VPS and web design pages: shared pieces on top of hosting.css */
+
+.srv-store, .web-store { scroll-margin-top: 70px; }
+.srv-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); max-width: 920px; }
+.srv-plan .plan-specs b, .srv-plan .plan-specs span { white-space: normal; }
+.srv-cmp { min-width: 820px; }
+.srv-cmp-2 { min-width: 560px; }
+.srv-cmp .cmp-price { white-space: nowrap; font-size: 1.05rem; }
+.srv-plan .plan-name { font-size: clamp(1.2rem, 8.5cqi, 1.6rem); }
+.srv-cmp th[scope="row"] { min-width: 230px; }
+@media (max-width: 600px) {
+  .srv-cmp { min-width: 640px; }
+  .srv-cmp-2 { min-width: 460px; }
+  .srv-cmp th[scope="row"] { min-width: 140px; max-width: 160px; font-size: 13px; }
+}
+.how-sec { border-top: 1px solid var(--line); }
+
+/* ---------- reseller hero: WHM panel ---------- */
+.whm { max-width: 520px; justify-self: center; width: 100%; }
+.whm-quota { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 8px 8px; font-size: 14px; color: #d6cabb; }
+.whm-quota b { font: 800 1.5rem var(--font-display); letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+.whm-quota b span { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.whm-bar { height: 8px; margin: 0 8px; border-radius: 8px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.whm-bar i { display: block; height: 100%; width: var(--w, 37%); border-radius: inherit; background: var(--grad-hot); transition: width .8s var(--ease); }
+.whm-h { margin: 18px 8px 8px; font: 500 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.whm-list { display: grid; gap: 6px; }
+.whm-list li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); font: 500 13px var(--font-mono); color: #e9dfd2; }
+.whm-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.whm-list li small { color: var(--dim); font-size: 11.5px; white-space: nowrap; }
+.whm-list li i { width: 8px; height: 8px; border-radius: 50%; background: #f3d07e; box-shadow: 0 0 8px #f3d07e; }
+.whm-list li.in { animation: whm-in .8s var(--ease) both; }
+.whm-list li.in i { background: #8fe3a8; box-shadow: 0 0 10px #8fe3a8; }
+@keyframes whm-in { from { opacity: 0; transform: translateY(-10px) scale(.98); background: rgba(232, 187, 92, .18); } to { opacity: 1; transform: none; } }
+@media (max-width: 420px) { .whm-list li small { display: none; } .whm-list li { grid-template-columns: 10px minmax(0, 1fr); } }
+
+/* ---------- VPS hero: server monitor ---------- */
+.vps-mon { max-width: 520px; justify-self: center; width: 100%; }
+.vm-term { margin: 4px 6px 0; padding: 14px 16px; border-radius: 14px; background: #08070a; border: 1px solid var(--line); font: 500 13px/1.7 var(--font-mono); color: #d6cabb; overflow: hidden; }
+.vm-term p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vm-p { color: var(--cheese); margin-right: 6px; }
+.vm-ok { color: #8fe3a8; }
+.vm-h { margin: 18px 8px 8px; font: 500 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.vm-cores { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 0 6px; height: 92px; }
+.vm-cores i { position: relative; border-radius: 10px; background: rgba(255, 255, 255, .05); overflow: hidden; }
+.vm-cores i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--w, 30%); background: linear-gradient(0deg, #e0b25a, #f3d07e); border-radius: inherit; transition: height 1.2s var(--ease); }
+.vm-meter { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px; margin: 12px 8px 0; font: 500 12px var(--font-mono); color: #cfc3b3; }
+.vm-meter i { position: relative; height: 22px; border-radius: 8px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.vm-meter i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 40%); background: linear-gradient(90deg, rgba(224, 178, 90, .55), rgba(243, 208, 126, .85)); transition: width 1.2s var(--ease); }
+.vm-meter i::after { content: attr(data-v); position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-style: normal; color: #fff; font-size: 11.5px; }
+.vps-mon .rack-foot { margin-top: 14px; }
+
+/* ---------- VPS: managed ---------- */
+.srv-managed { padding: clamp(60px, 8vw, 110px) 0; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+.managed-grid { display: grid; gap: 28px; align-items: start; }
+.managed-grid > * { min-width: 0; }
+.managed-grid > .sec-head { display: block; margin-bottom: 0; }
+.managed-grid > .sec-head .sec-sub { margin-top: 22px; padding-bottom: 0; }
+.managed-grid .sec-title { font-size: clamp(2.1rem, 4.2vw, 3.6rem); }
+@media (min-width: 960px) { .managed-grid { grid-template-columns: .9fr 1.1fr; gap: 56px; } }
+.managed-card { padding: 26px; border-radius: 22px; border: 1px solid rgba(232, 187, 92, .4); background: radial-gradient(ellipse 70% 100% at 0% 0%, rgba(232, 187, 92, .14), transparent 60%), rgba(255, 255, 255, .02); }
+.managed-card h3 { display: flex; align-items: center; gap: 10px; font: 700 1.2rem var(--font-display); }
+.managed-card h3 .i { color: var(--cheese); }
+.managed-list { display: grid; gap: 10px; margin-top: 18px; font-size: 15px; color: #e9dfd2; }
+@media (min-width: 560px) { .managed-list { grid-template-columns: 1fr 1fr; } }
+.managed-list li { display: flex; gap: 10px; align-items: flex-start; }
+.managed-list .i { flex: none; margin-top: 3px; width: 16px; height: 16px; color: var(--cheese); stroke-width: 2.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .whm-list li.in { animation: none; }
+  .whm-bar i, .vm-cores i::after, .vm-meter i::before { transition: none; }
+}
+
+/* hero buttons sit under the copy, left-aligned like the text */
+.h-hero-copy .h-cta-row { justify-content: flex-start; margin-top: 28px; }

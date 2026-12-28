@@ -38,13 +38,21 @@ Prices, plan specs, add-ons, domain extensions, billing periods and exchange rat
 |---|---|
 | `hosting/` | The store: plans, compare table, what's included, domains, add-ons, help |
 | `hosting/domains/` | Register or transfer a domain, plus the full price list |
+| `hosting/reseller/` | Reseller hosting R1 to R4: monthly plans with a one-time setup fee |
+| `hosting/vps/` | VPS hosting S and M: monthly plans with a one-time setup fee |
 | `hosting/cart/` | Configure a plan, review the cart, check out and send the order |
+
+Reseller and VPS plans are the `reseller` and `vps` sections of `catalog.js`. Ordering one opens the same configure step as shared hosting (`hosting/cart/?a=add&pid=res-r1`), and the first payment is the setup fee plus the first month.
 
 ## Pizza POS
 
 [`pos/`](pos/) is **Pizza POS** at <https://pizzatechnologies.dpdns.org/pos/>, an online point of sale with four monthly plans: Small Business Starter, Medium Business Advanced, Super Advanced Business and the Small Biz Restaurant POS. Each has a one-time setup fee. "Get started" puts the plan in the same cart as hosting (`hosting/cart/?a=add&pos=pos-starter`), so the first order pays the setup fee and the first month, and the order is sent on WhatsApp or by email.
 
 Plan prices, setup fees, limits and features are in the `pos` section of [`hosting/assets/catalog.js`](hosting/assets/catalog.js).
+
+## Website design
+
+[`web-design/`](web-design/) sells five website packages, from Startup to a custom ERP, CRM or LMS system. Prices are starting prices, and customisations can raise them. "Start" puts the package in the shared cart (`hosting/cart/?a=add&web=web-startup`). The amount due now is a 40% deposit, and the order notes that the balance is paid in one or two instalments. Packages, features and the deposit share are in the `web` section of [`hosting/assets/catalog.js`](hosting/assets/catalog.js).
 
 ## Search engines
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pizza POS — online point of sale for shops and restaurants in Kenya</title>
-  <meta name="description" content="Pizza POS is an online point of sale for Kenyan shops and restaurants. Sell from any device, record cash, M-Pesa and card, track stock and see today's sales on your phone. From KSh 2,000 a month.">
+  <meta name="description" content="Pizza POS is an online point of sale for Kenyan shops and restaurants: a cashier POS with stock, purchases, expenses, customers and full reports. From KSh 2,000 a month, with setup and training.">
   <meta name="theme-color" content="#07060a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pizza POS by Pizza Technologies">
@@ -73,14 +73,14 @@
         <div class="h-hero-copy">
           <p class="eyebrow" data-reveal><i></i> Pizza Technologies POS</p>
           <h1 class="h-title" data-reveal>Sell more. <em>Count everything.</em></h1>
-          <p class="h-sub" data-reveal>Pizza POS is an online point of sale for shops and restaurants. Sell from any device, record cash, M-Pesa and card, keep your stock right and see today's sales on your phone. From <b data-pos-from>KSh 2,000</b> a month, with setup and training included.</p>
+          <p class="h-sub" data-reveal>Pizza POS is an online point of sale for shops and restaurants. Sell at the till, keep your stock right, record purchases, expenses and customers, and get full reports from anywhere. From <b data-pos-from>KSh 2,000</b> a month, with setup and training included.</p>
           <div class="h-cta-row pos-hero-cta" data-reveal>
             <a class="btn btn-primary" href="#plans"><span>See the plans</span><span data-icon="arrow"></span></a>
             <a class="btn btn-ghost js-wa" href="#" data-text="Hello Pizza Technologies, I'd like a free demo of Pizza POS."><span>Book a free demo</span><span data-icon="whatsapp"></span></a>
           </div>
           <ul class="h-trust" data-reveal>
             <li><span data-icon="pos"></span> Any laptop, tablet or phone</li>
-            <li><span data-icon="receipt"></span> Cash, M-Pesa and card</li>
+            <li><span data-icon="box"></span> Stock and purchases</li>
             <li><span data-icon="users"></span> Setup and training</li>
             <li><span data-icon="chat"></span> Help on WhatsApp</li>
           </ul>
@@ -117,12 +117,12 @@
           <div class="sec-head store-head" data-reveal>
             <p class="eyebrow"><i></i> Plans for shops</p>
             <h2 class="sec-title">Pick the size of <em>your business</em>.</h2>
-            <p class="sec-sub">Every plan has the full till, stock, receipts and reports. Bigger plans add more shops, more staff and tools for credit customers, suppliers and branches.</p>
+            <p class="sec-sub">Every plan has the cashier POS, stock, purchases, expenses, customers and full reports. Bigger plans add more locations, users and products.</p>
           </div>
           <label class="cur-inline" data-reveal><span>Currency</span><select class="select select-sm" data-currency-select aria-label="Currency"></select></label>
         </div>
         <div class="plans pos-plans" id="posPlans"></div>
-        <p class="note plans-note">Prices are per month. The one-time setup fee covers loading your products, creating staff logins and training your team. Need more than 5 branches? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I need Pizza POS for more than 5 branches.">Ask us for a quote</a>.</p>
+        <p class="note plans-note">Prices are per month. The one-time setup fee covers loading your products, creating user accounts and training your team. Not sure which plan fits? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, which Pizza POS plan fits my business?">Ask us on WhatsApp</a>.</p>
       </div>
     </section>
 
@@ -131,26 +131,31 @@
       <div class="container">
         <div class="sec-head" data-reveal>
           <p class="eyebrow"><i></i> For restaurants</p>
-          <h2 class="sec-title">From table to kitchen <em>in one tap</em>.</h2>
-          <p class="sec-sub">A POS made for cafés, hotels and eateries: orders by table, tickets straight to the kitchen, and bills split at the end of the meal.</p>
+          <h2 class="sec-title">Run the counter <em>and the store room</em>.</h2>
+          <p class="sec-sub">A POS for cafés, hotels and eateries: a cashier POS with stock, purchases, expenses, customers and full reports, set up with your menu.</p>
         </div>
         <div class="rest-grid">
           <div id="posRestaurant"></div>
           <div class="ticket-wrap" data-reveal aria-hidden="true">
             <div class="ticket">
-              <div class="tk-head"><b>Table 4</b><span>Order 218 · 12:41</span></div>
+              <div class="tk-head"><b>Sale&nbsp;218</b><span>12:41 · Otieno</span></div>
               <ul class="tk-lines">
-                <li><b>2×</b> Chicken biryani</li>
-                <li><b>1×</b> Pilau, beef<small>+ kachumbari</small></li>
-                <li><b>1×</b> Tilapia, fried<small>no onions</small></li>
-                <li><b>3×</b> Chai</li>
+                <li><span><b>2×</b> Chicken biryani</span><span>900</span></li>
+                <li><span><b>1×</b> Pilau, beef</span><span>400</span></li>
+                <li><span><b>1×</b> Tilapia, fried</span><span>650</span></li>
+                <li><span><b>3×</b> Chai</span><span>150</span></li>
               </ul>
-              <div class="tk-foot"><span>Waiter: Otieno</span><span class="tk-sent"><i></i> sent to kitchen</span></div>
+              <div class="tk-foot"><span>Total</span><b>KSh 2,100</b></div>
             </div>
-            <div class="tables">
-              <span class="t-free">1</span><span class="t-busy">2</span><span class="t-free">3</span><span class="t-busy on">4</span><span class="t-bill">5</span><span class="t-free">6</span>
+            <div class="stock-card">
+              <p class="sc-h">Stock left today</p>
+              <ul class="sc-list">
+                <li><span>Chicken portions</span><i style="--w:62%"></i><b>18</b></li>
+                <li><span>Rice, kg</span><i style="--w:40%"></i><b>9</b></li>
+                <li><span>Tilapia</span><i style="--w:18%" class="low"></i><b>4</b></li>
+                <li><span>Chai leaves, kg</span><i style="--w:75%"></i><b>3</b></li>
+              </ul>
             </div>
-            <p class="tables-key"><span class="t-free"></span> free <span class="t-busy"></span> eating <span class="t-bill"></span> bill asked</p>
           </div>
         </div>
       </div>
@@ -211,12 +216,12 @@
           <p class="sec-sub">Still stuck? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about Pizza POS.">Ask us on WhatsApp</a> or <a class="inline js-email" href="#" data-subject="Pizza POS">email us</a>.</p>
         </div>
         <div class="faq" data-reveal>
-          <details open><summary>Which plan should I choose?</summary><p>One shop with a few cashiers fits Small Business Starter. If you sell on credit, buy from regular suppliers or have a second branch, choose Medium Business Advanced. Super Advanced Business is for up to five branches run from one dashboard. Restaurants, cafés and hotels should choose the Restaurant POS.</p></details>
-          <details><summary>What does the setup fee cover?</summary><p>We load your products or menu with prices and opening stock, create staff logins, set up your receipts with your business name, connect a printer if you have one, and train your team. It's paid once, when you start.</p></details>
-          <details><summary>Why is restaurant setup higher?</summary><p>A restaurant needs more setting up: the full menu with extras and options, your tables, kitchen tickets and training for waiters, cashiers and the kitchen.</p></details>
+          <details open><summary>Which plan should I choose?</summary><p>One shop, warehouse or outlet with up to 2 users and 250 products fits Small Business Starter. Medium Business Advanced covers up to 3 locations, 8 users and 1,500 products. Super Advanced Business has no limits on locations, users, products or registers. Restaurants, cafés and hotels should choose the Restaurant POS.</p></details>
+          <details><summary>What does the setup fee cover?</summary><p>We load your products or menu with prices and opening stock, create user accounts for your staff, and train your team. It's paid once, when you start.</p></details>
+          <details><summary>Why is restaurant setup higher?</summary><p>A restaurant needs more setting up: the full menu with its ingredients and stock, purchases from your suppliers, and training for your cashiers and managers.</p></details>
           <details><summary>How do I pay each month?</summary><p>We send an invoice every month that you can pay by M-Pesa, bank transfer or card. Your first payment is the setup fee plus the first month.</p></details>
           <details><summary>Do I need internet?</summary><p>Yes. Pizza POS runs online, so your sales and stock are saved to the cloud and you can check them from anywhere. A normal mobile data bundle or Wi-Fi is enough.</p></details>
-          <details><summary>Can I change plans later?</summary><p>Yes. Move up when you open a new branch or hire more staff, and we'll carry over your products, stock and sales history.</p></details>
+          <details><summary>Can I change plans later?</summary><p>Yes. Move up when you open a new location, add users or need more products, and we'll carry over your products, stock and sales history.</p></details>
           <details><summary>Can I stop the subscription?</summary><p>Yes. Pizza POS is billed month by month, so you can stop before any new month. Setup fees can't be refunded once setup has started.</p></details>
           <details><summary>Can I see a demo first?</summary><p>Of course. <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I'd like a free demo of Pizza POS.">Message us on WhatsApp</a> and we'll show you Pizza POS working with products like yours.</p></details>
         </div>

@@ -23,6 +23,15 @@
   const addon = (id) => C.addons.find((a) => a.id === id);
   const tld = (t) => C.tlds.find((x) => x.tld === t);
   const posPlan = (id) => (C.pos ? C.pos.plans.find((p) => p.id === id) : undefined);
+  // Reseller and VPS plans: billed monthly with a one-time setup fee
+  const FAMILY_NAMES = { reseller: 'Reseller hosting', vps: 'VPS hosting' };
+  // title: "Reseller hosting R2 · Pizzeria", "VPS M · Wood-Fired" (the VPS code already says VPS)
+  ['reseller', 'vps'].forEach((f) => { if (C[f]) C[f].plans.forEach((p) => { p.family = f; p.familyName = FAMILY_NAMES[f]; p.title = `${/^VPS/.test(p.code) ? '' : FAMILY_NAMES[f] + ' '}${p.code} · ${p.name}`; }); });
+  // "Up to <b>2 GB</b> RAM", "<b>2</b> snapshots" from a reseller/VPS spec row
+  const serverSpec = (p, r) => { const v = p.specs[r.key]; return `${r.before || ''}<b>${esc(v)}</b>${r.after || ''}${r.plural && v !== '1' ? r.plural : ''}`; };
+  const webPlan = (id) => (C.web ? C.web.plans.find((p) => p.id === id) : undefined);
+  const webDeposit = (p) => Math.round(p.price * C.web.deposit);
+  const serverPlan = (id) => ['reseller', 'vps'].map((f) => (C[f] ? C[f].plans.find((p) => p.id === id) : undefined)).find(Boolean);
 
   function planPrice(p, cycleId) {
     const c = cycle(cycleId);
@@ -90,11 +99,16 @@
     if (i.type === 'domain') return domainPrice(i.tld, i.action, i.years);
     // Pizza POS: the one-time setup plus the first month is due when ordering
     if (i.type === 'pos') { const p = posPlan(i.plan); return p ? p.setup + p.monthly : 0; }
+    if (i.type === 'server') { const p = serverPlan(i.plan); return p ? p.setup + p.monthly : 0; }
+    if (i.type === 'web') { const p = webPlan(i.plan); return p ? webDeposit(p) : 0; }
     return 0;
   }
   const cartTotal = () => cart.items.reduce((s, i) => s + itemPrice(i), 0);
   // What Pizza POS costs each month after the first
-  const cartMonthly = () => cart.items.reduce((s, i) => s + (i.type === 'pos' && posPlan(i.plan) ? posPlan(i.plan).monthly : 0), 0);
+  const monthlyOf = (i) => { const p = i.type === 'pos' ? posPlan(i.plan) : i.type === 'server' ? serverPlan(i.plan) : null; return p ? p.monthly : 0; };
+  const cartMonthly = () => cart.items.reduce((s, i) => s + monthlyOf(i), 0);
+  // website balance still to pay after the deposit
+  const cartBalance = () => cart.items.reduce((s, i) => { const p = i.type === 'web' && webPlan(i.plan); return s + (p ? p.price - webDeposit(p) : 0); }, 0);
   function updateBadges() {
     const n = cart.items.length;
     $$('[data-cart-count]').forEach((b) => { b.textContent = n; b.hidden = n === 0; });
@@ -249,7 +263,7 @@
 
   window.PTH = {
     C, $, $$, esc, REDUCED, BASE, store, url, wa, mail, icon, paintIcons, revealAll,
-    cycle, plan, addon, tld, posPlan, planPrice, addonPrice, domainPrice, perMonth, round10,
+    cycle, plan, addon, tld, posPlan, serverPlan, serverSpec, monthlyOf, webPlan, webDeposit, cartBalance, planPrice, addonPrice, domainPrice, perMonth, round10,
     money, kes, get currency() { return currency; }, setCurrency,
     get cart() { return cart; }, addItem, removeItem, updateItem, clearCart, hasDomain, itemPrice, cartTotal, cartMonthly, updateBadges,
     parseDomain, validLabel, checkDomain

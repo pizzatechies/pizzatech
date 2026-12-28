@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VPS hosting in Kenya: cloud servers with root access — Pizza Technologies Hosting</title>
+  <meta name="description" content="Pizza Technologies VPS hosting: 4 or 6 CPU cores, 8 or 16 GB guaranteed RAM, SSD storage, full root access with WHM/cPanel, DDoS protection and server management. From KSh 5,500 a month.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VPS hosting — Pizza Technologies Hosting">
+  <meta property="og:description" content="Your own cloud server with root access and WHM/cPanel, from KSh 5,500 a month.">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/hosting/vps/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/assets/img/og.jpg">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/hosting/vps/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/hosting.css">
+  <link rel="stylesheet" href="../assets/services.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="hosting-page srv-page srv-vps" data-base="../" data-family="vps">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>Hosting</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Hosting">
+        <a href="../#plans">Shared</a>
+        <a href="../reseller/">Reseller</a>
+        <a href="../vps/" class="active">VPS</a>
+        <a href="../domains/">Domains</a>
+        <a href="../../web-design/">Websites</a>
+        <a href="../../pos/">POS</a>
+      </nav>
+      <a href="../cart/" class="cart-btn" aria-label="View cart"><span data-icon="cart"></span><span class="cart-label">Cart</span><b class="cart-count" data-cart-count hidden>0</b></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="../#plans">Shared hosting</a>
+      <a href="../#compare">Compare tiers</a>
+      <a href="../reseller/">Reseller hosting</a>
+      <a href="../vps/">VPS hosting</a>
+      <a href="../domains/">Domains</a>
+      <a href="../domains/?a=transfer">Transfer a domain</a>
+      <a href="../../web-design/">Website design</a>
+      <a href="../../pos/">Pizza POS</a>
+      <a href="../#help">Help</a>
+      <a href="../cart/">Cart</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="h-hero srv-hero">
+      <div class="container h-hero-grid">
+        <div class="h-hero-copy">
+          <p class="eyebrow" data-reveal><i></i> VPS hosting</p>
+          <h1 class="h-title" data-reveal>Your own server, <em>in the cloud</em>.</h1>
+          <p class="h-sub" data-reveal>A virtual private server with guaranteed RAM, SSD storage and full root access with WHM/cPanel, managed and monitored by our team. From <b data-srv-from>KSh 5,500</b> a month, ready in 4 to 8 hours.</p>
+          <div class="h-cta-row" data-reveal>
+            <a class="btn btn-primary" href="#plans"><span>See the plans</span><span data-icon="arrow"></span></a>
+            <a class="btn btn-ghost js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about VPS hosting."><span>Ask on WhatsApp</span><span data-icon="whatsapp"></span></a>
+          </div>
+          <ul class="h-trust" data-reveal>
+            <li><span data-icon="lock"></span> Full root access</li>
+            <li><span data-icon="panel"></span> WHM/cPanel</li>
+            <li><span data-icon="shield"></span> DDoS protection</li>
+            <li><span data-icon="check"></span> 99.9% uptime</li>
+          </ul>
+        </div>
+        <div class="rack vps-mon" data-reveal aria-hidden="true">
+          <div class="rack-top"><span class="rack-dots"><i></i><i></i><i></i></span><span>root@server · VPS S</span><span class="rack-ok"><i></i> online</span></div>
+          <div class="vm-term">
+            <p><span class="vm-p">$</span> ssh root@server.yourbusiness.co.ke</p>
+            <p class="vm-ok">Welcome. 4 cores · 8 GB RAM · 200 GB SSD</p>
+          </div>
+          <p class="vm-h">CPU cores</p>
+          <div class="vm-cores" id="vpsCores"><i></i><i></i><i></i><i></i></div>
+          <div class="vm-meter"><span>Memory</span><i id="vpsRam" data-v="3.6 / 8 GB"></i></div>
+          <div class="vm-meter"><span>Network</span><i id="vpsNet" data-v="96 Mbit/s"></i></div>
+          <div class="rack-foot"><span>$ uptime</span><b>monitored 24/7</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="store srv-store" id="plans">
+      <div class="container">
+        <div class="plans-head">
+          <div class="sec-head store-head" data-reveal>
+            <p class="eyebrow"><i></i> VPS plans</p>
+            <h2 class="sec-title">Two sizes, <em>full control</em>.</h2>
+            <p class="sec-sub">Pay the setup fee once, then a flat price each month. Both plans include full root access, WHM/cPanel, DDoS protection and server management.</p>
+          </div>
+          <label class="cur-inline" data-reveal><span>Currency</span><select class="select select-sm" data-currency-select aria-label="Currency"></select></label>
+        </div>
+        <div class="plans srv-plans srv-2" id="srvPlans"></div>
+        <p class="note plans-note">Prices are per month. Your first payment is the setup fee plus the first month. Need a bigger server or a dedicated machine? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I need a bigger VPS or a dedicated server.">Ask us for a quote</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="compare" id="compare">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Compare</p>
+          <h2 class="sec-title">VPS S and VPS M, <em>side by side</em>.</h2>
+        </div>
+        <div class="table-wrap" data-reveal><table class="cmp srv-cmp srv-cmp-2" id="srvCompare"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ INCLUDED ============ -->
+    <section class="included" id="included">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> In every plan</p>
+          <h2 class="sec-title">Every VPS <em>includes</em>.</h2>
+          <p class="sec-sub">Whichever size you choose, your server comes with all of this.</p>
+        </div>
+        <div class="feat-grid" id="srvCommon"></div>
+      </div>
+    </section>
+
+    <!-- ============ MANAGED ============ -->
+    <section class="srv-managed" id="managed">
+      <div class="container managed-grid">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Managed for you</p>
+          <h2 class="sec-title">Managed and monitored, <em>at no extra cost</em>.</h2>
+          <p class="sec-sub">Every VPS comes with our basic server management. We watch your server day and night, keep it updated and step in when something needs attention.</p>
+        </div>
+        <div class="managed-card" data-reveal>
+          <h3><span data-icon="shield"></span> Basic management</h3>
+          <ul class="managed-list" id="srvManaged"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how-sec" id="how">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> How it works</p>
+          <h2 class="sec-title">Your server, <em>ready today</em>.</h2>
+        </div>
+        <ol class="how-steps">
+          <li data-reveal><span class="hs-no">01</span><h3>Choose a size</h3><p>Pick VPS S or VPS M and the domain your server will use, then pay the setup fee and your first month.</p></li>
+          <li data-reveal style="--d:0.08s"><span class="hs-no">02</span><h3>We build it</h3><p>We set up your server within 4 to 8 hours of payment, tuned and hardened from the start.</p></li>
+          <li data-reveal style="--d:0.16s"><span class="hs-no">03</span><h3>Log in</h3><p>We email your root and WHM/cPanel login. Install what you need, or let us help you move your sites in.</p></li>
+          <li data-reveal style="--d:0.24s"><span class="hs-no">04</span><h3>We keep watch</h3><p>Monitoring, updates, security checks and backup audits keep running in the background.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ HELP ============ -->
+    <section class="help-sec" id="help">
+      <div class="container help-grid">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Help</p>
+          <h2 class="sec-title">Questions, <em>answered</em>.</h2>
+          <p class="sec-sub">Still stuck? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about VPS hosting.">Ask us on WhatsApp</a> or <a class="inline js-email" href="#" data-subject="VPS hosting">email us</a>.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details open><summary>How is a VPS different from shared hosting?</summary><p>On shared hosting, many websites share one server. A VPS is a server of your own, with CPU cores, RAM and storage set aside for you and full root access to install what you need.</p></details>
+          <details><summary>What does guaranteed RAM mean?</summary><p>The memory in your plan is reserved for your server alone, so other customers can’t use it when they get busy.</p></details>
+          <details><summary>What does server management include?</summary><p>Support for your server, 24/7 monitoring and rescue, a response to alerts within 15 minutes, security monitoring, initial tuning and hardening, regular updates, and backup and security audits.</p></details>
+          <details><summary>What is a snapshot?</summary><p>A saved copy of your whole server at a point in time, which we can restore if an update or change goes wrong. VPS S has 1 snapshot and VPS M has 2.</p></details>
+          <details><summary>Can I move from VPS S to VPS M?</summary><p>Yes. Ask us whenever you need more power and we’ll upgrade your server.</p></details>
+          <details><summary>How do I pay each month?</summary><p>We send an invoice every month that you can pay by M-Pesa, bank transfer or card. Your first payment is the setup fee plus the first month.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="h-cta">
+      <div class="container">
+        <div class="h-cta-card" data-reveal>
+          <h2 class="sec-title">Ready for your <em>own server</em>?</h2>
+          <p class="sec-sub">Pick a size, send us your order, and your server can be ready within hours of payment.</p>
+          <div class="h-cta-row">
+            <a class="btn btn-primary" href="#plans"><span>See the plans</span><span data-icon="arrow"></span></a>
+            <a class="btn btn-ghost js-wa" href="#" data-text="Hello Pizza Technologies, I'd like help choosing a VPS."><span>Help me choose</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar" id="cartBar" hidden>
+    <div class="container cart-bar-in">
+      <span><b data-cart-count>0</b> in your cart · <b id="cartBarTotal">KSh 0</b></span>
+      <a class="btn btn-primary btn-sm" href="../cart/"><span>Continue to cart</span><span data-icon="arrow"></span></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">PIZZA<span>VPS</span></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../../" class="footer-logo"><img src="../../assets/img/logo.svg" width="150" height="150" alt="Pizza Technologies"></a>
+          <p>Software, hand-tossed in Africa.<br>Served hot to the world.</p>
+        </div>
+        <div>
+          <h4>Hosting</h4>
+          <a href="../#plans">Shared hosting</a><a href="../reseller/">Reseller hosting</a><a href="../vps/">VPS hosting</a><a href="../domains/">Domains</a><a href="../domains/?a=transfer">Transfer a domain</a><a href="../cart/">Cart</a>
+        </div>
+        <div>
+          <h4>Pizza Technologies</h4>
+          <a href="../../">Home</a><a href="../../web-design/">Website design</a><a href="../../pos/">Pizza POS</a><a href="../../#menu">Services</a><a href="../../#oven">Projects</a><a href="../../apps/">App Store</a>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <a class="js-email" href="#" data-subject="VPS hosting">Email us</a>
+          <a class="js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about VPS hosting.">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span>cPanel and WHM are trademarks of WebPros International.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script src="../assets/catalog.js" defer></script>
+  <script src="../assets/hosting.js" defer></script>
+  <script src="../assets/servers.js" defer></script>
+</body>
+</html>
