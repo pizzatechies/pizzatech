@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Register a domain: .co.ke, .ke, .com and more — Pizza Technologies Hosting</title>
+  <meta name="description" content="Search and register .co.ke, .ke, .com, .africa and 30 more domain extensions in Kenya shillings, or transfer a domain you own to Pizza Technologies.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Register a domain — Pizza Technologies Hosting">
+  <meta property="og:description" content="Find your name online: .co.ke, .ke, .com, .africa and more, priced in shillings.">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/hosting/domains/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/assets/img/og.jpg">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/hosting/domains/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/hosting.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="hosting-page" data-base="../">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>Hosting</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Hosting">
+        <a href="../#plans">Plans</a>
+        <a href="../#compare">Compare</a>
+        <a href="./" class="active" data-tab-link="register">Domains</a>
+        <a href="./?a=transfer" data-tab-link="transfer">Transfer</a>
+        <a href="../#help">Help</a>
+      </nav>
+      <a href="../cart/" class="cart-btn" aria-label="View cart"><span data-icon="cart"></span><span class="cart-label">Cart</span><b class="cart-count" data-cart-count hidden>0</b></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="../#plans">Plans</a>
+      <a href="../#compare">Compare</a>
+      <a href="./">Domains</a>
+      <a href="./?a=transfer">Transfer</a>
+      <a href="../#help">Help</a>
+      <a href="../cart/">Cart</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main id="top">
+    <section class="d-hero">
+      <div class="container">
+        <p class="crumbs"><a href="../">Hosting</a><span>/</span><span id="crumbHere">Register a domain</span></p>
+        <h1 class="h-title d-title" id="dTitle">Find your <em>domain</em>.</h1>
+        <p class="h-sub" id="dSub">Type your business name or a few keywords to see what's available, from .co.ke to .com.</p>
+
+        <div class="d-tabs" role="tablist" aria-label="Register or transfer">
+          <button type="button" role="tab" id="tabRegister" aria-selected="true" aria-controls="registerPanel" data-tab="register"><span data-icon="search"></span> Register</button>
+          <button type="button" role="tab" id="tabTransfer" aria-selected="false" aria-controls="transferPanel" data-tab="transfer"><span data-icon="transfer"></span> Transfer</button>
+        </div>
+
+        <div id="registerPanel" role="tabpanel" aria-labelledby="tabRegister">
+          <form class="dsearch dsearch-hero" id="registerForm" data-domain-search="local" role="search" aria-label="Find a domain">
+            <span class="dsearch-ico" data-icon="globe"></span>
+            <input name="q" id="registerInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourbusiness.co.ke" aria-label="Domain name or keywords">
+            <button class="btn btn-primary" type="submit"><span>Search</span></button>
+          </form>
+        </div>
+        <div id="transferPanel" role="tabpanel" aria-labelledby="tabTransfer" hidden>
+          <form class="dsearch dsearch-hero" id="transferForm" data-domain-search="local" aria-label="Transfer a domain">
+            <span class="dsearch-ico" data-icon="transfer"></span>
+            <input name="q" id="transferInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="the domain you own, e.g. mybusiness.co.ke" aria-label="Domain to transfer">
+            <button class="btn btn-primary" type="submit"><span>Transfer</span></button>
+          </form>
+          <ul class="t-steps">
+            <li><b>1</b> Unlock the domain at your current registrar.</li>
+            <li><b>2</b> Get its transfer code (also called EPP or auth code).</li>
+            <li><b>3</b> Order here. We ask you for the code privately after you order.</li>
+          </ul>
+        </div>
+
+        <div class="d-results" id="results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="d-featured">
+      <div class="container">
+        <div class="tld-feature tld-feature-row" id="featuredTlds"></div>
+      </div>
+    </section>
+
+    <section class="d-pricing" id="pricing">
+      <div class="container">
+        <div class="d-pricing-head">
+          <div>
+            <p class="eyebrow"><i></i> Pricing</p>
+            <h2 class="sec-title">Browse <em>extensions</em>.</h2>
+          </div>
+          <label class="cur-inline"><span>Currency</span><select class="select select-sm" data-currency-select aria-label="Currency"></select></label>
+        </div>
+        <div class="cat-chips" id="catChips" role="tablist" aria-label="Extension categories"></div>
+        <div class="table-wrap">
+          <table class="tld-table" id="tldTable">
+            <thead><tr><th scope="col">Domain</th><th scope="col">New price</th><th scope="col">Transfer</th><th scope="col">Renewal</th><th scope="col"><span class="sr">Choose</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">Prices are per year in Kenya shillings. Kenyan extensions are registered with KENIC, the .ke registry; .ac.ke, .sc.ke and .or.ke need proof of registration.</p>
+      </div>
+    </section>
+
+    <section class="d-promos">
+      <div class="container dom-grid">
+        <a class="promo-card promo-link" href="../#plans">
+          <span class="promo-ico" data-icon="server"></span>
+          <h3>Add web hosting</h3>
+          <p>Seven tiers with cPanel, free SSL and email on your new domain, from <b data-from-price>KSh 3,500</b> a year.</p>
+          <span class="more-go">Explore the plans <span data-icon="arrow"></span></span>
+        </a>
+        <a class="promo-card promo-link" href="./?a=transfer">
+          <span class="promo-ico" data-icon="transfer"></span>
+          <h3>Transfer your domain to us</h3>
+          <p>Move a domain from another registrar and manage it next to your hosting. Most extensions get an extra year when they transfer.</p>
+          <span class="more-go">Transfer a domain <span data-icon="arrow"></span></span>
+          <span class="fine">Some extensions and recently renewed domains don't get the extra year.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar" id="cartBar" hidden>
+    <div class="container cart-bar-in">
+      <span><b data-cart-count>0</b> in your cart · <b id="cartBarTotal">KSh 0</b></span>
+      <a class="btn btn-primary btn-sm" href="../cart/"><span>Continue to cart</span><span data-icon="arrow"></span></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">PIZZA<span>HOST</span></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../../" class="footer-logo"><img src="../../assets/img/logo.svg" width="150" height="150" alt="Pizza Technologies"></a>
+          <p>Software, hand-tossed in Africa.<br>Served hot to the world.</p>
+        </div>
+        <div>
+          <h4>Hosting</h4>
+          <a href="../#plans">Plans</a><a href="../#compare">Compare tiers</a><a href="./">Domains</a><a href="./?a=transfer">Transfer a domain</a><a href="../cart/">Cart</a>
+        </div>
+        <div>
+          <h4>Pizza Technologies</h4>
+          <a href="../../">Home</a><a href="../../#menu">Services</a><a href="../../#oven">Projects</a><a href="../../apps/">App Store</a>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <a class="js-email" href="#">Email us</a>
+          <a class="js-wa" href="#">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span>Availability is checked live and confirmed with the registry before we register.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script src="../assets/catalog.js" defer></script>
+  <script src="../assets/hosting.js" defer></script>
+  <script src="../assets/domains.js" defer></script>
+</body>
+</html>

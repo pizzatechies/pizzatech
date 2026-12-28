@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your cart — Pizza Technologies Hosting</title>
+  <meta name="description" content="Review your hosting and domain order, then send it to Pizza Technologies on WhatsApp or by email.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07060a">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/hosting/cart/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/hosting.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="hosting-page cart-page" data-base="../">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>Hosting</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Hosting">
+        <a href="../#plans">Plans</a>
+        <a href="../#compare">Compare</a>
+        <a href="../domains/">Domains</a>
+        <a href="../domains/?a=transfer">Transfer</a>
+        <a href="../#help">Help</a>
+      </nav>
+      <a href="./" class="cart-btn active" aria-label="View cart"><span data-icon="cart"></span><span class="cart-label">Cart</span><b class="cart-count" data-cart-count hidden>0</b></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="../#plans">Plans</a>
+      <a href="../#compare">Compare</a>
+      <a href="../domains/">Domains</a>
+      <a href="../domains/?a=transfer">Transfer</a>
+      <a href="../#help">Help</a>
+      <a href="./">Cart</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main class="cart-main" id="top">
+    <div class="container">
+      <ol class="stepper" id="stepper" aria-label="Order steps">
+        <li data-step="cart"><b>1</b> <span>Cart</span></li>
+        <li data-step="checkout"><b>2</b> <span>Your details</span></li>
+        <li data-step="done"><b>3</b> <span>Send order</span></li>
+      </ol>
+      <div id="cartApp" aria-live="polite">
+        <noscript><p class="note">The cart needs JavaScript. You can also order on WhatsApp at +254 184 585 411.</p></noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer footer-slim">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span><a class="js-wa" href="#">WhatsApp</a> · <a class="js-email" href="#">Email</a> · <a href="../../">pizzatechnologies.dpdns.org</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/catalog.js" defer></script>
+  <script src="../assets/hosting.js" defer></script>
+  <script src="../assets/cart.js" defer></script>
+</body>
+</html>

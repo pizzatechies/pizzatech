@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Web hosting and domains in Kenya — Pizza Technologies Hosting</title>
+  <meta name="description" content="Fast LiteSpeed web hosting with cPanel, free SSL and email on your domain, in seven tiers from KSh 3,500 a year. Register .co.ke, .ke and .com domains, transfer yours, and pay in shillings.">
+  <meta name="theme-color" content="#07060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pizza Technologies Hosting">
+  <meta property="og:description" content="Web hosting in seven tiers, from a classic Margherita to The Works. cPanel, LiteSpeed, free SSL, .co.ke domains.">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/hosting/">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/assets/img/og.jpg">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/hosting/">
+  <script>
+    (function () {
+      if (location.protocol !== 'http:' || location.hostname !== 'pizzatechnologies.dpdns.org') return;
+      var target = 'https://' + location.host + location.pathname + location.search + location.hash;
+      fetch('https://' + location.host + '/assets/img/favicon.svg?t=' + Date.now(), { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function () { location.replace(target); })
+        .catch(function () {});
+    })();
+  </script>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="assets/hosting.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="hosting-page" data-base="">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="../" class="logo" aria-label="Pizza Technologies home">
+        <img class="logo-mark" src="../assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo-text">Pizza<b>Hosting</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Hosting">
+        <a href="#plans">Plans</a>
+        <a href="#compare">Compare</a>
+        <a href="domains/">Domains</a>
+        <a href="domains/?a=transfer">Transfer</a>
+        <a href="#help">Help</a>
+      </nav>
+      <a href="cart/" class="cart-btn" aria-label="View cart"><span data-icon="cart"></span><span class="cart-label">Cart</span><b class="cart-count" data-cart-count hidden>0</b></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="#plans">Plans</a>
+      <a href="#compare">Compare</a>
+      <a href="domains/">Domains</a>
+      <a href="domains/?a=transfer">Transfer</a>
+      <a href="#help">Help</a>
+      <a href="cart/">Cart</a>
+    </nav>
+    <div class="kente-strip"></div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="h-hero">
+      <div class="container h-hero-grid">
+        <div class="h-hero-copy">
+          <p class="eyebrow" data-reveal><i></i> Pizza Technologies Hosting</p>
+          <h1 class="h-title" data-reveal>Web hosting, <em>served hot</em>.</h1>
+          <p class="h-sub" data-reveal>Fast LiteSpeed hosting with cPanel, free SSL and email on your own domain. Seven tiers, from a classic Margherita to The Works, priced in shillings from <b data-from-price>KSh 3,500</b> a year.</p>
+          <form class="dsearch" data-domain-search data-reveal role="search" aria-label="Find a domain">
+            <span class="dsearch-ico" data-icon="globe"></span>
+            <input name="q" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Find your domain, e.g. yourbusiness.co.ke" aria-label="Domain name">
+            <button class="btn btn-primary btn-sm" type="submit"><span>Search</span></button>
+          </form>
+          <ul class="tld-chips" id="heroTlds" data-reveal></ul>
+          <ul class="h-trust" data-reveal>
+            <li><span data-icon="lock"></span> Free SSL</li>
+            <li><span data-icon="panel"></span> cPanel</li>
+            <li><span data-icon="bolt"></span> LiteSpeed</li>
+            <li><span data-icon="refund"></span> 30-day money back</li>
+          </ul>
+        </div>
+        <div class="rack" data-reveal aria-label="The seven hosting tiers">
+          <div class="rack-top"><span class="rack-dots"><i></i><i></i><i></i></span><span>pizza-hosting · 7 tiers</span><span class="rack-ok"><i></i> online</span></div>
+          <ol class="rack-units" id="rackUnits"></ol>
+          <div class="rack-foot"><span>$ uptime</span><b>serving hot</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORE ============ -->
+    <section class="store" id="plans">
+      <div class="container store-grid">
+        <aside class="store-side" aria-label="Store">
+          <div class="side-box">
+            <h2 class="side-h">Categories</h2>
+            <nav class="side-links">
+              <a class="active" href="#plans"><span data-icon="server"></span> Shared hosting</a>
+              <a href="#plans" data-wordpress><span data-icon="apps"></span> WordPress hosting</a>
+              <a href="domains/"><span data-icon="globe"></span> Domains</a>
+              <a href="#addons"><span data-icon="lock"></span> SSL certificates</a>
+              <a href="#addons"><span data-icon="backup"></span> Website backup</a>
+              <a href="#addons"><span data-icon="shield"></span> Website security</a>
+              <a href="#addons"><span data-icon="chart"></span> Site &amp; server monitoring</a>
+              <a href="#more"><span data-icon="server"></span> VPS, reseller &amp; dedicated</a>
+              <a href="../#order"><span data-icon="layout"></span> Website design</a>
+            </nav>
+          </div>
+          <div class="side-box">
+            <h2 class="side-h">Actions</h2>
+            <nav class="side-links">
+              <a href="domains/"><span data-icon="search"></span> Register a new domain</a>
+              <a href="domains/?a=transfer"><span data-icon="transfer"></span> Transfer in a domain</a>
+              <a href="cart/"><span data-icon="cart"></span> View cart <b class="side-count" data-cart-count hidden>0</b></a>
+            </nav>
+          </div>
+          <div class="side-box">
+            <h2 class="side-h"><label for="currencySide">Choose currency</label></h2>
+            <select id="currencySide" class="select" data-currency-select></select>
+            <p class="side-note">Invoices are in Kenya shillings. Other currencies are estimates.</p>
+          </div>
+        </aside>
+
+        <div class="store-main">
+          <div class="store-head" data-reveal>
+            <p class="eyebrow"><i></i> Shared hosting</p>
+            <h2 class="sec-title">Choose your <em>tier</em>.</h2>
+            <p class="sec-sub">Every tier comes with cPanel, LiteSpeed, free SSL, one-click WordPress and email on your domain. Pick the size that fits today and move up whenever you grow.</p>
+          </div>
+          <div class="cycle-bar" data-reveal>
+            <div class="cycle-switch" role="radiogroup" aria-label="Billing period" id="cycleSwitch"></div>
+            <label class="cur-inline"><span>Currency</span><select class="select select-sm" data-currency-select aria-label="Currency"></select></label>
+          </div>
+          <div class="plans" id="planGrid">
+            <noscript><p class="note">Turn on JavaScript to see prices and order, or message us on WhatsApp at +254 184 585 411.</p></noscript>
+          </div>
+          <p class="note plans-note">Prices include setup. Hosting renews at the same price for the period you choose. Need something bigger than Tier 7? See <a class="inline" href="#more">VPS and dedicated servers</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="compare" id="compare">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Compare</p>
+          <h2 class="sec-title">All seven tiers, <em>side by side</em>.</h2>
+        </div>
+        <div class="table-wrap" data-reveal><table class="cmp" id="compareTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ INCLUDED ============ -->
+    <section class="included" id="included">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> In every box</p>
+          <h2 class="sec-title">Every tier <em>includes</em>.</h2>
+          <p class="sec-sub">No hidden toppings. These come with every plan, from Tier 1 up.</p>
+        </div>
+        <div class="feat-grid" id="includedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ DOMAINS ============ -->
+    <section class="dom-promo" id="domains">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Domains</p>
+          <h2 class="sec-title">Claim your <em>name</em> online.</h2>
+          <p class="sec-sub">Register .co.ke, .ke, .com, .africa and 30 more extensions, or move a domain you already own to us.</p>
+        </div>
+        <div class="dom-grid">
+          <div class="tld-feature" id="featuredTlds" data-reveal></div>
+          <div class="promo-card" data-reveal>
+            <span class="promo-ico" data-icon="transfer"></span>
+            <h3>Transfer your domain to us</h3>
+            <p>Bring a domain from another registrar and manage it next to your hosting. Most extensions get an extra year when they transfer.</p>
+            <a class="btn btn-ghost btn-sm" href="domains/?a=transfer"><span>Transfer a domain</span></a>
+            <p class="fine">Some extensions and recently renewed domains don't get the extra year.</p>
+          </div>
+        </div>
+        <form class="dsearch dsearch-wide" data-domain-search data-reveal role="search" aria-label="Find a domain">
+          <span class="dsearch-ico" data-icon="search"></span>
+          <input name="q" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Type a name or keywords to check availability" aria-label="Domain name">
+          <button class="btn btn-primary btn-sm" type="submit"><span>Search domains</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ADD-ONS ============ -->
+    <section class="addons-sec" id="addons">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Extra toppings</p>
+          <h2 class="sec-title">Add-ons for <em>peace of mind</em>.</h2>
+          <p class="sec-sub">Add any of these when you order a plan, or later from WhatsApp. Prices are per year.</p>
+        </div>
+        <div class="addon-grid" id="addonGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ MORE ============ -->
+    <section class="more-sec" id="more">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> More from the store</p>
+          <h2 class="sec-title">Bigger servers and <em>full builds</em>.</h2>
+        </div>
+        <div class="more-grid" id="moreGrid">
+          <a class="more-card more-wide" href="../#order" data-reveal>
+            <span class="promo-ico" data-icon="layout"></span>
+            <div><h3>Need the website too?</h3><p>Pizza Technologies designs and builds websites, online shops and systems, then hosts them here. Tell us what you need.</p></div>
+            <span class="more-go">Start a project <span data-icon="arrow"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HELP ============ -->
+    <section class="help-sec" id="help">
+      <div class="container help-grid">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow"><i></i> Help</p>
+          <h2 class="sec-title">Questions, <em>answered</em>.</h2>
+          <p class="sec-sub">Still stuck? <a class="inline js-wa" href="#" data-text="Hello Pizza Technologies, I have a question about hosting.">Ask us on WhatsApp</a> or <a class="inline js-email" href="#">email us</a>.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details open><summary>Which tier should I choose?</summary><p>One simple website, like a portfolio or landing page, fits Tier 1. A business site with staff email fits Tier 2 or 3. Online shops, school portals and busy WordPress sites do best on Tier 4 and up, which add daily backups. Tiers 6 and 7 are for high traffic, web apps and agencies. You can move up at any time.</p></details>
+          <details><summary>How do I pay?</summary><p>Place your order here and send it to us on WhatsApp or by email. We reply with an invoice in Kenya shillings that you can pay by M-Pesa, bank transfer or card. Your hosting is set up as soon as the payment is confirmed.</p></details>
+          <details><summary>What happens after I pay?</summary><p>We create your cPanel account and send your login, your nameservers and a short getting-started guide by email and WhatsApp. If you registered a domain with us, it is already pointed at your hosting.</p></details>
+          <details><summary>Can I upgrade or downgrade later?</summary><p>Yes. Move to any tier whenever you like; you pay only the difference for the rest of your billing period. Your files, email and databases stay where they are.</p></details>
+          <details><summary>Can you move my existing website and email?</summary><p>Yes. Choose "I already own this domain" when you order and tell us in the order notes where your site is hosted today. We move your files, databases and mailboxes and tell you when to switch over.</p></details>
+          <details><summary>What are nameservers, and do I need to change them?</summary><p>Nameservers tell the internet where your domain lives. Domains you register or transfer with us are set up for you. If your domain stays with another registrar, we send you our two nameservers to enter in that registrar's dashboard.</p></details>
+          <details><summary>Do .ac.ke, .sc.ke and .or.ke domains need documents?</summary><p>Yes. Kenya's registry asks colleges and universities (.ac.ke), schools (.sc.ke) and non-profits (.or.ke) for proof of registration. We tell you exactly what to send after you order.</p></details>
+          <details><summary>How does the 30-day money-back guarantee work?</summary><p>If you cancel a hosting plan in its first 30 days, we refund the hosting fee. Domain registrations and transfers can't be refunded once the registry has processed them, and neither can paid SSL certificates.</p></details>
+          <details><summary>Is WordPress supported?</summary><p>Yes. Every tier runs WordPress on LiteSpeed with LiteSpeed Cache. Tick "Install WordPress for me" when you order and your site is ready when your account opens. You can also install it yourself in one click with Softaculous.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="h-cta">
+      <div class="container">
+        <div class="h-cta-card" data-reveal>
+          <h2 class="sec-title">Ready when <em>you</em> are.</h2>
+          <p class="sec-sub">Pick a tier, add a domain, and send us your order. We'll have you online as soon as it's paid.</p>
+          <div class="h-cta-row">
+            <a class="btn btn-primary" href="#plans"><span>See the plans</span><span data-icon="arrow"></span></a>
+            <a class="btn btn-ghost js-wa" href="#" data-text="Hello Pizza Technologies, I'd like help choosing a hosting plan."><span>Help me choose</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="kente-strip"></div>
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">PIZZA<span>HOST</span></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../" class="footer-logo"><img src="../assets/img/logo.svg" width="150" height="150" alt="Pizza Technologies"></a>
+          <p>Software, hand-tossed in Africa.<br>Served hot to the world.</p>
+        </div>
+        <div>
+          <h4>Hosting</h4>
+          <a href="#plans">Plans</a><a href="#compare">Compare tiers</a><a href="domains/">Domains</a><a href="domains/?a=transfer">Transfer a domain</a><a href="cart/">Cart</a>
+        </div>
+        <div>
+          <h4>Pizza Technologies</h4>
+          <a href="../">Home</a><a href="../#menu">Services</a><a href="../#oven">Projects</a><a href="../apps/">App Store</a>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <a class="js-email" href="#">Email us</a>
+          <a class="js-wa" href="#">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Pizza Technologies. All rights reserved.</span>
+        <span>cPanel®, LiteSpeed® and Softaculous® are trademarks of their owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script src="assets/catalog.js" defer></script>
+  <script src="assets/hosting.js" defer></script>
+  <script src="assets/plans.js" defer></script>
+</body>
+</html>
