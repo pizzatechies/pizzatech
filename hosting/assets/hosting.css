@@ -451,3 +451,12 @@
 .hw-card > div { flex: 1 1 320px; }
 .hw-card h3 { font: 700 1.15rem var(--font-display); }
 .hw-card p { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+
+/* ---------- free domain with shared hosting ---------- */
+.plan-specs .plan-free { color: #f2e3c4; }
+.plan-specs .plan-free .i { color: #f3d07e; stroke-width: 2; }
+.cmp-tld { display: inline-block; margin: 2px 1px; padding: 2px 7px; border-radius: 6px; background: rgba(232, 187, 92, .12); color: #f3d07e; font: 600 12px var(--font-mono); white-space: nowrap; }
+.cfg-free { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(232, 187, 92, .4); background: rgba(232, 187, 92, .08); color: #eadfcf; font-size: 14.5px; }
+.cfg-free .i { flex: none; width: 16px; height: 16px; margin-top: 3px; color: #f3d07e; fill: rgba(243, 208, 126, .25); }
+.free-note { display: flex; gap: 8px; align-items: flex-start; color: #f2e3c4; }
+.free-note .i { flex: none; width: 14px; height: 14px; margin-top: 2px; color: #f3d07e; fill: rgba(243, 208, 126, .25); }

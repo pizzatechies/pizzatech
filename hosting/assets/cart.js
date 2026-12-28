@@ -69,6 +69,7 @@
 
           <section class="c-box">
             <h2 class="c-h"><span>2</span> ${server ? (p.family === 'vps' ? "Your server's domain" : 'Your main domain') : 'Your domain'}</h2>
+            ${!server && p.freeTlds ? `<p class="cfg-free">${icon('star')}<span>Includes a free <b>${esc(P.orList(p.freeTlds))}</b> domain for the first year when you pay yearly or longer.</span></p>` : ''}
             ${server ? `<p class="fine cfg-why">${p.family === 'vps' ? "We name your server after it, like server.yourbusiness.co.ke, and set up its DNS." : 'Your reseller account and your own nameservers are set up on this domain.'}</p>` : ''}
             <div class="seg" role="radiogroup" aria-label="Domain">
               <button type="button" role="radio" data-mode="register" aria-checked="true">Register a new domain</button>
@@ -109,6 +110,8 @@
       own: "Type the domain you own. After you order, we send you our nameservers to enter at your registrar, or we can do it with you."
     };
 
+    // is the domain being registered free with this plan on this billing period?
+    const freeSt = () => (!server && st.domain && st.mode === 'register' ? P.freeDomainStatus(p, st.cycle, st.domain.tld, 'register') : '');
     function renderCycles() {
       if (server) {
         $('#cfgCycles').innerHTML = `<button type="button" role="radio" aria-checked="true" data-cycle="monthly"><span class="cc-label">Monthly</span><b>${money(p.monthly)}</b><span class="cc-per">+ ${money(p.setup)} one-time setup</span></button>`;
@@ -121,7 +124,10 @@
           <span class="cc-per">${c.months === 1 ? 'billed monthly' : `${money(P.perMonth(p, c.id))}/mo`}</span>
           ${c.save ? `<span class="cc-save">save ${Math.round(c.save * 100)}%</span>` : ''}</button>`;
       }).join('');
-      $$('#cfgCycles [data-cycle]').forEach((b) => b.addEventListener('click', () => { st.cycle = b.dataset.cycle; renderCycles(); renderAddonPrices(); renderSummary(); }));
+      $$('#cfgCycles [data-cycle]').forEach((b) => b.addEventListener('click', () => {
+        st.cycle = b.dataset.cycle; renderCycles(); renderAddonPrices(); renderSummary();
+        if (st.domain && st.mode === 'register' && st.domain.status === 'available') showDomain('available');
+      }));
     }
     function renderAddonPrices() {
       $$('[data-addon-price]').forEach((el) => { const a = P.addon(el.dataset.addonPrice); el.textContent = '+' + money(P.addonPrice(a, st.cycle)); });
@@ -140,11 +146,13 @@
       if (st.mode === 'own') return `<div class="sum-row"><span>${esc(d.name)}<small>Your domain, pointed here</small></span><b>${money(0)}</b></div>`;
       if (!x) return '';
       const price = st.mode === 'transfer' ? x.transfer : x.register;
-      return `<div class="sum-row"><span>${esc(d.name)}<small>${st.mode === 'transfer' ? 'Domain transfer, 1 year' : 'Domain registration, 1 year'}</small></span><b>${money(price)}</b></div>`;
+      const f = freeSt();
+      if (f === 'free') return `<div class="sum-row"><span>${esc(d.name)}<small>Domain registration, 1 year · free with this plan</small></span><b>Free</b></div>`;
+      return `<div class="sum-row"><span>${esc(d.name)}<small>${st.mode === 'transfer' ? 'Domain transfer, 1 year' : 'Domain registration, 1 year'}${f === 'yearly' ? ' · free if you pay yearly' : ''}</small></span><b>${money(price)}</b></div>`;
     }
     function total() {
       let t = server ? p.setup + p.monthly : P.planPrice(p, st.cycle) + st.addons.reduce((s, id) => s + P.addonPrice(P.addon(id), st.cycle), 0);
-      if (st.domain && st.mode !== 'own') { const x = P.tld(st.domain.tld); if (x) t += st.mode === 'transfer' ? x.transfer : x.register; }
+      if (st.domain && st.mode !== 'own' && freeSt() !== 'free') { const x = P.tld(st.domain.tld); if (x) t += st.mode === 'transfer' ? x.transfer : x.register; }
       return t;
     }
     function renderSummary() {
@@ -167,7 +175,7 @@
       const msgs = {
         register: {
           checking: `<span class="st st-wait"><i></i> Checking ${esc(d.name)}…</span>`,
-          available: `<span class="st st-ok">${icon('check')} ${esc(d.name)} is available</span><span class="r-price"><b>${money(x.register)}</b><small>first year</small></span>`,
+          available: `<span class="st st-ok">${icon('check')} ${esc(d.name)} is available</span>${freeSt() === 'free' ? `<span class="r-price"><b>Free</b><small>first year, with this plan</small></span>` : `<span class="r-price"><b>${money(x.register)}</b><small>${freeSt() === 'yearly' ? 'free if you pay yearly' : 'first year'}</small></span>`}`,
           taken: `<span class="st st-no">${icon('cross')} ${esc(d.name)} is taken.</span><button type="button" class="link-btn" data-to="transfer">It's mine: transfer it</button><button type="button" class="link-btn" data-to="own">It's mine: keep it where it is</button>`,
           unknown: `<span class="st st-unk">${icon('info')} We couldn't check ${esc(d.name)} right now. We'll confirm it before we register.</span>`
         },
@@ -219,7 +227,9 @@
       const hostId = server
         ? P.addItem({ type: 'server', plan: p.id, domain: { mode: st.mode, name: st.domain.name } })
         : P.addItem({ type: 'hosting', plan: p.id, cycle: st.cycle, domain: { mode: st.mode, name: st.domain.name }, wordpress: st.wordpress, addons: st.addons.slice() });
-      if (st.mode !== 'own' && !P.hasDomain(st.domain.name)) P.addItem({ type: 'domain', action: st.mode, name: st.domain.name, tld: st.domain.tld, years: 1, for: hostId });
+      const loose = P.cart.items.find((i) => i.type === 'domain' && i.name === st.domain.name && !i.for);
+      if (st.mode !== 'own' && loose) P.updateItem(loose.uid, { for: hostId, action: st.mode });
+      else if (st.mode !== 'own' && !P.hasDomain(st.domain.name)) P.addItem({ type: 'domain', action: st.mode, name: st.domain.name, tld: st.domain.tld, years: 1, for: hostId });
       go('', false);
     });
 
@@ -251,7 +261,7 @@
       const how = { register: 'registering', transfer: 'transferring', own: 'your own domain' }[i.domain.mode];
       return { title: `Tier ${p.tier} · ${p.name} hosting`, sub: `${i.domain.name} · ${how}${i.wordpress ? ' · WordPress installed for you' : ''}` };
     }
-    return { title: i.name, sub: i.action === 'transfer' ? 'Domain transfer · 1 year' : `Domain registration` };
+    return { title: i.name, sub: i.action === 'transfer' ? 'Domain transfer · 1 year' : P.domainFreeNow(i) ? 'Domain registration · first year free with your hosting' : 'Domain registration' };
   }
   function cartView() {
     setStep('cart');
@@ -278,7 +288,7 @@
         <aside class="summary" aria-label="Order summary">
           <div class="sum-card">
             <h2 class="sum-h">Order summary</h2>
-            ${items.map((i) => { const d = lineDescription(i); return `<div class="sum-row"><span>${esc(d.title)}</span><b>${money(P.itemPrice(i))}</b></div>`; }).join('')}
+            ${items.map((i) => { const d = lineDescription(i); return `<div class="sum-row"><span>${esc(d.title)}</span><b>${priceOf(i)}</b></div>`; }).join('')}
             <div class="sum-total"><span>Total due today</span><b>${money(P.cartTotal(), { approx: true })}</b></div>
             ${P.currency !== 'KES' ? `<p class="fine">Billed as ${P.kes(P.cartTotal())}.</p>` : ''}
             ${monthlyNote()}${balanceNote()}
@@ -316,6 +326,8 @@
     const b = P.cartBalance();
     return b ? `<p class="fine">Then ${fmt(b)} balance for your website, in one or two instalments as we agree.</p>` : '';
   }
+  // "Free" for a domain whose only year is included with the hosting
+  const priceOf = (i, fmt = money) => (i.type === 'domain' && P.domainFreeNow(i) && !P.itemPrice(i) ? 'Free' : fmt(P.itemPrice(i)));
   function lineHTML(i) {
     const d = lineDescription(i);
     let controls = '';
@@ -334,8 +346,11 @@
       if (i.addons && i.addons.length) extra = `<ul class="line-addons">${i.addons.map((id) => { const a = P.addon(id); return a ? `<li>${icon('check')} ${esc(a.name)} <span>${money(P.addonPrice(a, i.cycle))}</span><button type="button" class="link-btn" data-drop-addon="${i.uid}|${id}" aria-label="Remove ${esc(a.name)}">Remove</button></li>` : ''; }).join('')}</ul>`;
     } else if (i.action === 'register') {
       const x = P.tld(i.tld);
-      controls = `<label class="mini"><span>Period</span><select class="select select-sm" data-years-for="${i.uid}">${[1, 2, 3, 5].map((y) => `<option value="${y}"${y === (i.years || 1) ? ' selected' : ''}>${y} ${y === 1 ? 'year' : 'years'} · ${money(P.domainPrice(x, 'register', y))}</option>`).join('')}</select></label>`;
-      if (x && x.docs) extra = `<p class="r-note">${icon('doc')} ${esc(x.note)}</p>`;
+      const fs = P.domainStatus(i); const off = fs === 'free' ? x.register : 0;
+      controls = `<label class="mini"><span>Period</span><select class="select select-sm" data-years-for="${i.uid}">${[1, 2, 3, 5].map((y) => { const v = P.domainPrice(x, 'register', y) - off; return `<option value="${y}"${y === (i.years || 1) ? ' selected' : ''}>${y} ${y === 1 ? 'year' : 'years'} · ${v ? money(v) : 'Free'}</option>`; }).join('')}</select></label>`;
+      if (fs === 'free') extra = `<p class="fine free-note">${icon('star')} First year free with your hosting. Renews at ${money(x.renew)} a year.</p>`;
+      if (fs === 'yearly') extra = `<p class="fine free-note">${icon('star')} Free for the first year if you pay for your hosting yearly or longer.</p>`;
+      if (x && x.docs) extra += `<p class="r-note">${icon('doc')} ${esc(x.note)}</p>`;
     } else {
       extra = '<p class="fine">We ask for the transfer code privately after you order. Unlock the domain at your current registrar first.</p>';
     }
@@ -343,7 +358,7 @@
     return `<article class="line">
       <span class="line-ico">${icon({ pos: 'pos', web: 'layout', hosting: 'server', server: 'server' }[i.type] || (i.action === 'transfer' ? 'transfer' : 'globe'))}</span>
       <div class="line-body"><h3>${esc(d.title)} ${linked}</h3><p>${esc(d.sub)}</p>${extra}<div class="line-ctl">${controls}</div></div>
-      <div class="line-end"><b>${money(P.itemPrice(i))}</b><button type="button" class="icon-btn" data-remove="${i.uid}" aria-label="Remove ${esc(d.title)}">${icon('trash')}</button></div>
+      <div class="line-end"><b>${priceOf(i)}</b><button type="button" class="icon-btn" data-remove="${i.uid}" aria-label="Remove ${esc(d.title)}">${icon('trash')}</button></div>
     </article>`;
   }
 
@@ -388,7 +403,7 @@
         <aside class="summary" aria-label="Order summary">
           <div class="sum-card">
             <h2 class="sum-h">Order summary</h2>
-            ${P.cart.items.map((i) => { const d = lineDescription(i); return `<div class="sum-row"><span>${esc(d.title)}<small>${esc(d.sub)}</small></span><b>${money(P.itemPrice(i))}</b></div>`; }).join('')}
+            ${P.cart.items.map((i) => { const d = lineDescription(i); return `<div class="sum-row"><span>${esc(d.title)}<small>${esc(d.sub)}</small></span><b>${priceOf(i)}</b></div>`; }).join('')}
             <div class="sum-total"><span>Total due today</span><b>${P.kes(P.cartTotal())}</b></div>
             ${monthlyNote(P.kes)}${balanceNote(P.kes)}
             <p class="cfg-error" id="coError" role="alert" hidden></p>
@@ -461,7 +476,7 @@
         out.addons = (i.addons || []).map((id) => ({ name: P.addon(id).name, price: P.addonPrice(P.addon(id), i.cycle) }));
         out.base = P.planPrice(P.plan(i.plan), i.cycle);
         out.domain = i.domain; out.wordpress = !!i.wordpress;
-      } else { out.years = i.action === 'transfer' ? 1 : (i.years || 1); out.action = i.action; out.name = i.name; }
+      } else { out.years = i.action === 'transfer' ? 1 : (i.years || 1); out.action = i.action; out.name = i.name; out.free = P.domainFreeNow(i); }
       return out;
     });
     return { id: `PTH-${stamp}-${rand}`, date: d.toISOString(), lines, total: P.cartTotal(), monthly: P.cartMonthly(), monthlyFor: monthlyFor(P.cart.items), balance: P.cartBalance(), customer, sentBy };
@@ -493,7 +508,8 @@
         if (l.wordpress) L.push('   Install WordPress: yes');
         l.addons.forEach((a) => L.push(`   + ${a.name}: ${P.kes(a.price)}`));
       } else {
-        L.push(`• ${l.action === 'transfer' ? 'Domain transfer' : 'Domain registration'}: ${l.name}, ${l.years} ${l.years === 1 ? 'year' : 'years'}: ${P.kes(l.price)}`);
+        const cost = l.free ? (l.price ? `${P.kes(l.price)} (first year free with hosting)` : 'Free with hosting') : P.kes(l.price);
+        L.push(`• ${l.action === 'transfer' ? 'Domain transfer' : 'Domain registration'}: ${l.name}, ${l.years} ${l.years === 1 ? 'year' : 'years'}: ${cost}`);
       }
     });
     L.push(`Total due now: ${P.kes(o.total)}`);
@@ -543,7 +559,7 @@
         <aside class="summary">
           <div class="sum-card">
             <h2 class="sum-h">What you ordered</h2>
-            ${o.lines.map((l) => `<div class="sum-row"><span>${esc(l.title)}<small>${esc(l.sub)}</small></span><b>${P.kes(l.price)}</b></div>`).join('')}
+            ${o.lines.map((l) => `<div class="sum-row"><span>${esc(l.title)}<small>${esc(l.sub)}</small></span><b>${l.free && !l.price ? 'Free' : P.kes(l.price)}</b></div>`).join('')}
             <div class="sum-total"><span>Total due now</span><b>${P.kes(o.total)}</b></div>
             ${o.monthly ? `<p class="fine">Then ${P.kes(o.monthly)} a month for ${esc(o.monthlyFor || 'Pizza POS')}.</p>` : ''}
             ${o.balance ? `<p class="fine">Then ${P.kes(o.balance)} balance for your website, in one or two instalments.</p>` : ''}

@@ -19,6 +19,9 @@ window.PTH_CATALOG = {
     { id: 'triennially', label: '3 years', short: '/3 yrs', months: 36, save: 0.15 }
   ],
   defaultCycle: 'annually',
+  // Shared tiers include the first year of one domain free (plans[].freeTlds), when the
+  // hosting is billed for this many months or more. Renewals are at the normal price.
+  freeDomainMonths: 12,
 
   // Prices shown in other currencies are estimates; every invoice is in KES.
   currencies: [
@@ -34,25 +37,25 @@ window.PTH_CATALOG = {
   plans: [
     { id: 'tier-1', tier: 1, name: 'Margherita', blurb: 'Your first website, a landing page or a portfolio.', yearly: 3500, monthly: 350,
       specs: { websites: '1', storage: '5 GB', bandwidth: '50 GB', ram: '1 GB', cpu: '1', email: '5', databases: '2', backups: 'Weekly' },
-      extras: [] },
+      extras: [], freeTlds: ['.co.ke'] },
     { id: 'tier-2', tier: 2, name: 'Pepperoni', blurb: 'A small business site with its own email.', yearly: 5500, monthly: 550,
       specs: { websites: '3', storage: '15 GB', bandwidth: '150 GB', ram: '1 GB', cpu: '1', email: '25', databases: '10', backups: 'Weekly' },
-      extras: [] },
+      extras: [], freeTlds: ['.co.ke', '.com'] },
     { id: 'tier-3', tier: 3, name: 'Hawaiian', blurb: 'Growing businesses, churches and schools.', yearly: 6500, monthly: 650,
       specs: { websites: '10', storage: '30 GB', bandwidth: '300 GB', ram: '2 GB', cpu: '2', email: '100', databases: '25', backups: 'Weekly' },
-      extras: ['ssh'] },
+      extras: ['ssh'], freeTlds: ['.co.ke', '.com', '.org'] },
     { id: 'tier-4', tier: 4, name: 'Peri-Peri', blurb: 'Online shops and busy sites, with daily backups.', yearly: 9500, monthly: 950, popular: true,
       specs: { websites: 'Unlimited', storage: '50 GB', bandwidth: '1 TB', ram: '2 GB', cpu: '2', email: 'Unlimited', databases: 'Unlimited', backups: 'Daily' },
-      extras: ['ssh'] },
+      extras: ['ssh'], freeTlds: ['.co.ke', '.com', '.org'] },
     { id: 'tier-5', tier: 5, name: 'Meat Lovers', blurb: 'Agencies and teams running many sites, with staging.', yearly: 12500, monthly: 1250,
       specs: { websites: 'Unlimited', storage: '80 GB', bandwidth: '2 TB', ram: '3 GB', cpu: '3', email: 'Unlimited', databases: 'Unlimited', backups: 'Daily' },
-      extras: ['ssh', 'staging'] },
+      extras: ['ssh', 'staging'], freeTlds: ['.co.ke', '.com', '.org'] },
     { id: 'tier-6', tier: 6, name: 'Supreme', blurb: 'High-traffic sites and web apps, with priority support.', yearly: 15500, monthly: 1550,
       specs: { websites: 'Unlimited', storage: '120 GB', bandwidth: 'Unmetered', ram: '4 GB', cpu: '4', email: 'Unlimited', databases: 'Unlimited', backups: 'Daily, kept 30 days' },
-      extras: ['ssh', 'staging', 'malware', 'priority'] },
+      extras: ['ssh', 'staging', 'malware', 'priority'], freeTlds: ['.co.ke', '.com', '.org'] },
     { id: 'tier-7', tier: 7, name: 'The Works', blurb: 'Our biggest shared plan: a dedicated IP, premium SSL and the most power for the busiest sites.', yearly: 19500, monthly: 1950,
       specs: { websites: 'Unlimited', storage: '200 GB', bandwidth: 'Unmetered', ram: '6 GB', cpu: '6', email: 'Unlimited', databases: 'Unlimited', backups: 'Daily, kept 30 days' },
-      extras: ['ssh', 'staging', 'malware', 'priority', 'ip', 'premiumssl'] }
+      extras: ['ssh', 'staging', 'malware', 'priority', 'ip', 'premiumssl'], freeTlds: ['.co.ke', '.com', '.org'] }
   ],
 
   // Rows of the compare table and the spec lines on each card.

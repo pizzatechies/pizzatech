@@ -90,13 +90,25 @@
   }
   function updateItem(id, patch) { const it = cart.items.find((i) => i.uid === id); if (it) { Object.assign(it, patch); saveCart(); } }
   function clearCart() { cart = { items: [] }; saveCart(); }
+  /* ---------- free domain with shared hosting ---------- */
+  // "free": the plan includes this extension free for a year on this billing period;
+  // "yearly": it would be free on yearly billing or longer; "": not included.
+  function freeDomainStatus(p, cycleId, t, action) {
+    if (!p || !p.freeTlds || action !== 'register' || !p.freeTlds.includes(t)) return '';
+    return cycle(cycleId).months >= (C.freeDomainMonths || 12) ? 'free' : 'yearly';
+  }
+  const hostFor = (i) => (i.for ? cart.items.find((x) => x.uid === i.for && x.type === 'hosting') : undefined);
+  const domainStatus = (i) => { const h = i.type === 'domain' && hostFor(i); return h ? freeDomainStatus(plan(h.plan), h.cycle, i.tld, i.action) : ''; };
+  const domainFreeNow = (i) => domainStatus(i) === 'free';
+  // ".co.ke", ".co.ke or .com", ".co.ke, .com or .org"
+  const orList = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}` : xs[0] || '');
   const hasDomain = (name) => cart.items.some((i) => i.type === 'domain' && i.name === name);
   function itemPrice(i) {
     if (i.type === 'hosting') {
       const p = plan(i.plan); if (!p) return 0;
       return planPrice(p, i.cycle) + (i.addons || []).reduce((s, a) => s + (addon(a) ? addonPrice(addon(a), i.cycle) : 0), 0);
     }
-    if (i.type === 'domain') return domainPrice(i.tld, i.action, i.years);
+    if (i.type === 'domain') { const full = domainPrice(i.tld, i.action, i.years); return domainFreeNow(i) ? full - tld(i.tld).register : full; }
     // Pizza POS: the one-time setup plus the first month is due when ordering
     if (i.type === 'pos') { const p = posPlan(i.plan); return p ? p.setup + p.monthly : 0; }
     if (i.type === 'server') { const p = serverPlan(i.plan); return p ? p.setup + p.monthly : 0; }
@@ -263,7 +275,7 @@
 
   window.PTH = {
     C, $, $$, esc, REDUCED, BASE, store, url, wa, mail, icon, paintIcons, revealAll,
-    cycle, plan, addon, tld, posPlan, serverPlan, serverSpec, monthlyOf, webPlan, webDeposit, cartBalance, planPrice, addonPrice, domainPrice, perMonth, round10,
+    cycle, plan, addon, tld, freeDomainStatus, hostFor, domainStatus, domainFreeNow, orList, posPlan, serverPlan, serverSpec, monthlyOf, webPlan, webDeposit, cartBalance, planPrice, addonPrice, domainPrice, perMonth, round10,
     money, kes, get currency() { return currency; }, setCurrency,
     get cart() { return cart; }, addItem, removeItem, updateItem, clearCart, hasDomain, itemPrice, cartTotal, cartMonthly, updateBadges,
     parseDomain, validLabel, checkDomain

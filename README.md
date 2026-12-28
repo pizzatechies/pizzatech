@@ -34,6 +34,8 @@ All animation pauses when it's offscreen. `prefers-reduced-motion` is respected.
 
 Prices, plan specs, add-ons, domain extensions, billing periods and exchange rates all live in [`hosting/assets/catalog.js`](hosting/assets/catalog.js). Change them there and every page, the compare table and the cart update. Prices are in Kenya shillings; other currencies are estimates.
 
+Each shared tier lists the domain extensions it includes free for the first year in `freeTlds`. The free year applies to a new registration made with the plan, on yearly billing or longer (`freeDomainMonths`), and the cart prices it automatically.
+
 | Page | What it is |
 |---|---|
 | `hosting/` | The store: plans, compare table, what's included, domains, add-ons, help |

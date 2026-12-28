@@ -38,7 +38,8 @@
     let per = '';
     if (c.months === 1) per = `or ${money(p.yearly)} a year, saving ${money(fullYear - p.yearly)}`;
     else per = `Works out at ${money(monthlyEquivalent)} a month${c.save ? ` · you save ${Math.round(c.save * 100)}%` : ''}`;
-    const specs = C.specRows.map((r) => `<li>${icon('check')}<span>${specLine(r.key, p.specs[r.key])}</span></li>`).join('');
+    const free = p.freeTlds ? `<li class="plan-free">${icon('globe')}<span><b>Free</b> ${esc(P.orList(p.freeTlds))} domain for the first year</span></li>` : '';
+    const specs = free + C.specRows.map((r) => `<li>${icon('check')}<span>${specLine(r.key, p.specs[r.key])}</span></li>`).join('');
     const extras = C.extraRows.filter((r) => p.extras.includes(r.key)).map((r) => `<li>${icon('star')}<span>${esc(r.label)}</span></li>`).join('');
     const wide = p.tier === C.plans.length;
     return `<article class="plan${p.popular ? ' popular' : ''}${wide ? ' plan-wide' : ''}" id="${p.id}" style="--n:${p.tier}" data-reveal>
@@ -88,6 +89,7 @@
     const no = `<span class="no">${icon('cross')}<span class="sr">No</span></span>`;
     const rows = [
       row('Price', C.plans.map((p) => `<b class="cmp-price">${money(P.planPrice(p, cycleId))}</b><small>${esc(c.short)}</small>`), 'price-row'),
+      row('Free domain, first year', C.plans.map((p) => (p.freeTlds ? p.freeTlds.map((t) => `<span class="cmp-tld">${esc(t)}</span>`).join(' ') : no))),
       ...C.specRows.map((r) => row(esc(r.label), C.plans.map((p) => esc(p.specs[r.key])))),
       ...C.extraRows.map((r) => row(esc(r.label), C.plans.map((p) => (p.extras.includes(r.key) ? yes : no)))),
       ...['Free SSL', 'cPanel', 'LiteSpeed + LiteSpeed Cache', 'One-click WordPress', 'Site builder', 'Node.js & Python', 'DDoS protection', '30-day money back'].map((l) => row(esc(l), C.plans.map(() => yes))),
