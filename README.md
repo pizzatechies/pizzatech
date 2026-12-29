@@ -42,9 +42,12 @@ Each shared tier lists the domain extensions it includes free for the first year
 | `hosting/domains/` | Register or transfer a domain, plus the full price list |
 | `hosting/reseller/` | Reseller hosting R1 to R4: monthly plans with a one-time setup fee |
 | `hosting/vps/` | VPS hosting S and M: monthly plans with a one-time setup fee |
+| `hosting/dedicated/` | Dedicated servers: choose the parts and request a quote on WhatsApp or by email (no prices) |
 | `hosting/cart/` | Configure a plan, review the cart, check out and send the order |
 
 Reseller and VPS plans are the `reseller` and `vps` sections of `catalog.js`. Ordering one opens the same configure step as shared hosting (`hosting/cart/?a=add&pid=res-r1`), and the first payment is the setup fee plus the first month.
+
+Dedicated servers are sold by quote. The parts on offer are the `dedicated` section of `catalog.js`; `assets/dedicated.js` turns the customer's choices into a quote request (`PTQ-YYMMDD-XXXX`) and doesn't add anything to the cart.
 
 ## Pizza POS
 

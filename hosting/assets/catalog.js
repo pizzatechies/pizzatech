@@ -163,7 +163,7 @@ window.PTH_CATALOG = {
   onRequest: [
     { id: 'vps', name: 'VPS hosting', text: 'Your own cloud server with full root access and WHM/cPanel, from KSh 5,500 a month.', href: 'vps/', go: 'See VPS plans' },
     { id: 'reseller', name: 'Reseller hosting', text: 'Start your own hosting business: 65 to 200 cPanel accounts to sell to your clients, from KSh 3,500 a month.', href: 'reseller/', go: 'See reseller plans' },
-    { id: 'dedicated', name: 'Dedicated servers', text: 'A whole machine for big databases, streaming and heavy apps.' }
+    { id: 'dedicated', name: 'Dedicated servers', text: 'A whole machine for big databases, streaming and heavy apps. Choose the parts and we send you a quote.', href: 'dedicated/', go: 'Build your server' }
   ],
 
   // Reseller hosting (hosting/reseller/): monthly, with a one-time setup fee.
@@ -223,6 +223,25 @@ window.PTH_CATALOG = {
     ],
     // Server management and monitoring (basic), in every VPS plan
     management: ['Support for one server', '24/7 server monitoring and rescue', '15-minute response to alerts', 'Security monitoring', 'Initial system tuning and hardening', 'Regular server updates', 'Backup monitoring and audits', 'Security audits and hardening']
+  },
+
+  // Dedicated servers (hosting/dedicated/): sold by quote. The page lets the customer pick
+  // each part, then sends the build as a quote request on WhatsApp or by email.
+  // def: the option picked when the page opens.
+  dedicated: {
+    groups: [
+      { key: 'use', label: 'What it is for', def: 0, options: ['Websites and online shops', 'Apps and databases', 'Hosting my clients', 'Storage and backups', 'Something else'] },
+      { key: 'cpu', label: 'Processor', def: 1, options: ['8 cores', '16 cores', '32 cores', '64 cores', 'Advise me'] },
+      { key: 'ram', label: 'Memory (RAM)', def: 1, options: ['32 GB', '64 GB', '128 GB', '256 GB', 'Advise me'] },
+      { key: 'storage', label: 'Storage', def: 0, options: ['2 × 1 TB NVMe SSD', '2 × 2 TB NVMe SSD', '4 × 4 TB HDD + 2 × 480 GB SSD', 'Advise me'] },
+      { key: 'raid', label: 'RAID', def: 0, options: ['RAID 1 (mirror)', 'RAID 10', 'No RAID', 'Advise me'] },
+      { key: 'port', label: 'Network port', def: 0, options: ['1 Gbit/s', '10 Gbit/s'] },
+      { key: 'ips', label: 'IPv4 addresses', def: 0, options: ['1', '4', '8', '16'] },
+      { key: 'os', label: 'Operating system', def: 0, options: ['Ubuntu Server', 'Debian', 'AlmaLinux', 'Rocky Linux', 'Windows Server', 'Proxmox VE'], note: 'Windows Server licences are quoted separately.' },
+      { key: 'panel', label: 'Control panel', def: 0, options: ['None', 'cPanel & WHM', 'Plesk'], note: 'cPanel and Plesk licences are quoted separately.' },
+      { key: 'managed', label: 'Management', def: 0, options: ['Managed', 'Unmanaged'], hints: ['We monitor, update and secure it for you', 'Root access only; you run it yourself'] },
+      { key: 'billing', label: 'Billing', def: 0, options: ['Monthly', 'Yearly'] }
+    ]
   },
 
   // Web design and development (web-design/). Prices are starting prices: customisations
