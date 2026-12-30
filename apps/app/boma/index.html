@@ -73,7 +73,7 @@
    }
   },
   {
-   "@type": "WebApplication",
+   "@type": "SoftwareApplication",
    "@id": "https://pizzatechnologies.dpdns.org/apps/app/boma/#app",
    "name": "Boma",
    "description": "Boma is Swahili for homestead: the house and everything in it. Tell it what you want from your phone, and it runs your lights, heating, curtains, locks, TVs and robot vacuum. It runs on a small computer in your own home and works through Home Assistant, which supports most Wi-Fi, Bluetooth, Zigbee, Z-Wave and Matter brands. The live demo is a practice house in your browser, so nothing you press touches a real device.",
@@ -81,11 +81,13 @@
    "image": "https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-desktop.jpg",
    "keywords": "Smart home, AI, Bluetooth, Automation",
    "applicationCategory": "BusinessApplication",
-   "operatingSystem": "Web",
+   "operatingSystem": "Android, Web",
+   "softwareVersion": "1.1.0",
    "screenshot": [
     "https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-desktop.jpg",
     "https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-1.jpg",
     "https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-2.jpg",
+    "https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-4.jpg",
     "https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-3.jpg"
    ],
    "featureList": [
@@ -95,8 +97,18 @@
     "Risky steps can never go in a rule that runs by itself",
     "Saved rules keep running when the internet is down",
     "Finds new Bluetooth and Wi-Fi devices nearby and adds them when you say so",
+    "Connects more than 900 smart home systems and brands from inside the app, one step at a time",
     "A log of everything it did, and a switch that turns the AI off"
    ],
+   "downloadUrl": "https://pizzatechnologies.dpdns.org/downloads/boma.apk",
+   "fileSize": "1.3 MB",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KES",
+    "url": "https://pizzatechnologies.dpdns.org/downloads/boma.apk"
+   },
    "sameAs": [
     "boma/",
     "https://github.com/pizzatechies/automation#connect-your-real-home"
@@ -162,7 +174,7 @@
         </div>
         <div class="app-actions">
           <a class="btn btn-primary" href="boma/"><span>Open the live demo</span><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="https://github.com/pizzatechies/automation#connect-your-real-home" target="_blank" rel="noopener"><span>Set it up at home</span><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn-ghost" href="https://pizzatechnologies.dpdns.org/downloads/boma.apk" download><span>Download the APK</span><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a><a class="btn btn-ghost" href="https://github.com/pizzatechies/automation#connect-your-real-home" target="_blank" rel="noopener"><span>Set it up at home</span><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a class="btn btn-ghost" href="https://wa.me/254184585411?text=Hello%20Pizza%20Technologies%2C%20I%20tried%20Boma%20on%20your%20App%20Store%20and%20I'd%20like%20it%20in%20my%20home." target="_blank" rel="noopener" data-wa><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/><path d="M9 10.5c.3 1.8 2.2 3.8 4.5 4.5l1.3-1.3 2 .8"/></svg><span>Get Boma for your home</span></a>
           <button type="button" class="btn btn-icon" id="share" aria-label="Share Boma"><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
         </div>
@@ -171,13 +183,15 @@
       
       <section class="gallery" aria-label="Screenshots">
         <div class="gallery-track">
-          <button type="button" class="shot shot--desktop" data-i="0" aria-label="View screenshot 1 of 4: Boma on a computer: the chat beside a drawing of the house, with a rule waiting for approval">
+          <button type="button" class="shot shot--desktop" data-i="0" aria-label="View screenshot 1 of 5: Boma on a computer: the chat beside a drawing of the house, with a rule waiting for approval">
             <img src="assets/img/shots/boma-desktop.jpg" alt="Boma on a computer: the chat beside a drawing of the house, with a rule waiting for approval" loading="eager">
-          </button><button type="button" class="shot shot--phone" data-i="1" aria-label="View screenshot 2 of 4: Boma asking for an OK before it unlocks the front door">
+          </button><button type="button" class="shot shot--phone" data-i="1" aria-label="View screenshot 2 of 5: Boma asking for an OK before it unlocks the front door">
             <img src="assets/img/shots/boma-1.jpg" alt="Boma asking for an OK before it unlocks the front door" loading="eager">
-          </button><button type="button" class="shot shot--phone" data-i="2" aria-label="View screenshot 3 of 4: The house, with windows that glow where lights are on">
+          </button><button type="button" class="shot shot--phone" data-i="2" aria-label="View screenshot 3 of 5: The house, with windows that glow where lights are on">
             <img src="assets/img/shots/boma-2.jpg" alt="The house, with windows that glow where lights are on" loading="lazy">
-          </button><button type="button" class="shot shot--phone" data-i="3" aria-label="View screenshot 4 of 4: A saved rule in plain words">
+          </button><button type="button" class="shot shot--phone" data-i="3" aria-label="View screenshot 4 of 5: Choosing a system to connect, such as Philips Hue, Tapo or Matter">
+            <img src="assets/img/shots/boma-4.jpg" alt="Choosing a system to connect, such as Philips Hue, Tapo or Matter" loading="lazy">
+          </button><button type="button" class="shot shot--phone" data-i="4" aria-label="View screenshot 5 of 5: A saved rule in plain words">
             <img src="assets/img/shots/boma-3.jpg" alt="A saved rule in plain words" loading="lazy">
           </button>
         </div>
@@ -187,14 +201,23 @@
         <div class="app-about">
           <h2>About Boma</h2>
           <p>Boma is Swahili for homestead: the house and everything in it. Tell it what you want from your phone, and it runs your lights, heating, curtains, locks, TVs and robot vacuum. It runs on a small computer in your own home and works through Home Assistant, which supports most Wi-Fi, Bluetooth, Zigbee, Z-Wave and Matter brands. The live demo is a practice house in your browser, so nothing you press touches a real device.</p>
-          <h2>What it does</h2><ul class="features"><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Ask in your own words, such as “turn everything off downstairs”. At home, Boma uses Claude to understand you</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Set up rules by describing them: “when Amina gets home after dark, turn on the hall light”</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Asks for your OK before it unlocks a door, opens the garage or turns on something hot</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Risky steps can never go in a rule that runs by itself</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saved rules keep running when the internet is down</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Finds new Bluetooth and Wi-Fi devices nearby and adds them when you say so</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A log of everything it did, and a switch that turns the AI off</span></li></ul>
+          <h2>What it does</h2><ul class="features"><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Ask in your own words, such as “turn everything off downstairs”. At home, Boma uses Claude to understand you</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Set up rules by describing them: “when Amina gets home after dark, turn on the hall light”</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Asks for your OK before it unlocks a door, opens the garage or turns on something hot</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Risky steps can never go in a rule that runs by itself</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saved rules keep running when the internet is down</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Finds new Bluetooth and Wi-Fi devices nearby and adds them when you say so</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Connects more than 900 smart home systems and brands from inside the app, one step at a time</span></li><li><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A log of everything it did, and a switch that turns the AI off</span></li></ul>
           
-          
+          <section class="install" aria-label="Installing on Android">
+    <h2>Installing on Android</h2>
+    <ol>
+      <li>On your Android phone, tap <a href="https://pizzatechnologies.dpdns.org/downloads/boma.apk" download>Download the APK</a>.</li>
+      <li>Open the file when the download finishes.</li>
+      <li>If your phone asks, allow your browser to install apps, then tap <b>Install</b>.</li>
+    </ol>
+    <p class="install-facts">Version 1.1.0 · 1.3 MB · Android 7.0 or newer</p>
+    <p class="install-hash"><span>SHA-256</span> <code>8cae30cabf39b0ed7081fa69d462ebaac219e08052121832324e718a5fdd82ba</code></p>
+  </section>
           <ul class="tags" aria-label="Tags"><li><a href="#/?q=Smart%20home">Smart home</a></li><li><a href="#/?q=AI">AI</a></li><li><a href="#/?q=Bluetooth">Bluetooth</a></li><li><a href="#/?q=Automation">Automation</a></li></ul>
         </div>
         <aside class="app-side">
           <h2>Details</h2>
-          <dl class="details"><div><dt>Category</dt><dd>Management systems</dd></div><div><dt>Type</dt><dd>Smart home · AI</dd></div><div><dt>Status</dt><dd>Live · Try it in your browser</dd></div><div><dt>Platforms</dt><dd>Web</dd></div><div><dt>Made by</dt><dd>Pizza Technologies</dd></div></dl>
+          <dl class="details"><div><dt>Category</dt><dd>Management systems</dd></div><div><dt>Type</dt><dd>Smart home · AI</dd></div><div><dt>Status</dt><dd>Live · Try it in your browser</dd></div><div><dt>Platforms</dt><dd>Android · Web</dd></div><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Made by</dt><dd>Pizza Technologies</dd></div></dl>
           <div class="side-cta">
             <p>Want this running for your organisation?</p>
             <a class="btn btn-ghost btn-sm" href="https://wa.me/254184585411?text=Hello%20Pizza%20Technologies%2C%20I%20tried%20Boma%20on%20your%20App%20Store%20and%20I'd%20like%20it%20in%20my%20home." target="_blank" rel="noopener"><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/><path d="M9 10.5c.3 1.8 2.2 3.8 4.5 4.5l1.3-1.3 2 .8"/></svg><span>WhatsApp us</span></a>

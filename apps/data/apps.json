@@ -670,6 +670,7 @@
         "Risky steps can never go in a rule that runs by itself",
         "Saved rules keep running when the internet is down",
         "Finds new Bluetooth and Wi-Fi devices nearby and adds them when you say so",
+        "Connects more than 900 smart home systems and brands from inside the app, one step at a time",
         "A log of everything it did, and a switch that turns the AI off"
       ],
       "tags": [
@@ -679,13 +680,23 @@
         "Automation"
       ],
       "platforms": [
+        "Android",
         "Web"
       ],
+      "version": "1.1.0",
       "links": [
         {
           "label": "Open the live demo",
           "url": "boma/",
           "short": "Demo"
+        },
+        {
+          "label": "Download the APK",
+          "url": "https://pizzatechnologies.dpdns.org/downloads/boma.apk",
+          "short": "Get",
+          "size": "1.3 MB",
+          "requires": "Android 7.0 or newer",
+          "sha256": "8cae30cabf39b0ed7081fa69d462ebaac219e08052121832324e718a5fdd82ba"
         },
         {
           "label": "Set it up at home",
@@ -706,6 +717,11 @@
         {
           "src": "assets/img/shots/boma-2.jpg",
           "alt": "The house, with windows that glow where lights are on",
+          "kind": "phone"
+        },
+        {
+          "src": "assets/img/shots/boma-4.jpg",
+          "alt": "Choosing a system to connect, such as Philips Hue, Tapo or Matter",
           "kind": "phone"
         },
         {

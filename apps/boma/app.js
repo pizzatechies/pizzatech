@@ -2,7 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const wide = matchMedia("(min-width: 62rem)");
-const state = { view: "chat", overview: null, sending: null, drawn: {}, timer: null };
+const state = { view: "chat", overview: null, sending: null, drawn: {}, timer: null, house: null, connections: [] };
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -100,8 +100,8 @@ $("sign-in").addEventListener("submit", async (event) => {
 
 // In the phone app, the way back to its first screen, where you choose which home to open.
 const inApp = navigator.userAgent.includes("BomaApp") && !document.querySelector(".demo");
-const otherHome = () => inApp && el("p", { class: "hint other-home" }, `This phone opens ${location.host}. `,
-  el("a", { href: "boma-app:home" }, "Open a different home"));
+const otherHome = () => (inApp ? el("p", { class: "hint other-home" }, `This phone opens ${location.host}. `,
+  el("a", { href: "boma-app:home" }, "Open a different home")) : "");
 if (inApp) $("sign-in").after(otherHome());
 
 // --- moving around ---------------------------------------------------
@@ -313,14 +313,22 @@ function height(floor) {
 }
 
 async function drawHouse() {
-  let devices, found;
+  get("connections").then((answer) => { state.connections = answer.connections; layHouse(); }).catch(() => {});
   try {
-    [{ devices }, { devices: found }] = await Promise.all([get("devices"),
+    const [{ devices }, { devices: found }] = await Promise.all([get("devices"),
       get("new-devices").catch(() => ({ devices: [] }))]); // not being able to look for new ones shouldn't hide the rest
+    state.house = { devices, found };
   } catch (error) {
+    state.house = null;
     return cannotShow("house")(error);
   }
-  if (!changed("house", [devices, found])) return;
+  layHouse();
+}
+
+function layHouse() {
+  if (!state.house || $("house").querySelector("select:focus, input:focus")) return; // don't take away what someone is using
+  const { devices, found } = state.house;
+  if (!changed("house", [devices, found, state.connections])) return;
   const floors = new Map();
   const loose = [];
   for (const d of devices) {
@@ -337,24 +345,32 @@ async function drawHouse() {
   const kept = $("house").scrollTop;
   $("house").replaceChildren(
     stacked.length ? drawing(inside, outside, devices)
-      : devices.length ? el("p", { class: "hint tip" }, "Give your devices rooms in Home Assistant and Boma will draw your home here.") : "",
+      : devices.length ? el("div", { class: "house-top" }, el("p", { class: "scene-line" }, howMany(devices)), connectButton()) : "",
+    devices.length && !stacked.length ? el("p", { class: "hint tip" },
+      "Give your devices rooms in Home Assistant and Boma will draw your home here.") : "",
     found.length ? el("section", { class: "room found" }, el("h3", {}, "Found nearby"), el("ul", {}, found.map((n) =>
       el("li", {}, el("div", {}, el("b", {}, n.name), el("span", {}, `${n.maker}, found by ${n.found_by}`)),
-        el("button", { onclick: press(() => post(`new-devices/${encodeURIComponent(n.id)}`)) }, "Add"))))) : "",
+        el("button", { "aria-label": `Add ${n.name}`, onclick: press(() => addFound(n)) }, "Add"))))) : "",
     ...stacked.flatMap(([, rooms]) => [...rooms].map(([name, things]) => room(name, things))),
     loose.length ? room(stacked.length ? "People and everything else" : "Devices", loose) : "",
     devices.length ? "" : el("div", { class: "empty" }, el("h2", {}, "No devices yet"),
-      el("p", {}, "Add your first device in Home Assistant, or from Found nearby when it shows up here.")),
+      el("p", {}, "Connect the systems you own and their devices will show up here."),
+      connectButton("primary")),
+    connected(state.connections),
     otherHome(),
   );
   $("house").scrollTop = kept;
 }
 
+const connectButton = (kind = "") => el("button", { class: kind, onclick: openSheet }, "Connect a system");
+const howMany = (devices) => {
+  const on = devices.filter(lit).length;
+  return on ? `${on} ${on === 1 ? "thing is" : "things are"} on` : "Everything is off";
+};
 const slug = (name) => `room-${name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-")}`;
 
 // The home itself: floors stacked under a roof, each room a window that glows when its lights are on.
 function drawing(inside, outside, devices) {
-  const on = devices.filter(lit).length;
   const windowFor = ([name, things]) => {
     const glows = things.some((d) => d.kind === "light" && d.state === "on");
     const count = things.filter(lit).length;
@@ -367,7 +383,7 @@ function drawing(inside, outside, devices) {
     }, el("span", { class: "glass", "aria-hidden": true }), el("b", {}, name), el("small", {}, words));
   };
   return el("div", { class: "scene" },
-    el("p", { class: "scene-line" }, on ? `${on} ${on === 1 ? "thing is" : "things are"} on` : "Everything is off"),
+    el("div", { class: "house-top" }, el("p", { class: "scene-line" }, howMany(devices)), connectButton()),
     el("div", { class: "building" }, el("div", { class: "roof", "aria-hidden": true }),
       inside.map(([floor, rooms]) => el("div", { class: "floor" }, floor ? el("h2", {}, floor) : null,
         el("div", { class: "panes" }, [...rooms].map(windowFor))))),
@@ -382,7 +398,10 @@ function room(name, things) {
 function about(d) {
   const x = d.details;
   const words = [d.state === "unavailable" ? "offline" : d.words];
-  if (d.kind === "sensor" && x.unit) words[0] += x.unit === "%" ? "%" : ` ${x.unit}`;
+  if (["sensor", "number", "input_number"].includes(d.kind) && x.unit && words[0] !== "offline") {
+    words[0] += x.unit === "%" ? "%" : ` ${x.unit}`;
+  }
+  if (d.kind === "weather" && x.temperature != null) words.push(`${x.temperature} ${x.unit ?? "°"}`);
   if (d.state === "on" && x.brightness_percent != null) words.push(`${x.brightness_percent}% bright`);
   if (d.kind === "climate" && x.current_temperature != null) words.push(`room is ${x.current_temperature}°`);
   if (d.kind === "climate" && d.state !== "off" && x.temperature != null) words.push(`set to ${x.temperature}°`);
@@ -397,8 +416,295 @@ function thing(d) {
   }, d.button.words);
   const pretend = d.pretend && el("button", { class: "pretend",
     onclick: press(() => post("pretend", { device_id: d.id, state: d.pretend.state })) }, `Pretend: ${d.pretend.words}`);
-  return el("li", { class: d.state === "unavailable" ? "offline" : lit(d) ? "lit" : "" },
-    el("div", {}, el("b", {}, d.name), el("span", {}, about(d))), button || pretend || null);
+  const online = d.state !== "unavailable";
+  const pick = online && picker(d);
+  return el("li", { class: online ? (lit(d) ? "lit" : "") : "offline" },
+    el("div", {}, el("b", {}, d.name), el("span", {}, about(d)), pick || null), button || pretend || null);
+}
+
+// Things with a list or a number to set, rather than one obvious button.
+function picker(d) {
+  const x = d.details, send = (body) => press(() => post(`devices/${encodeURIComponent(d.id)}`, body()));
+  const choices = d.kind === "media_player" ? (d.state !== "off" && x.sources) : x.options;
+  if (choices?.length) {
+    const now = d.kind === "media_player" ? x.source : d.state;
+    const list = el("select", { "aria-label": d.kind === "media_player" ? `What ${d.name} plays from` : d.name,
+      onchange: (event) => { list.blur(); send(() => ({ command: d.kind === "media_player" ? "choose_source" : "choose",
+        choice: list.value }))(event); } },
+      choices.includes(now) ? null : el("option", { value: "" }, "Choose"),
+      choices.map((c) => el("option", { value: c, selected: c === now }, c.replaceAll("_", " "))));
+    return list;
+  }
+  if (d.kind === "number" || d.kind === "input_number") {
+    const box = el("input", { type: "number", min: x.min, max: x.max, step: x.step ?? "any", value: d.state, "aria-label": d.name });
+    return el("form", { class: "set", onsubmit: (event) => {
+      event.preventDefault();
+      box.blur();
+      send(() => ({ command: "set_value", value: Number(box.value) }))({ currentTarget: event.submitter ?? box });
+    } }, box, el("button", {}, "Set"));
+  }
+  return null;
+}
+
+// --- connecting systems ------------------------------------------------
+// The server says what to ask, one step at a time. What someone types goes back to it and is never kept here.
+
+const sheet = $("sheet");
+const setup = { key: "", timer: null, asked: 0, drawn: "" };
+const at = (key) => `connecting/${encodeURIComponent(key)}`;
+
+function frame(title, ...inside) {
+  const top = el("div", { class: "sheet-top" }, el("h2", { id: "sheet-title", tabindex: "-1" }, title),
+    el("button", { onclick: closeSheet }, "Close"));
+  sheet.replaceChildren(top, el("div", { class: "sheet-body" }, inside));
+  if (!sheet.open) sheet.showModal();
+}
+
+function leaveStep() {
+  clearTimeout(setup.timer);
+  setup.asked += 1; // answers still on their way are for a step nobody is looking at
+  if (setup.key) post(`${at(setup.key)}/close`).catch(() => {});
+  setup.key = setup.drawn = "";
+}
+
+function closeSheet() {
+  leaveStep();
+  sheet.close();
+  sheet.replaceChildren();
+  refresh();
+}
+sheet.addEventListener("cancel", (event) => { event.preventDefault(); closeSheet(); });
+
+// Someone's own words can't be trusted as a page, so only links, bold and lists are understood, and all of it is text.
+function rich(text) {
+  const line = (words) => words.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s<>"')]+[^\s<>"').,;:!?])/).map((part) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    const address = link ? link[2] : part;
+    if (/^https?:\/\//.test(address)) return away(address, link ? link[1] : part);
+    if (link) return link[1];
+    if (/^\*\*.+\*\*$/.test(part)) return el("b", {}, part.slice(2, -2));
+    return /^`.+`$/.test(part) ? el("code", {}, part.slice(1, -1)) : part;
+  });
+  return (text || "").replace(/\s*```\w*\n([^`]+?)\n?```\s*/g, "\n\n`$1`\n\n").split(/\n{2,}/).filter((p) => p.trim()).map((block) => {
+    const lines = block.split("\n").filter((l) => l.trim());
+    if (lines.every((l) => /^\s*(?:[-*]|\d+[.)])\s/.test(l))) {
+      return el(/^\s*\d/.test(lines[0]) ? "ol" : "ul", {}, lines.map((l) => el("li", {}, line(l.replace(/^\s*(?:[-*]|\d+[.)])\s+/, "")))));
+    }
+    return el("p", {}, lines.flatMap((l, i) => (i ? [el("br"), ...line(l.replace(/^#+ /, ""))] : line(l.replace(/^#+ /, "")))));
+  });
+}
+const away = (address, words, props = {}) => el("a", { href: address, target: "_blank", rel: "noopener noreferrer", ...props }, words);
+
+let typing;
+function openSheet() {
+  leaveStep();
+  const results = el("div", { class: "found-systems", "aria-live": "polite" });
+  const box = el("input", { type: "search", id: "system-name", placeholder: "Such as Tapo, Hue or Zigbee", autocomplete: "off",
+    spellcheck: "false", enterkeyhint: "search", oninput: () => { clearTimeout(typing); typing = setTimeout(look, 250); } });
+  const look = async () => {
+    const mine = setup.asked += 1;
+    try {
+      const found = await get(`systems?q=${encodeURIComponent(box.value.trim())}`);
+      if (mine === setup.asked) results.replaceChildren(...drawSystems(found, box.value.trim()));
+    } catch (error) {
+      if (mine === setup.asked) results.replaceChildren(el("p", { class: "problem" }, error.message));
+    }
+  };
+  frame("Connect a system", el("form", { onsubmit: (event) => { event.preventDefault(); clearTimeout(typing); look(); } },
+    el("label", { for: "system-name" }, "Brand or system"), box), results);
+  results.append(el("p", { class: "hint" }, "Getting the list."));
+  if (wide.matches) box.focus();
+  look();
+}
+
+function drawSystems({ systems, note, more, total }, words) {
+  return [
+    note && el("p", { class: "aside" }, note),
+    !words && el("h3", {}, "Popular"),
+    el("ul", {}, systems.map((s) => el("li", {}, el("button", { onclick: () => connect(s) },
+      el("b", {}, s.name),
+      el("span", {}, [s.maker, s.pairs ? "Connected. Press to add a device" : s.connected ? "Connected. Press to add another"
+        : s.here ? "" : "Set up by editing a file"].filter(Boolean).join(". ")))))),
+    more ? el("p", { class: "hint" }, `And ${more} more. Type a little more of the name.`) : null,
+    words ? null : el("p", { class: "hint" }, `Boma can connect ${total.toLocaleString()} brands and systems. Type a name to find yours.`),
+  ].filter(Boolean);
+}
+
+const connect = (system) => goOn(system.name, () => post(`systems/${encodeURIComponent(system.id)}`), true);
+
+async function addFound(found) {
+  const report = await post(`new-devices/${encodeURIComponent(found.id)}`);
+  if (report.status === "more") goOn(found.name, () => get(at(report.key)), true);
+  return report;
+}
+
+// Ask for the next step and draw it. `fresh` shows that something is happening before the first answer.
+async function goOn(name, ask, fresh = false) {
+  clearTimeout(setup.timer);
+  const mine = setup.asked += 1;
+  if (fresh) frame(name, waiting("Getting this ready."));
+  try {
+    const page = await ask();
+    if (mine === setup.asked) drawStep(page);
+    else if (page.key && page.key !== setup.key) post(`${at(page.key)}/close`).catch(() => {}); // closed meanwhile
+  } catch (error) {
+    if (mine !== setup.asked) return;
+    setup.key = "";
+    frame(name, el("p", { class: "problem", role: "alert" }, error.message),
+      el("div", { class: "row" }, el("button", { onclick: openSheet }, "Back to the list")));
+  }
+}
+
+const waiting = (...words) => el("div", { class: "thinking waiting" }, el("div", {}, words), el("i"), el("i"), el("i"));
+const again = (name, seconds) => {
+  const { key } = setup, mine = setup.asked;
+  setup.timer = setTimeout(() => { if (mine === setup.asked) goOn(name, () => get(at(key))); }, seconds * 1000);
+};
+
+function drawStep(page) {
+  const name = page.system || $("sheet-title")?.textContent || "";
+  setup.key = page.key;
+  const same = JSON.stringify(page) === setup.drawn;
+  setup.drawn = JSON.stringify(page);
+  if (page.type === "wait") again(name, 2);
+  if (page.type === "open" || page.type === "pair") again(name, 3);
+  if (same && page.type !== "form") return;
+  const title = page.title || name;
+  const links = page.links?.length ? el("p", { class: "links" }, page.links.map((l) => away(l.url, l.label))) : null;
+  const next = (body) => goOn(name, () => post(at(page.key), body));
+  if (page.type === "form") return drawForm(page, title, links, next);
+  if (page.type === "menu") {
+    frame(title, rich(page.text), el("ul", { class: "found-systems" }, page.options.map((o) => el("li", {},
+      el("button", { onclick: () => next({ answers: { choice: o.value } }) }, el("b", {}, o.label))))));
+  } else if (page.type === "open") {
+    frame(title, rich(page.text), el("div", { class: "row" }, away(page.url, `Open the ${name} page`, { class: "button primary" }),
+      el("button", { onclick: () => next({ again: true }) }, "I’ve finished there")));
+  } else if (page.type === "wait") {
+    frame(title, waiting(rich(page.text)));
+  } else if (page.type === "pair") {
+    frame(title, rich(page.text),
+      page.found.length ? el("ul", { class: "joined" }, page.found.map((f) => el("li", {}, `${f} has joined`))) : null,
+      page.seconds ? waiting(`Listening for ${page.seconds} more seconds`) : el("p", {}, page.found.length ? "Finished listening."
+        : "Nothing joined. Reset the device, bring it closer and try again."),
+      el("div", { class: "row" }, el("button", { onclick: closeSheet }, "Done")));
+  } else {
+    setup.key = "";
+    const done = page.type === "done";
+    frame(done ? `${title} is connected` : title, done ? el("p", {}, "Its devices show up on the House tab in a moment. Give them "
+      + "rooms in Home Assistant and Boma will draw them in your home.") : rich(page.text), links,
+      el("div", { class: "row" }, done ? el("button", { class: "primary", onclick: closeSheet }, "Done") : null,
+        el("button", { onclick: openSheet }, done ? "Connect another" : "Back to the list")));
+    if (done) refresh();
+  }
+  $("sheet-title").focus();
+}
+
+function drawForm(page, title, links, next) {
+  const readers = new Map(), groups = new Map();
+  for (const f of page.fields) {
+    const [node, read] = question(f, page.errors[f.id]);
+    readers.set(f.id, read);
+    if (!groups.has(f.group)) groups.set(f.group, []);
+    groups.get(f.group).push([node, page.errors[f.id] || (f.required && f.value === undefined)]);
+  }
+  const go = el("button", { class: "primary" }, page.last || !page.fields.length ? "Connect" : "Continue");
+  frame(title, rich(page.text), links,
+    page.errors[""] ? el("p", { class: "problem", role: "alert" }, page.errors[""]) : null,
+    el("form", { class: "questions", novalidate: true, onsubmit: async (event) => {
+      event.preventDefault();
+      go.disabled = true;
+      go.textContent = "Checking";
+      const answers = {};
+      for (const [id, read] of readers) answers[id] = await read();
+      next({ answers });
+    } },
+    [...groups].map(([group, nodes]) => (group ? el("details", { open: nodes.some(([, needed]) => needed) },
+      el("summary", {}, group), nodes.map(([node]) => node)) : nodes.map(([node]) => node))), go));
+  (sheet.querySelector("[aria-invalid=true]") ?? $("sheet-title")).focus();
+}
+
+const NAMES = (kind) => { try { return new Intl.DisplayNames(undefined, { type: kind }); } catch { return { of: (code) => code }; } };
+
+// One question as [what to show, how to read the answer].
+function question(f, wrong) {
+  const id = `q-${f.id}`, notes = [f.help && `${id}-help`, wrong && `${id}-wrong`].filter(Boolean).join(" ");
+  const common = { id, "aria-describedby": notes || null, "aria-invalid": wrong ? "true" : null, required: f.required };
+  const label = (words = f.label) => el("label", { for: id }, words, f.required ? null : el("small", {}, " (optional)"));
+  const after = [f.help ? el("div", { class: "hint", id: `${id}-help` }, rich(f.help)) : null,
+    wrong ? el("p", { class: "problem", id: `${id}-wrong` }, wrong) : null];
+  const plain = (props) => el("input", { ...common, value: f.value ?? "", autocapitalize: "none", autocomplete: "off", spellcheck: "false", ...props });
+  const wrap = (...inside) => el("div", { class: "question" }, inside, after);
+
+  if (f.kind === "yesno") {
+    const box = el("input", { ...common, required: null, type: "checkbox", checked: f.value === true });
+    return [wrap(el("label", { class: "tick" }, box, f.label)), () => box.checked];
+  }
+  if (f.kind === "choice") {
+    const names = f.names && NAMES(f.names);
+    const options = f.options.map((o) => ({ ...o, label: names ? names.of(o.label) ?? o.label : o.label }));
+    if (names) options.sort((a, b) => a.label.localeCompare(b.label));
+    const list = el("select", common, f.value ? null : el("option", { value: "" }, "Choose"),
+      options.map((o) => el("option", { value: o.value, selected: o.value === f.value }, o.label)));
+    return [wrap(label(), list, options.length ? null : el("p", { class: "hint" }, "There is nothing to choose from yet.")), () => list.value];
+  }
+  if (f.kind === "choices") {
+    const boxes = f.options.map((o) => el("input", { type: "checkbox", value: o.value, checked: f.value?.includes(o.value) }));
+    return [el("fieldset", { class: "question" }, el("legend", {}, f.label), el("div", { class: "ticks" },
+      boxes.map((box, i) => el("label", { class: "tick" }, box, f.options[i].label))), after),
+    () => boxes.filter((b) => b.checked).map((b) => b.value)];
+  }
+  if (f.kind === "qr") {
+    return [el("div", { class: "question" }, el("img", { class: "qr", src: f.picture, width: 240, height: 240, alt: "Code to scan" }),
+      el("p", { class: "hint" }, "Scan this with the maker’s app. If that app is on this phone, take a screenshot and open it from the app’s scanner.")), () => null];
+  }
+  if (f.kind === "file") {
+    const box = el("input", { ...common, type: "file", accept: f.accept });
+    return [wrap(label(), box), async () => {
+      if (!box.files[0]) return null;
+      const bytes = new Uint8Array(await box.files[0].arrayBuffer());
+      let text = "";
+      for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768));
+      return { name: box.files[0].name, data: btoa(text) };
+    }];
+  }
+  if (f.kind === "secret") {
+    const box = plain({ type: "password", autocomplete: "new-password" });
+    const show = el("button", { type: "button", "aria-pressed": "false", onclick: () => {
+      box.type = box.type === "password" ? "text" : "password";
+      show.setAttribute("aria-pressed", box.type === "text");
+    } }, "Show");
+    return [wrap(label(), el("div", { class: "field" }, box, show)), () => box.value];
+  }
+  if (f.kind === "long" || f.kind === "lines") {
+    const box = el("textarea", { ...common, rows: 3, spellcheck: "false" }, f.value ?? "");
+    return [wrap(label(), box, f.kind === "lines" ? el("p", { class: "hint" }, "One on each line") : null), () => box.value];
+  }
+  const kinds = { number: { type: "number", step: "any", inputmode: "decimal" }, date: { type: "date" }, time: { type: "time" },
+    "datetime-local": { type: "datetime-local" } };
+  const box = plain({ type: "text", placeholder: f.example && `Such as ${f.example}`, list: f.suggestions && `${id}-list`, ...kinds[f.kind] });
+  return [wrap(label(f.unit ? `${f.label} (${f.unit})` : f.label), box,
+    f.suggestions ? el("datalist", { id: `${id}-list` }, f.suggestions.map((s) => el("option", { value: s }))) : null), () => box.value];
+}
+
+// What is connected, on the House tab. Closed unless something needs a person.
+function connected(rows) {
+  if (!rows.length) return "";
+  const wrong = rows.filter((r) => !r.ok).length;
+  const was = $("house").querySelector(".connections");
+  return el("details", { class: "room connections", open: was ? was.open || (wrong > 0 && !was.dataset.wrong) : wrong > 0, "data-wrong": wrong > 0 },
+    el("summary", {}, el("h3", {}, wrong ? `Connected systems: ${wrong} ${wrong === 1 ? "needs" : "need"} a look` : `Connected systems (${rows.length})`)),
+    el("ul", {}, rows.map((r) => {
+      const name = r.title || r.name, button = (words, work, props = {}) => el("button", { ...props, "aria-label": `${words}: ${name}`, onclick: work }, words);
+      const send = (what) => press(() => post(`connections/${encodeURIComponent(r.id)}`, { do: what }));
+      const remove = button("Disconnect", () => { remove.replaceWith(button("Yes, disconnect", send("disconnect"), { class: "danger" })); });
+      return el("li", { class: r.ok ? "lit" : "offline" },
+        el("div", {}, el("b", {}, name), el("span", {}, r.title && r.title !== r.name ? `${r.name}. ${r.words}` : r.words),
+          el("div", { class: "row" },
+            r.sign_in ? button("Sign in again", () => goOn(name, () => get(at(r.sign_in)), true), { class: "primary" })
+              : r.pairs ? button("Add a device", () => connect({ id: r.system, name: r.name }))
+                : r.ok ? null : button("Try again", send("retry")),
+            remove)));
+    })));
 }
 
 // --- rules and log ---------------------------------------------------

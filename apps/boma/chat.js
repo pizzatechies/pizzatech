@@ -2,7 +2,7 @@
 // It must account for every word it is given. If any are left over it does nothing and says so, because acting on
 // half a sentence ("turn off the TV in an hour") would be worse than not acting.
 
-import { AI, check, COLOR_NAMES, COMMANDS, stateWords } from "./house.js";
+import { AI, check, COLOR_NAMES, COMMANDS, search, stateWords, UNKNOWN_SYSTEM } from "./house.js";
 
 const PLACES = {
   downstairs: ["floor", "Downstairs"], upstairs: ["floor", "Upstairs"], outside: ["floor", "Outside"],
@@ -345,6 +345,12 @@ function question(said, boma) {
     const found = [...boma.house.found.values()].map((f) => f.new);
     return found.length ? `Yes: ${list(found.map((n) => `${/^[aeiou]/i.test(n.name) ? "an" : "a"} ${n.name.toLowerCase()}`))}. Say “Add the ${found[0].name.toLowerCase()}” to add it.`
       : "No new devices are nearby.";
+  }
+  if ((m = said.match(/^(?:add|connect|pair|link|set up)(?: to)? (?!.*\brule\b)(?:(?:the|a|an|my|our) )*(.+)$/))
+      && ![...boma.house.found.values()].some((f) => f.new.name.toLowerCase() === m[1])) {
+    const { systems, note } = search(m[1]);
+    if (note && note !== UNKNOWN_SYSTEM) return `${note} Those are on the House tab, under Connect a system.`;
+    if (!note) return `To connect ${systems[0].name}, open the House tab and press Connect a system. It's in that list.`;
   }
   if (/^(?:what|which|list|show(?: me)?)(?: are)?(?: all)?(?: the| my)? rules(?: do i have| are there)?$/.test(said)) {
     return rules.length ? `You have ${rules.length === 1 ? "one rule" : `${rules.length} rules`}: ${list(rules.map((r) => `“${r.name}”`))}.`

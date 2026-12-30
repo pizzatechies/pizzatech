@@ -4,7 +4,7 @@
 
 import DATA from "./data.js";
 
-export const { COMMANDS, AI_OFF, COLOR_NAMES } = DATA;
+export const { COMMANDS, AI_OFF, COLOR_NAMES, UNKNOWN_SYSTEM } = DATA;
 export const AI = "Boma AI";
 const DEVICE_TTL = 5 * 60;
 const OTHER_TTL = 24 * 3600;
@@ -82,6 +82,16 @@ function impossible(device, action, command) {
     return `${device.name} has no '${action.mode}' mode. It has: ${x.modes.join(", ")}.`;
   }
   if (action.mode && !/^[a-z0-9_]{1,40}$/.test(action.mode)) return `${device.name} doesn't have that mode.`;
+  if (has(action.choice)) {
+    const choices = x[device.kind === "media_player" ? "sources" : "options"] ?? [];
+    if (!choices.length) return `${device.name} has nothing to choose from right now.`;
+    if (!choices.includes(action.choice)) return `${device.name} has no '${action.choice}'. It has: ${choices.slice(0, 30).join(", ")}.`;
+  }
+  if (has(action.value)) {
+    if (!has(x.min) || !has(x.max)) return `${device.name} doesn't say which numbers it takes.`;
+    if (!(action.value >= x.min && action.value <= x.max)) return `${device.name} only takes ${g(x.min)} to ${g(x.max)}.`;
+  }
+  if (has(action.button) && !/^[A-Za-z0-9_ .+:/-]{1,60}$/.test(action.button)) return `${device.name} doesn't have that button.`;
   return "";
 }
 
@@ -109,6 +119,9 @@ export function describe(device, action) {
   const { words } = COMMANDS[device.kind][action.command], name = label(device);
   if (action.command === "set_mode") return `${words} ${name} to ${action.mode}`;
   if (action.command === "return_to_base" || action.command === "dock") return `Send ${name} home`;
+  if (has(action.choice)) return `${words} ${name} to ${action.choice.replaceAll("_", " ")}`;
+  if (has(action.value)) return `${words} ${name} to ${g(action.value)} ${device.details.unit || ""}`.trim();
+  if (has(action.button)) return `${words} ${action.button.replaceAll("_", " ")} on ${name}`;
   const amounts = [];
   if (has(action.temperature)) amounts.push(`${g(action.temperature)}°`);
   if (has(action.position_percent)) amounts.push(`${g(action.position_percent)}% open`);
@@ -144,6 +157,7 @@ export function stateWords(device, state) {
   }
   if (device.kind === "person") return { home: "at home", not_home: "away" }[state] ?? `at ${state}`;
   if (device.kind === "sun") return { above_horizon: "daytime", below_horizon: "night" }[state] ?? state;
+  if (device.kind === "weather") return { partlycloudy: "partly cloudy" }[state] ?? state.replaceAll("-", " ");
   return state.replaceAll("_", " ");
 }
 
@@ -294,6 +308,9 @@ class PracticeHouse {
         state = position ? "open" : "closed";
       }
     }
+    if (has(action.choice) && device.kind === "media_player") details.source = action.choice;
+    else if (has(action.choice)) state = action.choice;
+    if (has(action.value)) state = g(action.value);
     this.change({ ...current, state, details });
   }
 
@@ -410,6 +427,78 @@ class PracticeHouse {
   }
 }
 
+// --- connect.py ------------------------------------------------------
+
+const simple = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const order = (a, b) => { for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; };
+const systemById = new Map(DATA.SYSTEMS.map((s) => [s.id, s]));
+const pick = (ids) => ids.map((id) => systemById.get(id)).filter(Boolean);
+
+function matches(wanted) {
+  if (!wanted) return [null, []];
+  let scored = [];
+  for (const s of DATA.SYSTEMS) {
+    const name = simple(s.name), rest = ` ${simple(`${s.maker} ${s.id}`)} ${DATA.ALSO_CALLED[s.id] ?? ""}`;
+    const score = name === wanted ? 0 : name.startsWith(wanted) ? 1 : ` ${name}`.includes(` ${wanted}`) ? 2
+      : rest.includes(` ${wanted}`) ? 3
+        : wanted.length > 2 && name.replaceAll(" ", "").includes(wanted.replaceAll(" ", "")) ? 4 : null;
+    const popular = DATA.POPULAR.indexOf(s.id);
+    if (score !== null) scored.push([score, popular < 0 ? 999 : popular, s.name.toLowerCase(), s.id]);
+  }
+  if (scored.some(([score]) => score < 4)) scored = scored.filter(([score]) => score < 4);
+  const found = pick(scored.sort(order).map((s) => s[3]));
+  const known = DATA.SYSTEM_NOTES.find(([pattern]) => new RegExp(`\\b(?:${pattern})\\b`).test(wanted));
+  if (!known) return [null, found];
+  const first = pick(known[2]);
+  return [known[1], [...first, ...found.filter((s) => !first.includes(s))]];
+}
+
+export function search(words) {
+  const typed = simple(words);
+  let note = null, found = pick(DATA.POPULAR);
+  if (typed) {
+    [note, found] = matches(typed);
+    if (!found.length) [note, found] = matches(typed.split(" ").filter((w) => !DATA.EVERYDAY.includes(w)).join(" "));
+    if (!found.length) [note, found] = [DATA.UNKNOWN_SYSTEM, pick(DATA.BY_STANDARD)];
+  }
+  return { note, total: DATA.SYSTEMS.length, more: Math.max(0, found.length - DATA.SYSTEMS_SHOWN), practice: true,
+    systems: found.slice(0, DATA.SYSTEMS_SHOWN).map((s) => ({ ...s, connected: false, pairs: false })) };
+}
+
+class Connector {
+  constructor(house) { Object.assign(this, { house, connected: new Map() }); }
+
+  rows() {
+    return [...this.connected.values()].map((s) => ({ id: s.id, name: s.name, title: "", words: "Pretend connection", ok: true,
+      sign_in: null, pairs: false, system: s.id }));
+  }
+
+  connect(id) {
+    const s = systemById.get(id);
+    if (!s) throw new HouseError("Boma doesn't know that system.");
+    if (!s.here) {
+      return { key: "", type: "stop", system: s.name, title: s.name, text: DATA.BY_FILE,
+        links: [{ label: "Read the guide", url: `${DATA.GUIDES}${s.via}/` }] };
+    }
+    return { key: `practice:${id}`, type: "form", system: s.name, title: `Connect ${s.name}`, text: DATA.PRETEND_CONNECT,
+      fields: [], errors: {}, last: true };
+  }
+
+  finish(id) {
+    const s = systemById.get(id);
+    if (!s?.here) throw new HouseError("That set-up was closed. Please start it again.");
+    this.connected.set(id, s);
+    const lamp = `light.${id.replaceAll("+", "_")}`;
+    this.house.devices.set(lamp, { id: lamp, name: `${s.name} lamp`, kind: "light", state: "off", room: null, floor: null,
+      device_class: null, details: { can: ["brightness"], brightness_percent: 100 } });
+    return { key: "", type: "done", system: s.name, title: s.name, text: "" };
+  }
+
+  disconnect(id) {
+    if (this.connected.delete(id)) this.house.devices.delete(`light.${id.replaceAll("+", "_")}`);
+  }
+}
+
 // --- steward.py and store.py ------------------------------------------
 
 const report = (what, status, detail = "", approval_id = null) => ({ what, status, detail, approval_id });
@@ -418,6 +507,7 @@ const trimDot = (words) => words.replace(/\.+$/, "");
 export class Boma {
   constructor() {
     this.house = new PracticeHouse();
+    this.connector = new Connector(this.house);
     this.aiEnabled = true;
     this.logged = [];
     this.chat = [];
@@ -581,7 +671,8 @@ const shown = ({ payload, same, ...rest }) => rest;
 
 // The same addresses as boma/app.py. Returns [status, body].
 export function handle(boma, method, path, body) {
-  const { house } = boma, [what, id] = path.split("/").map(decodeURIComponent);
+  const { house, connector } = boma, [place, query] = path.split("?");
+  const [what, id, more] = place.split("/").map(decodeURIComponent);
   try {
     if (method === "GET") {
       switch (what) {
@@ -589,6 +680,9 @@ export function handle(boma, method, path, body) {
         case "devices": return [200, { devices: [...house.devices.values()].map((d) => boma.forPage(d)) }];
         case "new-devices": return [200, { devices: [...house.found.values()].map((f) => f.new) }];
         case "rules": return [200, { rules: house.savedRules() }];
+        case "systems": return [200, search(new URLSearchParams(query).get("q") ?? "")];
+        case "connecting": return [200, connector.connect(id.replace("practice:", ""))];
+        case "connections": return [200, { connections: connector.rows() }];
         case "log": return [200, { entries: boma.logged.slice(0, 200) }];
         case "overview": return [200, {
           house: { name: "Practice house", practice: true, note: DATA.NOTE, examples: DATA.EXAMPLES },
@@ -612,6 +706,19 @@ export function handle(boma, method, path, body) {
           const found = house.found.get(id);
           if (!found) throw new HouseError("That device is no longer nearby.");
           return [200, boma.byHand(`Add ${found.new.name}`, () => house.addDevice(id))];
+        }
+        case "systems": return [200, connector.connect(id)];
+        case "connecting": {
+          if (more === "close") return [200, { ok: true }];
+          const page = connector.finish(id.replace("practice:", ""));
+          boma.log("You", `Connect ${page.system}`, "Done");
+          return [200, page];
+        }
+        case "connections": {
+          const row = connector.rows().find((r) => r.id === id);
+          if (!row) throw new HouseError("That system is no longer connected.");
+          if (body.do === "retry") return [200, boma.byHand(`Try ${row.name} again`, () => {})];
+          return [200, boma.byHand(`Disconnect ${row.name}`, () => connector.disconnect(id))];
         }
         case "rules": {
           const rule = boma.findRule(id);
