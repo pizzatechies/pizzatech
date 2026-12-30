@@ -1,0 +1,28 @@
+{
+  "name": "Boma demo",
+  "short_name": "Boma demo",
+  "description": "Try Boma, the AI that looks after your home, in a practice house that runs in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121a3a",
+  "theme_color": "#121a3a",
+  "icons": [
+    {
+      "src": "icons/boma-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/boma-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/boma-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "scope": "./"
+}

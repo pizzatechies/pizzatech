@@ -165,4 +165,12 @@
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/ojo-sentinels-branches-desktop.jpg</image:loc></image:image>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/ojo-sentinels-expiry-phone.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://pizzatechnologies.dpdns.org/apps/app/boma/</loc>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-desktop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/boma-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/icons/boma.png</image:loc></image:image>
+  </url>
 </urlset>

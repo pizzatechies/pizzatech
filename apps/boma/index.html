@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boma demo: a smart home AI to try in your browser</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <link rel="canonical" href="https://pizzatechnologies.dpdns.org/apps/app/boma/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pizzatechnologies.dpdns.org/apps/boma/">
+  <meta property="og:title" content="Boma, the AI that looks after your home">
+  <meta property="og:description" content="Try Boma, the AI that looks after your home, in a practice house that runs in your browser.">
+  <meta property="og:image" content="https://pizzatechnologies.dpdns.org/apps/boma/icons/boma-512.png">
+  <meta name="description" content="Try Boma, the AI that looks after your home, in a practice house that runs in your browser.">
+  <meta name="theme-color" content="#121a3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Boma">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="door" class="door" hidden>
+    <img class="door-icon" src="icons/boma-512.png" width="180" height="180" alt="" loading="lazy">
+    <h1>Boma</h1>
+    <p class="door-line">The AI that looks after your home</p>
+    <form id="sign-in">
+      <label for="password">Home password</label>
+      <div class="field">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary">Sign in</button>
+      </div>
+      <p id="sign-in-problem" class="problem" role="alert"></p>
+      <p class="hint">Boma printed this password when it started, unless you chose your own.</p>
+    </form>
+    <a class="powered" href="https://pizzatechnologies.dpdns.org" target="_blank" rel="noopener">
+      <img src="icons/pizza-technologies.png" width="28" height="28" alt="">
+      <span>Powered by <b>Pizza Technologies</b></span>
+    </a>
+  </main>
+
+  <div id="home" class="home" hidden>
+    <header class="top">
+      <img class="top-icon" src="icons/boma-192.png" width="44" height="44" alt="">
+      <div class="top-name">
+        <h1>Boma</h1>
+        <a class="powered" href="https://pizzatechnologies.dpdns.org" target="_blank" rel="noopener">
+          <span>Powered by <b>Pizza Technologies</b></span>
+        </a>
+      </div>
+      <button id="ai" class="switch" role="switch" aria-checked="true"><span class="switch-words">AI on</span><i></i></button>
+    </header>
+
+    <p id="lost" class="lost" role="status" hidden>Can’t reach Boma. Check that this device is on your home Wi-Fi.</p>
+
+    <p class="demo">Nothing here is real. <a href="../app/boma/">Get Boma for your home</a></p>
+
+    <section id="asks" class="asks" aria-label="Waiting for your OK" aria-live="polite"></section>
+
+    <section id="chat" class="view chat" aria-label="Chat">
+      <div id="talk" class="talk" role="log" aria-live="polite" tabindex="0"></div>
+      <form id="say" class="say">
+        <label class="unseen" for="words">Message to Boma</label>
+        <textarea id="words" rows="1" maxlength="4000" placeholder="Tell Boma what to do" enterkeyhint="send"></textarea>
+        <button class="primary" id="send">Send</button>
+      </form>
+    </section>
+
+    <section id="house" class="view side" aria-label="House"></section>
+    <section id="rules" class="view side" aria-label="Rules"></section>
+    <section id="log" class="view side" aria-label="Log"></section>
+
+    <nav id="tabs" class="tabs" aria-label="Sections">
+      <button data-view="chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat</button>
+      <button data-view="house">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-4a2 2 0 0 1 4 0v4"/></svg>House</button>
+      <button data-view="rules">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg>Rules</button>
+      <button data-view="log">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Log</button>
+    </nav>
+  </div>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+  <noscript><p class="lost">Boma’s page needs JavaScript.</p></noscript>
+</body>
+</html>

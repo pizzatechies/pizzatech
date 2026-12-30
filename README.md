@@ -28,6 +28,8 @@ All animation pauses when it's offscreen. `prefers-reduced-motion` is respected.
 
 [`apps/`](apps/) is the **App Store** at <https://pizzatechnologies.dpdns.org/apps/>: every app, platform and system we've built or are building, with search, filters and a page for each app. It's linked from the main menu, the portfolio and the footer. To add or update an app, edit [`apps/data/apps.json`](apps/data/apps.json), then run `node apps/scripts/build-pages.mjs`; see [`apps/README.md`](apps/README.md).
 
+[`apps/boma/`](apps/boma/) is the live demo of **Boma**, our smart home AI. It runs in the visitor's browser and needs no server. It is built from the [`automation`](https://github.com/pizzatechies/automation) repository, so don't edit it here: change it there, then run `python scripts/build_demo.py ../pizzatech/apps/boma`.
+
 ## Hosting store
 
 [`hosting/`](hosting/) is **Pizza Hosting** at <https://pizzatechnologies.dpdns.org/hosting/>: seven shared-hosting tiers named after pizzas (Margherita to The Works), domain registration and transfer with a live availability check, add-ons, and a cart and checkout. There is no payment on the site: the checkout sends the order to us on WhatsApp or by email, and we reply with an invoice.

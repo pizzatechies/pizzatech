@@ -651,6 +651,73 @@
         { "src": "assets/img/shots/ojo-sentinels-expiry-phone.jpg", "alt": "Stock about to expire, with what to do about it, on a phone", "kind": "phone" }
       ],
       "cta": { "label": "Ask about Ojo Sentinels", "message": "Hello Pizza Technologies, I'd like Ojo Sentinels for my shop." }
+    },
+    {
+      "id": "boma",
+      "name": "Boma",
+      "tagline": "The AI that looks after your home. Tell it what you want and it does it.",
+      "category": "systems",
+      "kind": "Smart home · AI",
+      "status": "live",
+      "statusNote": "Try it in your browser",
+      "accent": "#c8643a",
+      "icon": "assets/img/icons/boma.png",
+      "description": "Boma is Swahili for homestead: the house and everything in it. Tell it what you want from your phone, and it runs your lights, heating, curtains, locks, TVs and robot vacuum. It runs on a small computer in your own home and works through Home Assistant, which supports most Wi-Fi, Bluetooth, Zigbee, Z-Wave and Matter brands. The live demo is a practice house in your browser, so nothing you press touches a real device.",
+      "features": [
+        "Ask in your own words, such as “turn everything off downstairs”. At home, Boma uses Claude to understand you",
+        "Set up rules by describing them: “when Amina gets home after dark, turn on the hall light”",
+        "Asks for your OK before it unlocks a door, opens the garage or turns on something hot",
+        "Risky steps can never go in a rule that runs by itself",
+        "Saved rules keep running when the internet is down",
+        "Finds new Bluetooth and Wi-Fi devices nearby and adds them when you say so",
+        "A log of everything it did, and a switch that turns the AI off"
+      ],
+      "tags": [
+        "Smart home",
+        "AI",
+        "Bluetooth",
+        "Automation"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "links": [
+        {
+          "label": "Open the live demo",
+          "url": "boma/",
+          "short": "Demo"
+        },
+        {
+          "label": "Set it up at home",
+          "url": "https://github.com/pizzatechies/automation#connect-your-real-home"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/img/shots/boma-desktop.jpg",
+          "alt": "Boma on a computer: the chat beside a drawing of the house, with a rule waiting for approval",
+          "kind": "desktop"
+        },
+        {
+          "src": "assets/img/shots/boma-1.jpg",
+          "alt": "Boma asking for an OK before it unlocks the front door",
+          "kind": "phone"
+        },
+        {
+          "src": "assets/img/shots/boma-2.jpg",
+          "alt": "The house, with windows that glow where lights are on",
+          "kind": "phone"
+        },
+        {
+          "src": "assets/img/shots/boma-3.jpg",
+          "alt": "A saved rule in plain words",
+          "kind": "phone"
+        }
+      ],
+      "cta": {
+        "label": "Get Boma for your home",
+        "message": "Hello Pizza Technologies, I tried Boma on your App Store and I'd like it in my home."
+      }
     }
   ]
 }
