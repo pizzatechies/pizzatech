@@ -625,14 +625,32 @@
       "tagline": "Store management with high-level security built in.",
       "category": "systems",
       "kind": "Retail · Security",
-      "status": "coming",
+      "status": "live",
       "accent": "#b8862f",
-      "description": "Store management with high-level security built in. Run your shop with eyes on everything.",
+      "description": "Ojo Sentinels watches your tills, stock and shop floor, and tells you, the owner, when something doesn't add up. Cash short at closing, one cashier giving most of the refunds, a stock count that doesn't match: you see it on your phone, wherever you are. It works on its own or connected to Pizza POS, on three monthly plans.",
       "features": [
-        "Store management",
-        "High-level security built in"
+        "Checks cash, refunds, discounts and prices at every till",
+        "Compares storekeepers' counts with what was delivered and sold",
+        "Uses the cameras you already have to spot intruders, people in restricted areas and weapons",
+        "Serious alerts go straight to the owner, and managers can't close them",
+        "Connects to Pizza POS, so sales, refunds and cash-ups arrive by themselves",
+        "Standard plan: up to 5 shops side by side, M-Pesa payments matched to sales, expiry warnings, delivery tracking and tax reminders",
+        "Premium plan: any number of shops, face-checked sign-ins, and power, internet and equipment monitoring"
       ],
-      "tags": ["Store management", "High security", "Retail"]
+      "tags": ["Store management", "High security", "Retail", "Loss prevention", "M-Pesa", "Pizza POS"],
+      "platforms": ["Web", "Android", "Windows"],
+      "links": [
+        { "label": "Try the live demo", "url": "https://ojosentinels.dpdns.org/demo/", "short": "Demo" },
+        { "label": "Plans and prices", "url": "https://ojosentinels.dpdns.org/#pricing" },
+        { "label": "Get the app", "url": "https://ojosentinels.dpdns.org/apps" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/ojo-sentinels-desktop.jpg", "alt": "The owner's screen in the Ojo Sentinels demo, with four stores on a map and the latest alerts", "kind": "desktop" },
+        { "src": "assets/img/shots/ojo-sentinels-phone.jpg", "alt": "Ojo Sentinels alerts on a phone: an M-Pesa payment with no matching sale, and a product the store doesn't stock", "kind": "phone" },
+        { "src": "assets/img/shots/ojo-sentinels-branches-desktop.jpg", "alt": "Four branches side by side, with the one that needs attention first", "kind": "desktop" },
+        { "src": "assets/img/shots/ojo-sentinels-expiry-phone.jpg", "alt": "Stock about to expire, with what to do about it, on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Ask about Ojo Sentinels", "message": "Hello Pizza Technologies, I'd like Ojo Sentinels for my shop." }
     }
   ]
 }
