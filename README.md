@@ -55,7 +55,7 @@ Dedicated servers are sold by quote. The parts on offer are the `dedicated` sect
 
 Plan prices, setup fees, limits and features are in the `pos` section of [`hosting/assets/catalog.js`](hosting/assets/catalog.js).
 
-The app itself is in the `POS` repository. The pictures in `pos/img/` are screenshots of it with sample products; `phone-ojo.webp` is [Ojo Sentinels](https://ojosentinels.dpdns.org) on its Basic plan, showing alerts raised by sample sales in the connected app. What each Ojo Sentinels plan includes, in the `#ojo` section and the Help answers, has to match its own pricing page. When the app gains something the page says it can't do (live eTIMS receipts, its own reports from home, stock across locations, tables and kitchen orders), update the Help answers in `pos/index.html`.
+The app itself is in the `POS` repository. The pictures in `pos/img/` are screenshots of it with sample products; `phone-ojo.webp` is [Ojo Sentinels](https://ojosentinels.dpdns.org) on its Basic plan, showing alerts raised by sample sales in the connected app. The page calls the connection the "Sentinels extension". What each Ojo Sentinels plan includes, in the `#ojo` section and the Help answers, has to match its own pricing page. When the app gains something the page says it can't do (live eTIMS receipts, its own reports from home, stock across locations, tables and kitchen orders), update the Help answers in `pos/index.html`.
 
 ## Website design
 
