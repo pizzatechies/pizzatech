@@ -3,6 +3,8 @@
    ========================================================= */
 .pos-hero-cta { justify-content: flex-start; }
 .pos-hero .h-title { font-size: clamp(2.4rem, 5vw, 4.3rem); }
+/* The widest words ran off the smallest phones. */
+@media (max-width: 339px) { .pos-page .h-title, .pos-page .sec-title { font-size: 1.95rem; } }
 
 /* ---------- the till ---------- */
 .till-wrap { position: relative; }
@@ -96,6 +98,21 @@
 .sc-list i.low { background: linear-gradient(90deg, #e7a07a var(--w), rgba(255, 255, 255, .08) var(--w)); }
 .sc-list b { text-align: right; font: 600 13px var(--font-mono); color: #fff; }
 
+
+/* ---------- Ojo Sentinels ---------- */
+.pos-ojo { padding: clamp(60px, 8vw, 110px) 0; border-top: 1px solid var(--line); }
+.ojo-grid { display: grid; gap: 40px; }
+.ojo-grid > * { min-width: 0; }
+.ojo-phone { width: min(100%, 320px); margin-inline: auto; }
+.ojo-h { font: 700 1.25rem var(--font-display); letter-spacing: -.01em; }
+.ojo-list { display: grid; column-gap: 32px; margin: 12px 0 34px; }
+.ojo-list li { padding: 16px 0; border-top: 1px solid var(--line-2); }
+.ojo-list h4 { font: 600 1.05rem/1.35 var(--font-body); color: var(--cheese); }
+.ojo-list p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.ojo-note { max-width: 66ch; color: #d8cdc1; line-height: 1.6; }
+.ojo-cta { justify-content: flex-start; }
+@media (min-width: 620px) { .ojo-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .ojo-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 64px; align-items: center; } }
 
 /* ---------- compare ---------- */
 .pos-cmp { min-width: 760px; }
