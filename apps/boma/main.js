@@ -19,5 +19,5 @@ globalThis.fetch = async (address, options = {}) => {
   const path = address.slice(5), body = options.body ? JSON.parse(options.body) : {};
   if (path === "chat") return talk(body.text);
   const [status, answer] = handle(boma, options.method ?? "GET", path, body);
-  return Response.json(answer, { status });
+  return new Response(JSON.stringify(answer), { status, headers: { "Content-Type": "application/json" } });
 };

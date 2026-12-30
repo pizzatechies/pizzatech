@@ -98,6 +98,12 @@ $("sign-in").addEventListener("submit", async (event) => {
   }
 });
 
+// In the phone app, the way back to its first screen, where you choose which home to open.
+const inApp = navigator.userAgent.includes("BomaApp") && !document.querySelector(".demo");
+const otherHome = () => inApp && el("p", { class: "hint other-home" }, `This phone opens ${location.host}. `,
+  el("a", { href: "boma-app:home" }, "Open a different home"));
+if (inApp) $("sign-in").after(otherHome());
+
 // --- moving around ---------------------------------------------------
 
 function open(view) {
@@ -339,6 +345,7 @@ async function drawHouse() {
     loose.length ? room(stacked.length ? "People and everything else" : "Devices", loose) : "",
     devices.length ? "" : el("div", { class: "empty" }, el("h2", {}, "No devices yet"),
       el("p", {}, "Add your first device in Home Assistant, or from Found nearby when it shows up here.")),
+    otherHome(),
   );
   $("house").scrollTop = kept;
 }
