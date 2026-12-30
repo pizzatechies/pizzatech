@@ -178,7 +178,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/newyear.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script>
+    /* New Year greeting at the top of the home page. It shows until the end of 13 January 2027,
+       Nairobi time, then the page goes back to its normal look by itself.
+       Add ?newyear=1 or ?newyear=0 to the address to preview either look. */
+    (function () {
+      var end = Date.parse('2027-01-14T00:00:00+03:00');
+      var q = /[?&]newyear=([01])/.exec(location.search);
+      var root = document.documentElement;
+      root.setAttribute('data-ny-end', end);
+      if (q) root.setAttribute('data-ny-preview', q[1]);
+      if (q ? q[1] === '1' : Date.now() < end) root.classList.add('ny-on');
+    })();
+  </script>
 </head>
 <body class="is-loading">
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><linearGradient id="ptGold" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="330" y2="360"><stop offset="0" stop-color="#f8e3a3"/><stop offset=".35" stop-color="#e0b25a"/><stop offset=".6" stop-color="#f3d07e"/><stop offset="1" stop-color="#b58232"/></linearGradient><mask id="ptSliceMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><rect width="400" height="400" fill="#fff"/><circle cx="180" cy="163" r="10" fill="#000"/><circle cx="220" cy="163" r="10" fill="#000"/><path d="M168.8 184 Q200 187 231.2 184" stroke="#000" stroke-width="3.2" fill="none"/><path d="M171.3 192 Q200 195 228.7 192" stroke="#000" stroke-width="3.2" fill="none"/><path d="M173.8 200 Q200 203 226.2 200" stroke="#000" stroke-width="3.2" fill="none"/><path d="M176.3 208 Q200 211 223.7 208" stroke="#000" stroke-width="3.2" fill="none"/><path d="M178.8 216 Q200 219 221.2 216" stroke="#000" stroke-width="3.2" fill="none"/><path d="M181.3 224 Q200 227 218.7 224" stroke="#000" stroke-width="3.2" fill="none"/><circle cx="200" cy="204" r="15" fill="#000"/><circle cx="200" cy="204" r="11" fill="#fff"/><circle cx="200" cy="204" r="5.5" fill="#000"/><circle cx="200" cy="256" r="9.5" fill="#000"/><circle cx="200" cy="256" r="7" fill="#fff"/><circle cx="200" cy="256" r="3.8" fill="#000"/></mask><g id="ptEmblemG"><circle cx="63.5" cy="234.3" r="3.2" fill="url(#ptGold)"/><circle cx="63.1" cy="207.4" r="5.6" fill="url(#ptGold)"/><circle cx="51.4" cy="186.3" r="5.6" fill="url(#ptGold)"/><circle cx="63.8" cy="163.7" r="4.6" fill="url(#ptGold)"/><circle cx="69.1" cy="143.9" r="4.6" fill="url(#ptGold)"/><circle cx="68.8" cy="120.8" r="3.2" fill="url(#ptGold)"/><circle cx="86.5" cy="94.0" r="2.6" fill="url(#ptGold)"/><circle cx="111.3" cy="75.4" r="3.2" fill="url(#ptGold)"/><circle cx="124.3" cy="55.7" r="3.8" fill="url(#ptGold)"/><circle cx="153.2" cy="49.8" r="5.6" fill="url(#ptGold)"/><circle cx="177.9" cy="38.3" r="3.2" fill="url(#ptGold)"/><circle cx="201.1" cy="41.6" r="3.2" fill="url(#ptGold)"/><circle cx="228.3" cy="44.8" r="2.6" fill="url(#ptGold)"/><circle cx="258.3" cy="52.5" r="4.6" fill="url(#ptGold)"/><circle cx="285.0" cy="71.9" r="3.8" fill="url(#ptGold)"/><circle cx="313.7" cy="84.0" r="3.8" fill="url(#ptGold)"/><circle cx="328.4" cy="107.0" r="6.8" fill="url(#ptGold)"/><circle cx="330.7" cy="143.9" r="3.8" fill="url(#ptGold)"/><circle cx="353.1" cy="169.1" r="6.8" fill="url(#ptGold)"/><circle cx="348.9" cy="198.8" r="2.6" fill="url(#ptGold)"/><circle cx="342.1" cy="220.7" r="3.8" fill="url(#ptGold)"/><circle cx="336.8" cy="243.2" r="2.6" fill="url(#ptGold)"/><path d="M259.0 87.8 A118 118 0 0 0 97.8 249.0" fill="none" stroke="url(#ptGold)" stroke-width="4.5" stroke-linecap="round"/><path d="M317.7 198.2 A118 118 0 0 1 187.7 307.4" fill="none" stroke="url(#ptGold)" stroke-width="10" stroke-linecap="round"/><g mask="url(#ptSliceMask)"><path d="M146 124 Q200 100 254 124 L249 140 Q200 120 151 140Z" fill="url(#ptGold)"/><path d="M153 146 Q200 128 247 146 L204.5 283 Q200 294 195.5 283Z" fill="url(#ptGold)"/></g></g><path id="ptTextArc" d="M51.5 244.0 A158 158 0 0 0 348.5 244.0" fill="none"/><text font-family="Space Grotesk, Montserrat, Arial, sans-serif" font-weight="600" font-size="31" letter-spacing="4" fill="url(#ptGold)"><textPath href="#ptTextArc" startOffset="50%" text-anchor="middle">TECHNOLOGIES</textPath></text></defs><symbol id="ptEmblem" viewBox="40 18 320 316"><use href="#ptEmblemG"/></symbol></svg>
@@ -243,6 +257,35 @@
   </div>
 
   <main id="top">
+
+    <!-- ============ NEW YEAR (shown until 13 Jan 2027: see the script in <head> and assets/js/newyear.js) ============ -->
+    <section class="ny" id="newyear" aria-labelledby="nyTitle">
+      <canvas class="ny-sky" id="nySky" aria-hidden="true"></canvas>
+      <div class="ny-glow" aria-hidden="true"></div>
+      <div class="container ny-inner">
+        <p class="ny-chip" id="nyChip">Counting down to 2027</p>
+        <h2 class="ny-title" id="nyTitle" aria-label="Happy New Year 2027">
+          <span class="ny-happy" aria-hidden="true">Happy <em>New Year</em></span>
+          <span class="ny-year" aria-hidden="true"><span>2</span><svg class="ny-zero" viewBox="-50 -50 100 100" aria-hidden="true"><defs><linearGradient id="nyGold" x1="-50" y1="-50" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f8e3a3"/><stop offset=".45" stop-color="#e0b25a"/><stop offset=".7" stop-color="#f3d07e"/><stop offset="1" stop-color="#b58232"/></linearGradient></defs><circle r="47" fill="url(#nyGold)"/><circle r="37" fill="#120d07"/><circle r="32" fill="url(#nyGold)"/><g stroke="#120d07" stroke-width="3.2" stroke-linecap="round"><path d="M0 0V-32M0 0L27.7-16M0 0L27.7 16M0 0V32M0 0L-27.7 16M0 0L-27.7-16"/></g><g fill="#120d07"><circle cx="9.5" cy="-16.5" r="4"/><circle cx="19" cy="0" r="4"/><circle cx="9.5" cy="16.5" r="4"/><circle cx="-9.5" cy="16.5" r="4"/><circle cx="-19" cy="0" r="4"/><circle cx="-9.5" cy="-16.5" r="4"/></g><circle r="5" fill="#120d07"/></svg><span>27</span></span>
+        </h2>
+        <p class="ny-swa"><i></i><span lang="sw">Heri ya Mwaka Mpya</span><i></i></p>
+        <p class="ny-msg">Thank you for building with us in 2026. To our clients, students and partners: may 2027 bring you good health, bold ideas and big wins. We&rsquo;re starting the year with new projects, and our bootcamp class begins on 11&nbsp;January.</p>
+        <div class="ny-count" id="nyCount" role="timer" aria-label="Time left until 2027">
+          <div><b data-u="d">00</b><span>days</span></div>
+          <div><b data-u="h">00</b><span>hours</span></div>
+          <div><b data-u="m">00</b><span>minutes</span></div>
+          <div><b data-u="s">00</b><span>seconds</span></div>
+        </div>
+        <p class="ny-now" id="nyNow" hidden>It&rsquo;s 2027! Here&rsquo;s to a fresh slice.</p>
+        <div class="ny-ctas">
+          <a href="#bootcamp" class="btn btn-primary" data-magnetic><span>Join the January bootcamp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="assets/media/happy-new-year-2027.jpg" class="btn btn-ghost" download="Pizza-Technologies-Happy-New-Year-2027.jpg"><span>Save our New Year card</span></a>
+        </div>
+        <p class="ny-sign">Here&rsquo;s to a fresh slice of 2027, <b>the Pizza Technologies family</b></p>
+      </div>
+      <p class="ny-tap" aria-hidden="true">Tap the sky for fireworks</p>
+      <a href="#hero" class="ny-next"><span>Continue to the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </section>
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
@@ -1188,5 +1231,6 @@
   <script src="assets/js/globe.js" defer></script>
   <script src="assets/js/academy.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/newyear.js" defer></script>
 </body>
 </html>

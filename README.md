@@ -59,6 +59,10 @@ Plan prices, setup fees, limits and features are in the `pos` section of [`hosti
 
 The app itself is in the `POS` repository. The pictures in `pos/img/` are screenshots of it with sample products; `phone-ojo.webp` is [Ojo Sentinels](https://ojosentinels.dpdns.org) on its Basic plan, showing alerts raised by sample sales in the connected app. The page calls the connection the "Sentinels extension". What each Ojo Sentinels plan includes, in the `#ojo` section and the Help answers, has to match its own pricing page. When the app gains something the page says it can't do (live eTIMS receipts, its own reports from home, stock across locations, tables and kitchen orders), update the Help answers in `pos/index.html`.
 
+## New Year greeting
+
+Until the end of 13 January 2027 (Nairobi time) the home page opens with a New Year greeting: a countdown to midnight, gold fireworks and the 2027 card to download (`assets/media/happy-new-year-2027.jpg`). The date check is the small script in the `<head>` of `index.html`; after that date the page goes back to its normal look by itself, even for someone who has it open. Add `?newyear=1` or `?newyear=0` to the address to preview either look. The greeting lives in `assets/css/newyear.css` and `assets/js/newyear.js` and can be deleted along with the `#newyear` section once it's over.
+
 ## Website design
 
 [`web-design/`](web-design/) sells five website packages, from Startup to a custom ERP, CRM or LMS system. Prices are starting prices, and customisations can raise them. "Start" puts the package in the shared cart (`hosting/cart/?a=add&web=web-startup`). The amount due now is a 40% deposit, and the order notes that the balance is paid in one or two instalments. Packages, features and the deposit share are in the `web` section of [`hosting/assets/catalog.js`](hosting/assets/catalog.js).

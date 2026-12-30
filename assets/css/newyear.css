@@ -1,0 +1,63 @@
+/* New Year greeting at the top of the home page (index.html #newyear).
+   Hidden unless <html> has .ny-on, which the script in index.html's <head> adds
+   until the end of 13 January 2027 (Nairobi time). */
+.ny { display: none; }
+.ny-on .ny { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--nav-h) + 24px) 0 96px; overflow: hidden; isolation: isolate; text-align: center; cursor: crosshair; background: radial-gradient(ellipse 80% 60% at 50% 30%, #1c1408 0%, #0b0807 55%, var(--bg) 100%); }
+.ny-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.ny-glow { position: absolute; left: 50%; top: 58%; width: min(980px, 120vw); height: 420px; transform: translate(-50%, -50%); z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(232, 187, 92, .2), transparent); filter: blur(20px); pointer-events: none; }
+.ny-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ny-inner > * { cursor: auto; }
+
+.ny-chip { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(243, 208, 126, .5); background: rgba(10, 8, 6, .6); color: #f3d07e; font: 700 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.ny-title { margin-top: 22px; display: flex; flex-direction: column; align-items: center; font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; }
+.ny-happy { font-size: clamp(2.2rem, min(8vw, 8.4vh), 5.6rem); line-height: 1; color: #f7efe5; }
+.ny-happy em { font-style: normal; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ny-year { display: flex; align-items: center; justify-content: center; gap: .02em; margin-top: .06em; font-size: clamp(5rem, min(25vw, 23vh), 15rem); line-height: .9; filter: drop-shadow(0 14px 40px rgba(224, 178, 90, .35)); }
+.ny-year > span { background: linear-gradient(180deg, #fbe9b3 0%, #e7b95e 45%, #f6d98c 62%, #b58232 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ny-zero { width: .74em; height: .74em; margin: 0 .03em; flex: none; transform-origin: 50% 50%; }
+.ny-on body.ready .ny-zero { animation: ny-spin 1.6s var(--ease) .3s both; }
+@keyframes ny-spin { from { transform: rotate(-200deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.ny-swa { display: flex; align-items: center; gap: 16px; margin-top: 18px; color: #f3d07e; font: 600 clamp(1.15rem, 3.2vw, 1.6rem) var(--font-body); }
+.ny-swa i { width: clamp(28px, 7vw, 60px); height: 1px; background: linear-gradient(90deg, transparent, rgba(243, 208, 126, .7)); }
+.ny-swa i:last-child { transform: scaleX(-1); }
+.ny-msg { max-width: 740px; margin-top: 14px; color: #e6dacb; font-size: clamp(1rem, 2.4vw, 1.18rem); line-height: 1.6; }
+
+.ny-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(100%, 520px); margin-top: 24px; }
+.ny-count div { padding: 14px 6px 12px; border-radius: 16px; border: 1px solid rgba(243, 208, 126, .32); background: rgba(12, 9, 7, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ny-count b { display: block; font: 700 clamp(1.6rem, 6vw, 2.5rem)/1 var(--font-mono); color: #f8e3a3; font-variant-numeric: tabular-nums; }
+.ny-count span { display: block; margin-top: 6px; font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ny-count[hidden], .ny-now[hidden] { display: none; }
+.ny-now { margin-top: 28px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(243, 208, 126, .5); background: rgba(232, 187, 92, .12); color: #f8e3a3; font: 700 clamp(1.05rem, 3vw, 1.3rem) var(--font-display); }
+.ny-now.pop { animation: ny-pop .9s var(--ease-back) both; }
+@keyframes ny-pop { from { transform: scale(.6); opacity: 0; } }
+
+.ny-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.ny-sign { margin-top: 26px; color: var(--muted); font: 500 13px var(--font-mono); letter-spacing: .04em; }
+.ny-sign b { display: block; margin-top: 6px; font: 800 clamp(1.1rem, 3.4vw, 1.5rem) var(--font-display); letter-spacing: 0; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.ny-tap { position: absolute; left: 24px; bottom: 30px; color: var(--dim); font: 500 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; pointer-events: none; }
+.ny-next { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; cursor: pointer; transition: color .3s; }
+.ny-next:hover { color: var(--cheese); }
+.ny-next svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: ny-bob 1.8s ease-in-out infinite; }
+@keyframes ny-bob { 50% { transform: translateY(4px); } }
+/* short laptop screens: keep the greeting, countdown and buttons in the first view */
+@media (min-width: 701px) and (max-height: 940px) { .ny-on .ny { padding-bottom: 72px; } .ny-sign { display: none; } .ny-title { margin-top: 16px; } }
+/* phones: "Happy" over a bigger "New Year" */
+@media (max-width: 560px) { .ny-happy { font-size: 11.6vw; } .ny-happy em { display: block; } .ny-year { font-size: 22.5vw; } }
+@media (max-width: 700px) { .ny-sky { opacity: .55; } }
+@media (max-width: 700px) { .ny-tap { display: none; } .ny-count { gap: 6px; } .ny-count div { padding: 12px 2px 10px; } .ny-count span { font-size: 10px; letter-spacing: .06em; } }
+
+/* entrance, once the preloader is done */
+.ny-on .ny-inner > * { opacity: 0; transform: translateY(18px); }
+.ny-on body.ready .ny-inner > * { opacity: 1; transform: none; transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.ny-on body.ready .ny-inner > :nth-child(2) { transition-delay: .1s; }
+.ny-on body.ready .ny-inner > :nth-child(3) { transition-delay: .25s; }
+.ny-on body.ready .ny-inner > :nth-child(4) { transition-delay: .35s; }
+.ny-on body.ready .ny-inner > :nth-child(n+5) { transition-delay: .45s; }
+html:not(.js) .ny-inner > * { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-on .ny-inner > * { opacity: 1; transform: none; }
+  .ny-on body.ready .ny-zero, .ny-next svg, .ny-now.pop { animation: none; }
+}
