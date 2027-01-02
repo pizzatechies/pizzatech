@@ -306,6 +306,35 @@
       "cta": { "label": "Get a church website and app like this", "message": "Hello Pizza Technologies, I saw Life Source Church Kenya on your App Store and I'd like a website and app like it for our church." }
     },
     {
+      "id": "y-hub-networx",
+      "name": "Y-HUB NetworX",
+      "tagline": "A youth ministry website: ways to join in, past talks and directions to Y-House.",
+      "category": "community",
+      "kind": "Website · Youth ministry",
+      "status": "live",
+      "accent": "#4353c9",
+      "icon": "assets/img/icons/yhub.png",
+      "description": "The website for Y-HUB NetworX™, a youth ministry and resource centre in Nairobi that equips and raises the next generation. Visitors find four ways to join in, from Anchored Bible Study and YHub Nights to Anchormen Conversations and youth outreach, meet the ministry’s founder, Rev. David Ewagata, watch past talks, and get directions to Y-House, off USIU Road.",
+      "features": [
+        "An animated “Connect. Create. Compel.” section that plays as you scroll",
+        "Four ways to join in: Anchored Bible Study, YHub Nights and Hangouts, Anchormen Conversations, and youth and outreach",
+        "About section with the founder and the churches and networks the ministry works alongside",
+        "Past talks to play on the page, with a link to the ministry’s YouTube channel",
+        "Visit Y-House: the address, phone, email, a map and directions",
+        "Links to the ministry’s Facebook, Instagram and YouTube"
+      ],
+      "tags": ["Ministry website", "Youth programmes", "Video talks", "Map & directions"],
+      "platforms": ["Web"],
+      "links": [
+        { "label": "Visit the site", "url": "https://server1.spidyclouds.com/~yhubnet1/" }
+      ],
+      "screenshots": [
+        { "src": "assets/img/shots/yhub-desktop.jpg", "alt": "Y-HUB NetworX home page", "kind": "desktop" },
+        { "src": "assets/img/shots/yhub-phone.jpg", "alt": "Y-HUB NetworX on a phone", "kind": "phone" }
+      ],
+      "cta": { "label": "Get a ministry website like this", "message": "Hello Pizza Technologies, I saw Y-HUB NetworX on your App Store and I'd like a website like it for our ministry." }
+    },
+    {
       "id": "leadership-team-essentials",
       "name": "Leadership & Team Essentials",
       "tagline": "Leadership training, team building and business services, with free consultations a tap away.",

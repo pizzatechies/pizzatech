@@ -95,6 +95,12 @@
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/icons/lifesource.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://pizzatechnologies.dpdns.org/apps/app/y-hub-networx/</loc>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/yhub-desktop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/yhub-phone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/icons/yhub.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pizzatechnologies.dpdns.org/apps/app/leadership-team-essentials/</loc>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/lte-desktop.jpg</image:loc></image:image>
     <image:image><image:loc>https://pizzatechnologies.dpdns.org/apps/assets/img/shots/lte-phone.jpg</image:loc></image:image>
